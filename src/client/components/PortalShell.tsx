@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Globe, LogOut, Menu, X } from 'lucide-react';
 import { getRoleLabel, useAuth } from '../context/AuthContext';
+import { ScrollToTopButton } from './ScrollToTopButton';
 
 export interface PortalTab {
   id: string;
@@ -175,6 +176,8 @@ export function PortalShell({
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">{children}</main>
       </div>
+
+      <ScrollToTopButton />
     </div>
   );
 }
