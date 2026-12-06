@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Calendar, Search, User, X } from 'lucide-react';
+import { ArrowUpRight, Search, X } from 'lucide-react';
 import { api } from '../../lib/api';
 import { SCHOOL_INFO } from '../../data/schoolData';
 import type { NewsPostItem } from '../../../shared/types';
@@ -48,34 +48,31 @@ export function BeritaPage() {
   };
 
   return (
-    <div className="bg-[#fafcff] min-h-[70vh]">
-      <section className="bg-[#e7e9ed] py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1e3a8a] mb-2">
-            Kabar & Publikasi
-          </p>
-          <h1 className="font-serif-display text-4xl sm:text-5xl text-[#0f172a] mb-4">
-            <span className="text-[#1e3a8a]">Berita dan Kegiatan</span> Sekolah
+    <div className="bg-surface text-ink min-h-[70vh]">
+      <section className="bg-surface-muted border-b border-hairline py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <p className="sdk-eyebrow mb-2">04 / Kabar & Publikasi</p>
+          <h1 className="font-serif-display text-4xl sm:text-5xl text-ink mb-4">
+            Berita dan <span className="italic text-secondary">Kegiatan Sekolah</span>
           </h1>
-          <p className="text-base text-[#0f172a]/80 max-w-2xl">
-            Temukan informasi terkini seputar agenda akademik, prestasi siswa, pengumuman resmi, serta beragam kegiatan edukatif SDK Karya Singaraja.
+          <p className="text-base text-ink-muted max-w-2xl">
+            Informasi terkini seputar agenda akademik, prestasi siswa, pengumuman resmi, serta kegiatan edukatif SDK Karya Singaraja.
           </p>
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-        {/* Filter & Search Bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+      <section className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 mb-8 border-b border-hairline">
           <div className="flex flex-wrap gap-2">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                className={`px-4 py-2 rounded-sm font-mono-meta text-[11px] uppercase tracking-[0.12em] border transition-colors duration-fast ${
                   category === cat
-                    ? 'bg-[#0f172a] text-[#facc15]'
-                    : 'bg-white border border-[#0f172a]/10 text-[#0f172a] hover:bg-[#e7e9ed]'
+                    ? 'bg-primary text-on-primary border-primary font-semibold'
+                    : 'bg-surface-card border-hairline text-ink-muted hover:text-ink hover:border-primary'
                 }`}
               >
                 {cat}
@@ -84,64 +81,60 @@ export function BeritaPage() {
           </div>
 
           <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-[#0f172a]/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari berita atau kegiatan..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white border border-[#0f172a]/15 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-sm bg-surface-card border border-hairline text-sm focus:outline-none focus:border-primary"
             />
           </div>
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="h-80 rounded-2xl bg-[#e7e9ed] animate-pulse" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-primary/15 border border-hairline">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="h-80 bg-surface-card animate-pulse" />
             ))}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-16 bg-white rounded-2xl border border-[#0f172a]/10">
-            <p className="text-sm text-[#0f172a]/60">Belum ada berita untuk kategori ini.</p>
+          <div className="text-center py-16 bg-surface-card border border-hairline">
+            <p className="text-sm text-ink-muted">Belum ada berita untuk kategori ini.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-primary/15 border border-hairline">
             {filtered.map((post) => (
               <article
                 key={post.id}
                 onClick={() => openArticle(post)}
-                className="cursor-pointer group bg-white rounded-2xl overflow-hidden border border-[#0f172a]/10 shadow-xs hover:shadow-md transition-all flex flex-col"
+                className="cursor-pointer group bg-surface-card p-6 sm:p-8 hover:bg-surface transition-colors duration-fast flex flex-col justify-between"
               >
-                <div className="aspect-[16/10] bg-[#e7e9ed] overflow-hidden">
-                  <img
-                    src={post.imageUrl || SCHOOL_INFO.images.heroCourtyard}
-                    alt={post.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="p-6 flex-1 flex flex-col">
-                  <div className="flex items-center justify-between text-xs mb-3">
-                    <span className="px-2.5 py-1 rounded-full bg-[#1e3a8a]/10 text-[#1e3a8a] font-semibold">
-                      {post.category}
-                    </span>
-                    <span className="text-[#0f172a]/60 inline-flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {post.publishedAt}
+                <div>
+                  <div className="relative aspect-[16/10] bg-surface-muted overflow-hidden border border-hairline mb-5">
+                    <img
+                      src={post.imageUrl || SCHOOL_INFO.images.heroCourtyard}
+                      alt={post.title}
+                      className="w-full h-full object-cover grayscale-[10%] group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-slow"
+                    />
+                    <span className="absolute top-3 right-3 w-9 h-9 bg-primary text-on-primary flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-fast">
+                      <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </div>
-                  <h2 className="font-serif-display text-lg text-[#0f172a] group-hover:text-[#1e3a8a] leading-snug mb-3">
+                  <div className="pt-3 border-t border-hairline flex items-center justify-between font-mono-meta text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-3">
+                    <span className="text-secondary font-semibold">{post.category}</span>
+                    <span>{post.publishedAt}</span>
+                  </div>
+                  <h2 className="font-serif-display text-2xl text-ink group-hover:text-secondary leading-snug mb-3 transition-colors duration-fast">
                     {post.title}
                   </h2>
-                  <p className="text-sm text-[#0f172a]/75 leading-relaxed mb-4 flex-1">
-                    {post.excerpt}
-                  </p>
-                  <div className="pt-3 border-t border-[#0f172a]/10 flex items-center justify-between text-xs text-[#0f172a]/60">
-                    <span className="inline-flex items-center gap-1.5">
-                      <User className="w-3.5 h-3.5" /> {post.authorName}
-                    </span>
-                    <span className="text-[#1e3a8a] font-semibold">Baca Selengkapnya →</span>
-                  </div>
+                  <p className="text-sm text-ink-muted leading-relaxed mb-4">{post.excerpt}</p>
+                </div>
+                <div className="pt-4 border-t border-hairline flex items-center justify-between font-mono-meta text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+                  <span>{post.authorName}</span>
+                  <span className="text-ink font-semibold inline-flex items-center gap-1 group-hover:text-secondary">
+                    Baca Selengkapnya <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
                 </div>
               </article>
             ))}
@@ -149,17 +142,16 @@ export function BeritaPage() {
         )}
       </section>
 
-      {/* Article Reader Modal */}
       {activePost && (
         <div
-          className="fixed inset-0 z-50 bg-[#0f172a]/70 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-primary/75 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={closeArticle}
         >
           <div
-            className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+            className="bg-surface-card border border-hairline max-w-3xl w-full max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative aspect-[16/9] bg-[#0f172a]">
+            <div className="relative aspect-[16/9] bg-primary border-b border-hairline">
               <img
                 src={activePost.imageUrl || SCHOOL_INFO.images.heroCourtyard}
                 alt={activePost.title}
@@ -168,23 +160,23 @@ export function BeritaPage() {
               <button
                 type="button"
                 onClick={closeArticle}
-                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#0f172a]/80 text-white flex items-center justify-center hover:bg-[#0f172a]"
+                className="absolute top-4 right-4 w-10 h-10 bg-primary text-on-primary flex items-center justify-center hover:bg-accent hover:text-on-accent transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-6 sm:p-8">
-              <div className="flex flex-wrap items-center gap-3 text-xs mb-3">
-                <span className="px-3 py-1 rounded-full bg-[#1e3a8a]/10 text-[#1e3a8a] font-semibold">
-                  {activePost.category}
-                </span>
-                <span className="text-[#0f172a]/60">{activePost.publishedAt}</span>
-                <span className="text-[#0f172a]/60">· Oleh {activePost.authorName}</span>
+            <div className="p-6 sm:p-10">
+              <div className="flex flex-wrap items-center gap-3 font-mono-meta text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-4">
+                <span className="text-secondary font-semibold">{activePost.category}</span>
+                <span>·</span>
+                <span>{activePost.publishedAt}</span>
+                <span>·</span>
+                <span>Oleh {activePost.authorName}</span>
               </div>
-              <h2 className="font-serif-display text-2xl sm:text-3xl text-[#0f172a] mb-6 leading-snug">
+              <h2 className="font-serif-display text-2xl sm:text-3xl text-ink mb-6 leading-snug">
                 {activePost.title}
               </h2>
-              <div className="space-y-4 text-[#0f172a]/85 leading-relaxed whitespace-pre-line text-sm sm:text-base">
+              <div className="space-y-4 text-ink/85 leading-relaxed whitespace-pre-line text-sm sm:text-base">
                 {activePost.content}
               </div>
             </div>

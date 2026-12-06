@@ -108,6 +108,7 @@ interface PpdbRow {
 export function TeacherStaffPortal() {
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [initialLoading, setInitialLoading] = useState(true);
   const [stats, setStats] = useState<OverviewStats>({
     totalStudents: 0,
     totalCourses: 0,
@@ -220,33 +221,37 @@ export function TeacherStaffPortal() {
   });
 
   const loadAll = async () => {
-    const [ov, cl, crs, subs, rpts, msgs, nws, inq, ppdb] = await Promise.all([
-      api.get<{ stats: OverviewStats }>('/api/portal/overview'),
-      api.get<{ classes: ClassRow[]; students: StudentRow[] }>('/api/portal/classes'),
-      api.get<{ courses: CourseItem[] }>('/api/lms/courses'),
-      api.get<{ submissions: SubmissionRow[] }>('/api/lms/submissions'),
-      api.get<{ reports: ProgressReportItem[] }>('/api/portal/progress-reports'),
-      api.get<{ messages: MessageItem[] }>('/api/portal/messages'),
-      api.get<{ posts: NewsPostItem[] }>('/api/portal/cms/news'),
-      api.get<{ inquiries: InquiryRow[] }>('/api/portal/cms/inquiries'),
-      api.get<{ applications: PpdbRow[] }>('/api/portal/cms/ppdb'),
-    ]);
-    setStats(ov.stats);
-    setClasses(cl.classes);
-    setStudents(cl.students);
-    setCourses(crs.courses);
-    setSubmissions(subs.submissions);
-    setReports(rpts.reports);
-    setMessages(msgs.messages);
-    setNewsPosts(nws.posts);
-    setInquiries(inq.inquiries);
-    setPpdbApps(ppdb.applications);
+    try {
+      const [ov, cl, crs, subs, rpts, msgs, nws, inq, ppdb] = await Promise.all([
+        api.get<{ stats: OverviewStats }>('/api/portal/overview'),
+        api.get<{ classes: ClassRow[]; students: StudentRow[] }>('/api/portal/classes'),
+        api.get<{ courses: CourseItem[] }>('/api/lms/courses'),
+        api.get<{ submissions: SubmissionRow[] }>('/api/lms/submissions'),
+        api.get<{ reports: ProgressReportItem[] }>('/api/portal/progress-reports'),
+        api.get<{ messages: MessageItem[] }>('/api/portal/messages'),
+        api.get<{ posts: NewsPostItem[] }>('/api/portal/cms/news'),
+        api.get<{ inquiries: InquiryRow[] }>('/api/portal/cms/inquiries'),
+        api.get<{ applications: PpdbRow[] }>('/api/portal/cms/ppdb'),
+      ]);
+      setStats(ov.stats);
+      setClasses(cl.classes);
+      setStudents(cl.students);
+      setCourses(crs.courses);
+      setSubmissions(subs.submissions);
+      setReports(rpts.reports);
+      setMessages(msgs.messages);
+      setNewsPosts(nws.posts);
+      setInquiries(inq.inquiries);
+      setPpdbApps(ppdb.applications);
 
-    const gMap: Record<string, { score: string; feedback: string }> = {};
-    for (const s of subs.submissions) {
-      gMap[s.id] = { score: s.score !== null ? String(s.score) : '90', feedback: s.feedback || '' };
+      const gMap: Record<string, { score: string; feedback: string }> = {};
+      for (const s of subs.submissions) {
+        gMap[s.id] = { score: s.score !== null ? String(s.score) : '90', feedback: s.feedback || '' };
+      }
+      setGradeDrafts(gMap);
+    } finally {
+      setInitialLoading(false);
     }
-    setGradeDrafts(gMap);
   };
 
   const loadAttendance = async (dateVal: string, classVal: string) => {
@@ -484,92 +489,107 @@ export function TeacherStaffPortal() {
       {/* TAB 1: DASHBOARD */}
       {activeTab === 'dashboard' && (
         <div className="space-y-6">
-          <div className="rounded-2xl bg-[#0f172a] text-white p-6 sm:p-8">
-            <div className="text-xs uppercase tracking-[0.18em] text-[#facc15] font-semibold mb-1">
+          <div className="bg-primary text-on-primary p-6 sm:p-8 border border-hairline-dark">
+            <div className="sdk-eyebrow-dark mb-1">
               Manajemen Akademik & Layanan Sekolah
             </div>
-            <h2 className="font-serif-display text-2xl sm:text-3xl mb-2">
+            <h2 className="font-serif-display text-2xl sm:text-3xl text-white mb-2">
               Selamat Datang, {user?.fullName}
             </h2>
-            <p className="text-sm text-white/75">
+            <p className="text-body-sm text-on-primary/75">
               Pantau aktivitas belajar LMS, penilaian tugas, absensi harian, rapor Kurikulum Merdeka, serta layanan PPDB dan Humas dalam satu dasbor.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-            <div className="bg-white rounded-xl border border-slate-200 p-5">
-              <div className="text-xs text-slate-500 mb-1">Murid Terdaftar (Demo Kelas 4–6)</div>
-              <div className="font-serif-display text-3xl font-bold text-[#0f172a]">
+          {initialLoading ? (
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-px bg-primary/15 border border-hairline">
+              {[1, 2, 3, 4, 5, 6].map((n) => (
+                <div
+                  key={n}
+                  className="bg-surface-card p-5 h-28 animate-pulse"
+                >
+                  <div className="h-3 w-32 bg-surface-muted mb-3" />
+                  <div className="h-7 w-16 bg-surface-muted mb-2" />
+                  <div className="h-3 w-24 bg-surface" />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-px bg-primary/15 border border-hairline">
+            <div className="bg-surface-card p-5">
+              <div className="font-mono-meta text-[10px] uppercase tracking-[0.12em] text-ink-muted mb-1">Murid Terdaftar (Kelas 4–6)</div>
+              <div className="font-serif-display text-3xl text-ink">
                 {stats.totalStudents}
               </div>
-              <div className="text-xs text-slate-500 mt-1">{classes.length} Rombongan Belajar</div>
+              <div className="text-xs text-ink-muted mt-1">{classes.length} Rombongan Belajar</div>
             </div>
-            <div className="bg-white rounded-xl border border-slate-200 p-5">
-              <div className="text-xs text-slate-500 mb-1">Mata Pelajaran LMS Aktif</div>
-              <div className="font-serif-display text-3xl font-bold text-[#1e3a8a]">
+            <div className="bg-surface-card p-5">
+              <div className="font-mono-meta text-[10px] uppercase tracking-[0.12em] text-ink-muted mb-1">Mata Pelajaran LMS Aktif</div>
+              <div className="font-serif-display text-3xl text-secondary">
                 {stats.totalCourses}
               </div>
               <button
                 type="button"
                 onClick={() => setActiveTab('lms')}
-                className="text-xs font-semibold text-[#1e3a8a] hover:underline mt-1"
+                className="font-mono-meta text-[11px] uppercase tracking-[0.1em] font-semibold text-secondary hover:underline mt-1"
               >
-                Tambah Materi / Tugas →
+                Tambah Materi →
               </button>
             </div>
-            <div className="bg-white rounded-xl border border-slate-200 p-5">
-              <div className="text-xs text-slate-500 mb-1">Tugas Menunggu Penilaian</div>
-              <div className="font-serif-display text-3xl font-bold text-amber-600">
+            <div className="bg-surface-card p-5">
+              <div className="font-mono-meta text-[10px] uppercase tracking-[0.12em] text-ink-muted mb-1">Tugas Menunggu Nilai</div>
+              <div className="font-serif-display text-3xl text-warning-ink">
                 {stats.pendingSubmissions}
               </div>
               <button
                 type="button"
                 onClick={() => setActiveTab('grading')}
-                className="text-xs font-semibold text-[#1e3a8a] hover:underline mt-1"
+                className="font-mono-meta text-[11px] uppercase tracking-[0.1em] font-semibold text-secondary hover:underline mt-1"
               >
-                Buka Antrean Nilai →
+                Buka Antrean →
               </button>
             </div>
-            <div className="bg-white rounded-xl border border-slate-200 p-5">
-              <div className="text-xs text-slate-500 mb-1">Pendaftar PPDB Perlu Verifikasi</div>
-              <div className="font-serif-display text-3xl font-bold text-emerald-700">
+            <div className="bg-surface-card p-5">
+              <div className="font-mono-meta text-[10px] uppercase tracking-[0.12em] text-ink-muted mb-1">Pendaftar PPDB Aktif</div>
+              <div className="font-serif-display text-3xl text-secondary">
                 {stats.pendingPpdb}
               </div>
               <button
                 type="button"
                 onClick={() => setActiveTab('cms')}
-                className="text-xs font-semibold text-[#1e3a8a] hover:underline mt-1"
+                className="font-mono-meta text-[11px] uppercase tracking-[0.1em] font-semibold text-secondary hover:underline mt-1"
               >
                 Tinjau PPDB →
               </button>
             </div>
-            <div className="bg-white rounded-xl border border-slate-200 p-5">
-              <div className="text-xs text-slate-500 mb-1">Pertanyaan Kontak Baru</div>
-              <div className="font-serif-display text-3xl font-bold text-[#0f172a]">
+            <div className="bg-surface-card p-5">
+              <div className="font-mono-meta text-[10px] uppercase tracking-[0.12em] text-ink-muted mb-1">Pertanyaan Kontak Baru</div>
+              <div className="font-serif-display text-3xl text-ink">
                 {stats.openInquiries}
               </div>
               <button
                 type="button"
                 onClick={() => setActiveTab('cms')}
-                className="text-xs font-semibold text-[#1e3a8a] hover:underline mt-1"
+                className="font-mono-meta text-[11px] uppercase tracking-[0.1em] font-semibold text-secondary hover:underline mt-1"
               >
                 Kelola Humas →
               </button>
             </div>
-            <div className="bg-white rounded-xl border border-slate-200 p-5">
-              <div className="text-xs text-slate-500 mb-1">Pesan Orang Tua Belum Dibaca</div>
-              <div className="font-serif-display text-3xl font-bold text-[#1e3a8a]">
+            <div className="bg-surface-card p-5">
+              <div className="font-mono-meta text-[10px] uppercase tracking-[0.12em] text-ink-muted mb-1">Pesan Orang Tua Baru</div>
+              <div className="font-serif-display text-3xl text-secondary">
                 {stats.unreadMessages}
               </div>
               <button
                 type="button"
                 onClick={() => setActiveTab('messages')}
-                className="text-xs font-semibold text-[#1e3a8a] hover:underline mt-1"
+                className="font-mono-meta text-[11px] uppercase tracking-[0.1em] font-semibold text-secondary hover:underline mt-1"
               >
                 Buka Pesan →
               </button>
             </div>
           </div>
+          )}
 
           {/* Student Roster Overview */}
           <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">

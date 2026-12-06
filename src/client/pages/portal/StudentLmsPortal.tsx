@@ -232,53 +232,55 @@ export function StudentLmsPortal() {
       {activeTab === 'dashboard' && overview?.student && (
         <div className="space-y-6">
           {/* Welcome Banner */}
-          <div className="rounded-2xl bg-[#0f172a] text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="bg-primary text-on-primary border border-hairline-dark p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-[#facc15] font-semibold mb-2">
-                <Sparkles className="w-4 h-4" /> Semangat Belajar SDK TETRALOGI
+              <span className="inline-flex items-center gap-1.5 sdk-eyebrow-dark mb-2">
+                <Sparkles className="w-3.5 h-3.5" /> Semangat Belajar SDK TETRALOGI
               </span>
-              <h2 className="font-serif-display text-2xl sm:text-3xl mb-2">
+              <h2 className="font-serif-display text-2xl sm:text-3xl text-white mb-2">
                 Halo, {overview.student.fullName}!
               </h2>
-              <p className="text-sm text-white/75 max-w-xl">
+              <p className="text-sm text-on-primary/75 max-w-xl">
                 {overview.student.className} · NIS {overview.student.nis} · Terus melangkah dengan nilai Disiplin, Jujur, Terampil, dan Mandiri.
               </p>
             </div>
-            <div className="bg-white/10 rounded-xl p-4 min-w-[220px]">
-              <div className="flex items-center justify-between text-xs text-white/80 mb-2">
+            <div className="border border-hairline-dark p-4 min-w-[230px]">
+              <div className="flex items-center justify-between font-mono-meta text-[10px] uppercase tracking-[0.12em] text-on-primary/80 mb-2">
                 <span>Progres Modul LMS</span>
-                <span className="font-bold text-[#facc15]">{completionPct}%</span>
+                <span className="font-bold text-accent">{completionPct}%</span>
               </div>
-              <div className="w-full h-2.5 bg-white/15 rounded-full overflow-hidden mb-2">
+              <div className="w-full h-2 bg-white/15 overflow-hidden mb-2">
                 <div
-                  className="h-full bg-[#facc15] rounded-full transition-all"
+                  className="h-full bg-accent transition-all duration-slow"
                   style={{ width: `${completionPct}%` }}
                 />
               </div>
-              <div className="text-xs text-white/75">
+              <div className="font-mono-meta text-[10px] text-on-primary/70">
                 {overview.metrics.completedLessons} dari {overview.metrics.totalLessons} modul selesai
               </div>
             </div>
           </div>
 
           {/* Character Pillars + Stats */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-primary/15 border border-hairline">
             {[
-              { label: 'Disiplin', val: overview.metrics.character.disiplin },
-              { label: 'Jujur', val: overview.metrics.character.jujur },
-              { label: 'Terampil', val: overview.metrics.character.terampil },
-              { label: 'Mandiri', val: overview.metrics.character.mandiri },
+              { idx: '01', label: 'Disiplin', val: overview.metrics.character.disiplin },
+              { idx: '02', label: 'Jujur', val: overview.metrics.character.jujur },
+              { idx: '03', label: 'Terampil', val: overview.metrics.character.terampil },
+              { idx: '04', label: 'Mandiri', val: overview.metrics.character.mandiri },
             ].map((p) => (
-              <div key={p.label} className="bg-white rounded-xl border border-slate-200 p-4">
-                <div className="text-xs text-slate-500 mb-1">Pilar Karakter</div>
+              <div key={p.label} className="bg-surface-card p-5">
+                <div className="font-mono-meta text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-1">
+                  Pilar {p.idx}
+                </div>
                 <div className="flex items-baseline justify-between">
-                  <span className="font-serif-display text-lg font-bold text-[#0f172a]">
+                  <span className="font-serif-display text-xl text-ink">
                     {p.label}
                   </span>
-                  <span className="text-lg font-bold text-[#1e3a8a]">{p.val}</span>
+                  <span className="font-mono-meta text-base font-bold text-secondary">{p.val}</span>
                 </div>
-                <div className="mt-2 h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                  <div className="h-full bg-[#1e3a8a] rounded-full" style={{ width: `${p.val}%` }} />
+                <div className="mt-2.5 h-1.5 bg-primary/10 overflow-hidden">
+                  <div className="h-full bg-secondary transition-all duration-slow" style={{ width: `${p.val}%` }} />
                 </div>
               </div>
             ))}
@@ -562,8 +564,70 @@ export function StudentLmsPortal() {
                       )}
                     </div>
 
-                    <div className="prose prose-sm max-w-none space-y-3 text-slate-700 leading-relaxed whitespace-pre-line mb-8">
-                      {activeLesson.contentMarkdown}
+                    <div className="space-y-3 text-slate-700 leading-relaxed mb-8">
+                      {activeLesson.contentMarkdown.split('\n').map((rawLine, idx) => {
+                        const line = rawLine.trim();
+                        if (!line) return <div key={idx} className="h-1" />;
+                        const renderInline = (text: string) =>
+                          text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g).map((part, pIdx) => {
+                            if (part.startsWith('**') && part.endsWith('**')) {
+                              return (
+                                <strong key={pIdx} className="font-semibold text-[#0f172a]">
+                                  {part.slice(2, -2)}
+                                </strong>
+                              );
+                            }
+                            if (part.startsWith('*') && part.endsWith('*')) {
+                              return <em key={pIdx}>{part.slice(1, -1)}</em>;
+                            }
+                            if (part.startsWith('`') && part.endsWith('`')) {
+                              return (
+                                <code
+                                  key={pIdx}
+                                  className="px-1.5 py-0.5 rounded bg-slate-100 text-[#1e3a8a] text-xs font-mono"
+                                >
+                                  {part.slice(1, -1)}
+                                </code>
+                              );
+                            }
+                            return <React.Fragment key={pIdx}>{part}</React.Fragment>;
+                          });
+
+                        if (line.startsWith('### ')) {
+                          return (
+                            <h4
+                              key={idx}
+                              className="font-serif-display text-lg text-[#1e3a8a] pt-2"
+                            >
+                              {renderInline(line.slice(4))}
+                            </h4>
+                          );
+                        }
+                        if (line.startsWith('- ')) {
+                          return (
+                            <div key={idx} className="flex items-start gap-2.5 text-sm pl-2">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#1e3a8a] mt-2 shrink-0" />
+                              <span>{renderInline(line.slice(2))}</span>
+                            </div>
+                          );
+                        }
+                        if (/^\d+\.\s/.test(line)) {
+                          const dotIdx = line.indexOf('.');
+                          return (
+                            <div key={idx} className="flex items-start gap-2.5 text-sm pl-2">
+                              <span className="font-bold text-[#1e3a8a] shrink-0">
+                                {line.slice(0, dotIdx + 1)}
+                              </span>
+                              <span>{renderInline(line.slice(dotIdx + 2))}</span>
+                            </div>
+                          );
+                        }
+                        return (
+                          <p key={idx} className="text-sm">
+                            {renderInline(line)}
+                          </p>
+                        );
+                      })}
                     </div>
 
                     {/* Interactive Quiz Section */}

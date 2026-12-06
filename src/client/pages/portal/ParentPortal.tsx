@@ -203,66 +203,66 @@ export function ParentPortal() {
       {/* TAB 1: OVERVIEW */}
       {activeTab === 'overview' && activeChild && (
         <div className="space-y-6">
-          <div className="rounded-2xl bg-[#0f172a] text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="bg-primary text-on-primary border border-hairline-dark p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <div className="text-xs uppercase tracking-[0.18em] text-[#facc15] font-semibold mb-1">
+              <div className="sdk-eyebrow-dark mb-1">
                 {activeChild.className} · NIS {activeChild.nis} · NISN {activeChild.nisn}
               </div>
-              <h2 className="font-serif-display text-2xl sm:text-3xl mb-2">
+              <h2 className="font-serif-display text-2xl sm:text-3xl text-white mb-2">
                 {activeChild.fullName}
               </h2>
-              <p className="text-sm text-white/75">
-                Wali Kelas: <strong>{activeChild.homeroomTeacherName}</strong>
+              <p className="text-sm text-on-primary/75">
+                Wali Kelas: <strong className="text-white">{activeChild.homeroomTeacherName}</strong>
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => setActiveTab('report')}
-                className="px-5 py-2.5 rounded-xl bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308]"
+                className="sdk-btn-accent py-2.5 px-5"
               >
                 Lihat & Cetak Rapor
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab('messages')}
-                className="px-5 py-2.5 rounded-xl bg-white/10 text-white font-semibold text-sm hover:bg-white/20"
+                className="px-5 py-2.5 rounded-sm border border-hairline-dark font-mono-meta text-xs uppercase tracking-[0.1em] text-on-primary hover:bg-white/10"
               >
                 Hubungi Wali Kelas
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white rounded-xl border border-slate-200 p-5">
-              <div className="text-xs text-slate-500 mb-1">Rata-rata Akademik</div>
-              <div className="font-serif-display text-3xl font-bold text-[#1e3a8a]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-primary/15 border border-hairline">
+            <div className="bg-surface-card p-5">
+              <div className="font-mono-meta text-[10px] uppercase tracking-[0.12em] text-ink-muted mb-1">Rata-rata Akademik</div>
+              <div className="font-serif-display text-3xl text-secondary">
                 {activeChild.metrics.avgAcademic || '-'}
               </div>
-              <div className="text-xs text-slate-500 mt-1">Kurikulum Merdeka</div>
+              <div className="text-xs text-ink-muted mt-1">Kurikulum Merdeka</div>
             </div>
-            <div className="bg-white rounded-xl border border-slate-200 p-5">
-              <div className="text-xs text-slate-500 mb-1">Indeks 4 Pilar Karakter</div>
-              <div className="font-serif-display text-3xl font-bold text-emerald-700">
+            <div className="bg-surface-card p-5">
+              <div className="font-mono-meta text-[10px] uppercase tracking-[0.12em] text-ink-muted mb-1">Indeks 4 Pilar Karakter</div>
+              <div className="font-serif-display text-3xl text-ink">
                 {activeChild.metrics.avgCharacter || '-'}
               </div>
-              <div className="text-xs text-slate-500 mt-1">Disiplin · Jujur · Terampil · Mandiri</div>
+              <div className="text-xs text-ink-muted mt-1">Disiplin · Jujur · Terampil · Mandiri</div>
             </div>
-            <div className="bg-white rounded-xl border border-slate-200 p-5">
-              <div className="text-xs text-slate-500 mb-1">Penyelesaian Modul LMS</div>
-              <div className="font-serif-display text-3xl font-bold text-[#0f172a]">
+            <div className="bg-surface-card p-5">
+              <div className="font-mono-meta text-[10px] uppercase tracking-[0.12em] text-ink-muted mb-1">Penyelesaian Modul LMS</div>
+              <div className="font-serif-display text-3xl text-ink">
                 {activeChild.metrics.completedLessons}/{activeChild.metrics.totalLessons}
               </div>
-              <div className="text-xs text-slate-500 mt-1">
+              <div className="text-xs text-ink-muted mt-1">
                 {activeChild.metrics.pendingAssignments} tugas belum dikumpulkan
               </div>
             </div>
-            <div className="bg-white rounded-xl border border-slate-200 p-5">
-              <div className="text-xs text-slate-500 mb-1">Kehadiran Terakhir</div>
-              <div className="font-serif-display text-3xl font-bold text-[#0f172a]">
+            <div className="bg-surface-card p-5">
+              <div className="font-mono-meta text-[10px] uppercase tracking-[0.12em] text-ink-muted mb-1">Kehadiran Terakhir</div>
+              <div className="font-serif-display text-3xl text-ink">
                 {activeChild.metrics.recentAttendance.hadir || 0} Hadir
               </div>
-              <div className="text-xs text-slate-500 mt-1">
+              <div className="text-xs text-ink-muted mt-1">
                 Sakit: {activeChild.metrics.recentAttendance.sakit || 0} · Izin:{' '}
                 {activeChild.metrics.recentAttendance.izin || 0} · Alpa:{' '}
                 {activeChild.metrics.recentAttendance.alpa || 0}

@@ -1,26 +1,16 @@
 import React, { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import {
-  GraduationCap,
-  LogIn,
-  Menu,
-  X,
-  Mail,
-  Phone,
-  MapPin,
-  Clock,
-  LayoutDashboard,
-} from 'lucide-react';
+import { ArrowUpRight, LayoutDashboard, LogIn, Menu, X } from 'lucide-react';
 import { SCHOOL_INFO } from '../data/schoolData';
 import { getPortalRouteByRole, useAuth } from '../context/AuthContext';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Beranda', end: true },
-  { to: '/profil', label: 'Profil Sekolah' },
-  { to: '/fasilitas-sekolah', label: 'Fasilitas Sekolah' },
-  { to: '/berita-kegiatan', label: 'Berita & Kegiatan' },
-  { to: '/ppdb', label: 'PPDB' },
-  { to: '/kontak', label: 'Kontak & Lokasi' },
+  { num: '01', to: '/', label: 'Beranda', end: true },
+  { num: '02', to: '/profil', label: 'Profil' },
+  { num: '03', to: '/fasilitas-sekolah', label: 'Fasilitas' },
+  { num: '04', to: '/berita-kegiatan', label: 'Berita' },
+  { num: '05', to: '/ppdb', label: 'PPDB' },
+  { num: '06', to: '/kontak', label: 'Kontak' },
 ];
 
 export function PublicLayout() {
@@ -28,25 +18,25 @@ export function PublicLayout() {
   const { user } = useAuth();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fafcff] text-[#0f172a]">
-      {/* Header matching #0f172a deep navy bar */}
-      <header className="sticky top-0 z-50 bg-[#0f172a] text-[#fafcff] border-b border-white/10 shadow-sm no-print">
+    <div className="min-h-screen flex flex-col bg-surface text-ink">
+      {/* Architectural Swiss Editorial Header */}
+      <header className="sticky top-0 z-50 bg-surface/95 backdrop-blur-xs border-b border-hairline no-print">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-3 group shrink-0">
-            <div className="w-10 h-10 rounded-lg bg-[#facc15] text-[#0f172a] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-              <GraduationCap className="w-6 h-6" />
+          <Link to="/" className="flex items-center gap-3.5 group shrink-0">
+            <div className="w-10 h-10 bg-primary text-on-primary flex items-center justify-center font-serif-display font-bold text-base tracking-tight group-hover:bg-accent group-hover:text-on-accent transition-colors duration-fast">
+              SK
             </div>
             <div className="leading-tight">
-              <div className="font-serif-display text-base sm:text-lg tracking-wide text-white">
-                SDK KARYA SINGARAJA
+              <div className="font-serif-display text-base sm:text-lg font-bold tracking-tight text-ink uppercase">
+                SDK Karya Singaraja
               </div>
-              <div className="text-[11px] uppercase tracking-[0.14em] text-[#fae695]">
+              <div className="font-mono-meta text-[10px] uppercase tracking-[0.14em] text-ink-muted">
                 Yayasan Insan Mandiri Denpasar
               </div>
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Numbered Mono Navigation */}
           <nav className="hidden lg:flex items-center gap-6">
             {NAV_ITEMS.map((item) => (
               <NavLink
@@ -54,13 +44,14 @@ export function PublicLayout() {
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `text-sm transition-colors pb-1 ${
+                  `font-mono-meta text-[11px] uppercase tracking-[0.12em] py-1 transition-colors duration-fast ${
                     isActive
-                      ? 'text-[#facc15] border-b-2 border-[#facc15] font-medium'
-                      : 'text-[#fafcff]/90 hover:text-[#facc15]'
+                      ? 'text-ink font-semibold border-b-2 border-primary'
+                      : 'text-ink-muted hover:text-ink'
                   }`
                 }
               >
+                <span className="text-secondary/70 mr-1">{item.num}.</span>
                 {item.label}
               </NavLink>
             ))}
@@ -68,17 +59,17 @@ export function PublicLayout() {
             {user ? (
               <Link
                 to={getPortalRouteByRole(user.role)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308] transition-colors shadow-sm"
+                className="ml-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-primary text-on-primary font-mono-meta text-[11px] uppercase tracking-[0.12em] font-semibold hover:bg-accent hover:text-on-accent transition-colors duration-fast"
               >
-                <LayoutDashboard className="w-4 h-4" />
+                <LayoutDashboard className="w-3.5 h-3.5" />
                 Portal Saya
               </Link>
             ) : (
               <Link
                 to="/masuk"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308] transition-colors shadow-sm"
+                className="ml-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-primary text-on-primary font-mono-meta text-[11px] uppercase tracking-[0.12em] font-semibold hover:bg-accent hover:text-on-accent transition-colors duration-fast"
               >
-                <LogIn className="w-4 h-4" />
+                <LogIn className="w-3.5 h-3.5" />
                 Masuk Portal
               </Link>
             )}
@@ -88,16 +79,16 @@ export function PublicLayout() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden p-2 rounded-lg text-white hover:bg-white/10"
+            className="lg:hidden p-2 border border-hairline text-ink hover:bg-primary hover:text-on-primary transition-colors duration-fast"
             aria-label="Toggle menu"
           >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden bg-[#0f172a] border-t border-white/10 px-4 py-4 space-y-2">
+          <div className="lg:hidden bg-surface border-t border-hairline px-4 py-4 space-y-1">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
@@ -105,22 +96,23 @@ export function PublicLayout() {
                 end={item.end}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `block px-3 py-2.5 rounded-lg text-sm ${
-                    isActive
-                      ? 'bg-white/10 text-[#facc15] font-medium'
-                      : 'text-white/90 hover:bg-white/5'
+                  `flex items-center justify-between px-3 py-3 border-b border-hairline font-mono-meta text-xs uppercase tracking-[0.12em] ${
+                    isActive ? 'text-ink font-semibold bg-surface-muted' : 'text-ink-muted'
                   }`
                 }
               >
-                {item.label}
+                <span>
+                  {item.num}. {item.label}
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </NavLink>
             ))}
-            <div className="pt-2 border-t border-white/10">
+            <div className="pt-3">
               {user ? (
                 <Link
                   to={getPortalRouteByRole(user.role)}
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg bg-[#facc15] text-[#0f172a] font-semibold text-sm"
+                  className="w-full sdk-btn-primary"
                 >
                   <LayoutDashboard className="w-4 h-4" />
                   Buka Portal ({user.fullName})
@@ -129,10 +121,10 @@ export function PublicLayout() {
                 <Link
                   to="/masuk"
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg bg-[#facc15] text-[#0f172a] font-semibold text-sm"
+                  className="w-full sdk-btn-primary"
                 >
                   <LogIn className="w-4 h-4" />
-                  Masuk Portal Guru / Orang Tua / LMS
+                  Masuk Portal Guru / Ortu / LMS
                 </Link>
               )}
             </div>
@@ -140,23 +132,26 @@ export function PublicLayout() {
         )}
       </header>
 
-      {/* Main Content */}
       <main className="flex-1">
         <Outlet />
       </main>
 
-      {/* Footer matching #0f172a with gold accent bar */}
-      <footer className="bg-[#0f172a] text-[#fafcff] pt-14 pb-8 no-print">
+      {/* Obsidian Architectural Footer */}
+      <footer className="bg-primary text-on-primary border-t border-hairline-dark no-print">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/15">
-            {/* Column 1: Media Sosial & Branding */}
-            <div>
-              <div className="w-10 h-1 bg-[#facc15] mb-5" />
-              <h3 className="font-serif-display text-2xl text-white mb-4">Media Sosial</h3>
-              <p className="text-sm text-white/75 mb-5 leading-relaxed">
-                {SCHOOL_INFO.branding} — “{SCHOOL_INFO.tagline}”. Terhubung bersama keluarga besar SDK Karya Singaraja.
+          <div className="grid grid-cols-1 md:grid-cols-12 border-b border-hairline-dark">
+            {/* Brand Statement */}
+            <div className="md:col-span-5 py-12 md:pr-10 md:border-r border-hairline-dark">
+              <div className="font-mono-meta text-[11px] uppercase tracking-[0.16em] text-accent-soft mb-4">
+                {SCHOOL_INFO.branding} · Buleleng, Bali
+              </div>
+              <h3 className="font-serif-display text-3xl text-white mb-4 leading-tight">
+                {SCHOOL_INFO.name}
+              </h3>
+              <p className="text-sm text-on-primary/70 leading-relaxed max-w-sm mb-6">
+                “{SCHOOL_INFO.tagline}.” Menghadirkan pendidikan Katolik holistik berbasis Kurikulum Merdeka dan ekosistem belajar digital.
               </p>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
                 {[
                   { label: 'FB', href: SCHOOL_INFO.socials.facebook, title: 'Facebook SDK Karya' },
                   { label: 'IG', href: SCHOOL_INFO.socials.instagram, title: 'Instagram SDK Karya' },
@@ -169,7 +164,7 @@ export function PublicLayout() {
                     target="_blank"
                     rel="noreferrer"
                     title={s.title}
-                    className="w-10 h-10 rounded-full bg-white text-[#0f172a] font-bold text-xs flex items-center justify-center hover:bg-[#facc15] transition-colors"
+                    className="w-9 h-9 border border-hairline-dark font-mono-meta text-[11px] font-semibold flex items-center justify-center text-on-primary hover:bg-accent hover:text-on-accent hover:border-accent transition-colors duration-fast"
                   >
                     {s.label}
                   </a>
@@ -177,91 +172,87 @@ export function PublicLayout() {
               </div>
             </div>
 
-            {/* Column 2: Navigasi Utama (now fully clickable!) */}
-            <div>
-              <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#facc15] mb-4">
-                Navigasi Utama
-              </h4>
-              <ul className="space-y-2.5 text-sm uppercase tracking-[0.1em]">
-                <li>
-                  <Link to="/" className="text-white/85 hover:text-[#facc15] transition-colors">
-                    Beranda
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/profil" className="text-white/85 hover:text-[#facc15] transition-colors">
-                    Profil
-                  </Link>
-                </li>
-                <li>
+            {/* Navigasi */}
+            <div className="md:col-span-3 py-12 md:px-8 md:border-r border-hairline-dark">
+              <div className="font-mono-meta text-[11px] uppercase tracking-[0.16em] text-accent-soft mb-5">
+                01 / Navigasi Utama
+              </div>
+              <ul className="space-y-3 font-mono-meta text-xs uppercase tracking-[0.1em]">
+                {[
+                  { to: '/', label: 'Beranda' },
+                  { to: '/profil', label: 'Profil Sekolah' },
+                  { to: '/fasilitas-sekolah', label: 'Fasilitas' },
+                  { to: '/berita-kegiatan', label: 'Berita & Kegiatan' },
+                  { to: '/ppdb', label: 'PPDB Online' },
+                  { to: '/kontak', label: 'Kontak & Lokasi' },
+                ].map((link) => (
+                  <li key={link.to}>
+                    <Link
+                      to={link.to}
+                      className="text-on-primary/80 hover:text-accent transition-colors duration-fast"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+                <li className="pt-2 border-t border-hairline-dark">
                   <Link
-                    to="/fasilitas-sekolah"
-                    className="text-white/85 hover:text-[#facc15] transition-colors"
+                    to="/masuk"
+                    className="text-accent hover:underline inline-flex items-center gap-1"
                   >
-                    Fasilitas
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/berita-kegiatan"
-                    className="text-white/85 hover:text-[#facc15] transition-colors"
-                  >
-                    Berita Kegiatan
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/ppdb" className="text-white/85 hover:text-[#facc15] transition-colors">
-                    PPDB Online
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/kontak" className="text-white/85 hover:text-[#facc15] transition-colors">
-                    Kontak
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/masuk" className="text-[#facc15] hover:underline transition-colors">
-                    Portal Guru · Orang Tua · LMS
+                    Portal Guru · Ortu · LMS <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                 </li>
               </ul>
             </div>
 
-            {/* Column 3: Layanan Informasi */}
-            <div>
-              <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#facc15] mb-4">
-                Layanan Informasi
-              </h4>
-              <ul className="space-y-3 text-sm text-white/90">
-                <li className="flex items-start gap-2.5">
-                  <Mail className="w-4 h-4 text-[#facc15] mt-0.5 shrink-0" />
-                  <a href={`mailto:${SCHOOL_INFO.email}`} className="hover:text-[#facc15]">
-                    {SCHOOL_INFO.email}
-                  </a>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Phone className="w-4 h-4 text-[#facc15] mt-0.5 shrink-0" />
-                  <a href={SCHOOL_INFO.whatsappUrl} target="_blank" rel="noreferrer" className="hover:text-[#facc15]">
-                    {SCHOOL_INFO.phoneDisplay}
-                  </a>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-[#facc15] mt-0.5 shrink-0" />
-                  <span>{SCHOOL_INFO.address}</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Clock className="w-4 h-4 text-[#facc15] mt-0.5 shrink-0" />
-                  <span>{SCHOOL_INFO.hours}</span>
-                </li>
-              </ul>
+            {/* Layanan Informasi */}
+            <div className="md:col-span-4 py-12 md:pl-8">
+              <div className="font-mono-meta text-[11px] uppercase tracking-[0.16em] text-accent-soft mb-5">
+                02 / Layanan Informasi
+              </div>
+              <dl className="space-y-4 text-sm">
+                <div>
+                  <dt className="font-mono-meta text-[10px] uppercase tracking-[0.14em] text-on-primary/50">
+                    Alamat Kampus
+                  </dt>
+                  <dd className="text-on-primary/90 mt-0.5">{SCHOOL_INFO.address}</dd>
+                </div>
+                <div>
+                  <dt className="font-mono-meta text-[10px] uppercase tracking-[0.14em] text-on-primary/50">
+                    Email & WhatsApp Tata Usaha
+                  </dt>
+                  <dd className="text-on-primary/90 mt-0.5 space-y-1">
+                    <div>
+                      <a href={`mailto:${SCHOOL_INFO.email}`} className="hover:text-accent">
+                        {SCHOOL_INFO.email}
+                      </a>
+                    </div>
+                    <div>
+                      <a
+                        href={SCHOOL_INFO.whatsappUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="hover:text-accent"
+                      >
+                        {SCHOOL_INFO.phoneDisplay}
+                      </a>
+                    </div>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono-meta text-[10px] uppercase tracking-[0.14em] text-on-primary/50">
+                    Jam Operasional
+                  </dt>
+                  <dd className="text-on-primary/90 mt-0.5">{SCHOOL_INFO.hours}</dd>
+                </div>
+              </dl>
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <p className="text-white/80">
-              © 2026 {SCHOOL_INFO.name} — {SCHOOL_INFO.tagline}
-            </p>
-            <p className="text-[#facc15] font-medium tracking-wide">{SCHOOL_INFO.motto}</p>
+          <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-meta text-[11px] uppercase tracking-[0.12em]">
+            <p className="text-on-primary/65">© 2026 {SCHOOL_INFO.name} — {SCHOOL_INFO.foundation}</p>
+            <p className="text-accent-soft">{SCHOOL_INFO.motto}</p>
           </div>
         </div>
       </footer>

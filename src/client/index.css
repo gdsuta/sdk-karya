@@ -3,27 +3,66 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --font-serif: 'Libre Caslon Text', Georgia, serif;
-    --font-sans: 'Karla', system-ui, -apple-system, sans-serif;
-    --font-accent: 'Nunito Sans', sans-serif;
-    --sdk-navy: #0f172a;
-    --sdk-royal: #1e3a8a;
-    --sdk-gold: #facc15;
-    --sdk-gold-soft: #fae695;
-    --sdk-light: #fafcff;
-    --sdk-muted: #e7e9ed;
-  }
-
   html {
     scroll-behavior: smooth;
-    font-family: var(--font-sans);
-    color: var(--sdk-navy);
-    background-color: var(--sdk-light);
+    @apply font-body-md bg-surface text-ink;
   }
 
   h1, h2, h3, .font-serif-display {
-    font-family: var(--font-serif);
+    @apply font-h1;
+  }
+}
+
+@layer components {
+  .border-hairline {
+    border-color: rgba(10, 10, 10, 0.14);
+  }
+
+  .border-hairline-dark {
+    border-color: rgba(247, 247, 245, 0.16);
+  }
+
+  .font-mono-meta {
+    @apply font-label-eyebrow;
+  }
+
+  .sdk-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-primary text-on-primary text-button-label uppercase px-6 py-3.5 hover:bg-accent hover:text-on-accent transition-colors duration-fast;
+  }
+
+  .sdk-btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-accent text-on-accent text-button-label uppercase px-6 py-3.5 hover:bg-accent-hover transition-colors duration-fast;
+  }
+
+  .sdk-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-hairline bg-surface-card text-ink text-button-label uppercase px-6 py-3.5 hover:bg-primary hover:text-on-primary transition-colors duration-fast;
+  }
+
+  .sdk-btn-academic {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-secondary text-on-secondary text-button-label uppercase px-6 py-3.5 hover:bg-primary transition-colors duration-fast;
+  }
+
+  .sdk-eyebrow {
+    @apply font-label-eyebrow text-label-eyebrow uppercase text-secondary;
+  }
+
+  .sdk-eyebrow-dark {
+    @apply font-label-eyebrow text-label-eyebrow uppercase text-accent-soft;
+  }
+
+  .sdk-card {
+    @apply bg-surface-card text-ink rounded-md border border-hairline transition-colors duration-base;
+  }
+
+  .editorial-drop-cap::first-letter {
+    float: left;
+    font-family: 'Libre Caslon Text', Georgia, serif;
+    font-size: 4.1rem;
+    line-height: 0.82;
+    padding-right: 0.65rem;
+    padding-top: 0.25rem;
+    font-weight: 700;
+    color: #0A0A0A;
   }
 }
 
@@ -39,7 +78,7 @@
 .animate-sdk-marquee {
   display: flex;
   width: max-content;
-  animation: sdk-marquee 26s linear infinite;
+  animation: sdk-marquee 28s linear infinite;
 }
 
 .animate-sdk-marquee:hover {
@@ -52,11 +91,11 @@
   }
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #0a0a0a !important;
   }
   .print-report-sheet {
     box-shadow: none !important;
-    border: 1px solid #cbd5e1 !important;
+    border: 1px solid #0a0a0a !important;
     margin: 0 !important;
     padding: 20px !important;
   }

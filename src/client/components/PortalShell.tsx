@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { GraduationCap, Globe, LogOut, Menu, X } from 'lucide-react';
+import { Globe, LogOut, Menu, X } from 'lucide-react';
 import { getRoleLabel, useAuth } from '../context/AuthContext';
 
 export interface PortalTab {
@@ -39,21 +39,23 @@ export function PortalShell({
   };
 
   return (
-    <div className="min-h-screen bg-[#f1f5f9] flex">
-      {/* Sidebar */}
+    <div className="min-h-screen bg-surface-portal text-ink flex">
+      {/* Obsidian Architectural Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-68 bg-[#0f172a] text-white flex flex-col transition-transform lg:static lg:translate-x-0 no-print ${
+        className={`fixed inset-y-0 left-0 z-40 w-sidebar bg-primary text-on-primary border-r border-hairline-dark flex flex-col transition-transform duration-base lg:static lg:translate-x-0 no-print ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="p-5 border-b border-white/10 flex items-center justify-between">
+        <div className="p-5 border-b border-hairline-dark flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-[#facc15] text-[#0f172a] flex items-center justify-center shrink-0">
-              <GraduationCap className="w-6 h-6" />
+            <div className="w-9 h-9 bg-accent text-on-accent flex items-center justify-center font-serif-display font-bold text-sm shrink-0">
+              SK
             </div>
             <div className="leading-tight">
-              <div className="font-serif-display text-sm text-white">SDK KARYA</div>
-              <div className="text-[10px] uppercase tracking-[0.14em] text-[#fae695]">
+              <div className="font-serif-display text-sm font-bold tracking-tight text-white uppercase">
+                SDK Karya
+              </div>
+              <div className="font-mono-meta text-[10px] uppercase tracking-[0.14em] text-accent-soft">
                 {portalTitle}
               </div>
             </div>
@@ -61,22 +63,22 @@ export function PortalShell({
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
-            className="lg:hidden p-1.5 rounded-lg hover:bg-white/10"
+            className="lg:hidden p-1.5 border border-hairline-dark hover:bg-white/10"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* User Profile Badge */}
+        {/* User Profile Strip */}
         {user && (
-          <div className="p-4 mx-3 mt-4 rounded-xl bg-white/5 border border-white/10">
+          <div className="p-4 border-b border-hairline-dark">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#facc15] text-[#0f172a] font-bold text-sm flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 bg-secondary text-on-secondary font-mono-meta font-bold text-xs flex items-center justify-center shrink-0">
                 {user.avatarInitials}
               </div>
               <div className="min-w-0">
                 <div className="text-sm font-semibold text-white truncate">{user.fullName}</div>
-                <div className="text-[11px] text-[#fae695] truncate">
+                <div className="font-mono-meta text-[10px] uppercase tracking-[0.1em] text-accent-soft truncate">
                   {user.title || getRoleLabel(user.role)}
                 </div>
               </div>
@@ -84,9 +86,9 @@ export function PortalShell({
           </div>
         )}
 
-        {/* Nav Tabs */}
-        <nav className="flex-1 p-3 space-y-1 overflow-y-auto mt-2">
-          {tabs.map((tab) => {
+        {/* Navigation Tabs */}
+        <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
+          {tabs.map((tab, idx) => {
             const active = activeTab === tab.id;
             return (
               <button
@@ -96,20 +98,21 @@ export function PortalShell({
                   onSelectTab(tab.id);
                   setSidebarOpen(false);
                 }}
-                className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-sm text-xs font-medium transition-colors duration-fast ${
                   active
-                    ? 'bg-[#facc15] text-[#0f172a] font-semibold shadow-xs'
-                    : 'text-white/80 hover:bg-white/10 hover:text-white'
+                    ? 'bg-accent text-on-accent font-semibold'
+                    : 'text-on-primary/80 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                <span className="flex items-center gap-3 min-w-0">
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <span className="font-mono-meta text-[10px] opacity-65">0{idx + 1}</span>
                   {tab.icon}
                   <span className="truncate">{tab.label}</span>
                 </span>
                 {tab.badge && tab.badge > 0 ? (
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
-                      active ? 'bg-[#0f172a] text-[#facc15]' : 'bg-[#facc15] text-[#0f172a]'
+                    className={`px-1.5 py-0.5 font-mono-meta text-[10px] font-bold ${
+                      active ? 'bg-primary text-accent' : 'bg-accent text-on-accent'
                     }`}
                   >
                     {tab.badge}
@@ -121,26 +124,25 @@ export function PortalShell({
         </nav>
 
         {/* Footer Actions */}
-        <div className="p-3 border-t border-white/10 space-y-1">
+        <div className="p-3 border-t border-hairline-dark space-y-1">
           <Link
             to="/"
-            className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-white/80 hover:bg-white/10 hover:text-white transition-colors"
+            className="flex items-center gap-2.5 px-3 py-2.5 rounded-sm font-mono-meta text-[11px] uppercase tracking-[0.1em] text-on-primary/75 hover:bg-white/10 hover:text-white transition-colors"
           >
-            <Globe className="w-4 h-4" />
-            Lihat Website Sekolah
+            <Globe className="w-3.5 h-3.5" />
+            Website Sekolah
           </Link>
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-red-300 hover:bg-red-500/15 transition-colors"
+            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-sm font-mono-meta text-[11px] uppercase tracking-[0.1em] text-red-300 hover:bg-red-500/15 transition-colors"
           >
-            <LogOut className="w-4 h-4" />
+            <LogOut className="w-3.5 h-3.5" />
             Keluar Akun
           </button>
         </div>
       </aside>
 
-      {/* Backdrop for mobile sidebar */}
       {sidebarOpen && (
         <div
           className="fixed inset-0 z-30 bg-black/50 lg:hidden no-print"
@@ -148,22 +150,24 @@ export function PortalShell({
         />
       )}
 
-      {/* Main Content Area */}
+      {/* Main Content Workspace */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 no-print">
+        <header className="sticky top-0 z-20 bg-surface-card border-b border-hairline px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 no-print">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"
+              className="lg:hidden p-2 border border-hairline text-ink hover:bg-surface-muted"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4" />
             </button>
             <div className="min-w-0">
-              <h1 className="font-serif-display text-lg sm:text-xl text-[#0f172a] truncate">
+              <h1 className="font-serif-display text-lg sm:text-xl text-ink truncate">
                 {portalTitle}
               </h1>
-              <p className="text-xs text-slate-500 hidden sm:block truncate">{portalSubtitle}</p>
+              <p className="font-mono-meta text-[10px] uppercase tracking-[0.12em] text-ink-muted hidden sm:block truncate">
+                {portalSubtitle}
+              </p>
             </div>
           </div>
           {headerExtra && <div className="shrink-0">{headerExtra}</div>}

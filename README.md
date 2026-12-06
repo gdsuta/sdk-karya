@@ -8,10 +8,21 @@ Website resmi hasil kloning dan pengembangan dari [sdkatolikkarya.sch.id](https:
 4. **Learning Portal & LMS Murid (`/portal/belajar`)** — Katalog mata pelajaran, modul materi terstruktur, kuis evaluasi mandiri dengan penilaian otomatis, pengumpulan tugas daring, dan rapor perkembangan
 
 ## Tech Stack
-- **Frontend**: React 19, Vite, TypeScript, Tailwind CSS v4, React Router, Lucide Icons
+- **Design System**: [DESIGN.md](./DESIGN.md) (`@google/design.md` spec + Tailwind v3 & W3C DTCG token export)
+- **Frontend**: React 19, Vite, TypeScript, Tailwind CSS, React Router, Lucide Icons
 - **Backend & Hosting**: Cloudflare Workers + Static Assets + Hono API
 - **Database**: Cloudflare D1 (SQLite)
 - **Keamanan Auth**: Web Crypto PBKDF2-SHA256 (100.000 iterasi) + HTTP-only Session Cookies
+
+## Sistem Desain (`DESIGN.md`)
+Seluruh warna, tipografi, spasi, radius sudut, dan panduan komponen dikelola di [`DESIGN.md`](./DESIGN.md) menggunakan spesifikasi [google-labs-code/design.md](https://github.com/google-labs-code/design.md):
+```bash
+# Validasi struktur, referensi token, dan rasio kontras WCAG AA
+npm run design:lint
+
+# Sinkronkan token ke design-tokens/tailwind.theme.json & design-tokens/tokens.json
+npm run design:sync
+```
 
 ## Akun Demo (Seed Data)
 Kata sandi semua akun demo: `Karya2026!`

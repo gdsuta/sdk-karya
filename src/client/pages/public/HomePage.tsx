@@ -1,17 +1,46 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  BookOpen,
-  Calendar,
-  ClipboardCheck,
-  GraduationCap,
-  ShieldCheck,
-  Users,
-} from 'lucide-react';
-import { ACHIEVEMENTS, PRINCIPAL_GREETING, SCHOOL_INFO } from '../../data/schoolData';
+import { ArrowUpRight } from 'lucide-react';
+import { PRINCIPAL_GREETING, SCHOOL_INFO } from '../../data/schoolData';
 import { api } from '../../lib/api';
 import type { NewsPostItem } from '../../../shared/types';
+
+const SWISS_STATS = [
+  { numeral: 'A', eyebrow: 'Akreditasi Resmi', label: 'Kualifikasi BAN-S/M Unggul' },
+  { numeral: '04', eyebrow: 'Pilar Karakter', label: 'Program Unggulan SDK TETRALOGI' },
+  { numeral: '40', eyebrow: 'Unit Komputer', label: 'Laboratorium TIK & Literasi Digital' },
+  { numeral: '15', eyebrow: 'Ekstrakurikuler', label: 'Pengembangan Bakat & Minat Murid' },
+];
+
+const DIGITAL_PORTALS = [
+  {
+    index: '01',
+    role: 'teacher',
+    title: 'Portal Guru & Staf',
+    tag: 'AKADEMIK · LMS · CMS',
+    description:
+      'Kelola kelas, terbitkan modul & kuis interaktif LMS, nilai tugas murid, catat absensi harian, susun Rapor Kurikulum Merdeka & 4 Pilar Karakter, serta kelola publikasi berita dan verifikasi PPDB.',
+    cta: 'Masuk Portal Guru',
+  },
+  {
+    index: '02',
+    role: 'parent',
+    title: 'Portal Orang Tua',
+    tag: 'MULTI-ANAK · RAPOR · KOMUNIKASI',
+    description:
+      'Pantau kehadiran anak secara real-time, progres modul LMS, nilai tugas, Rapor Perkembangan & Karakter siap cetak PDF, dan kirim pesan resmi langsung ke Wali Kelas.',
+    cta: 'Masuk Portal Orang Tua',
+  },
+  {
+    index: '03',
+    role: 'student',
+    title: 'Learning Portal & LMS',
+    tag: 'MODUL · KUIS OTOMATIS · TUGAS',
+    description:
+      'Ruang belajar digital terstruktur bagi murid kelas 1–6: baca materi pelajaran terformat rapi, kerjakan Kuis Evaluasi Mandiri berpenilaian otomatis, dan kumpulkan tugas daring.',
+    cta: 'Masuk Ruang Belajar',
+  },
+];
 
 export function HomePage() {
   const [news, setNews] = useState<NewsPostItem[]>([]);
@@ -23,249 +52,273 @@ export function HomePage() {
       .catch(() => setNews([]));
   }, []);
 
-  const marqueeItems = Array.from({ length: 8 }, () => 'DISIPLIN  -  JUJUR  -  TERAMPIL  -  MANDIRI');
+  const marqueeItems = Array.from({ length: 8 }, () => 'DISIPLIN · JUJUR · TERAMPIL · MANDIRI');
 
   return (
-    <div>
-      {/* 1. HERO SECTION */}
-      <section className="relative min-h-[600px] lg:min-h-[650px] flex flex-col justify-between overflow-hidden bg-[#0f172a]">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${SCHOOL_INFO.images.heroCourtyard})` }}
-        />
-        <div className="absolute inset-0 bg-[#0f172a]/75" />
+    <div className="bg-surface text-ink">
+      {/* 1. ASYMMETRIC ARCHITECTURAL EDITORIAL HERO */}
+      <section className="border-b border-hairline">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-stretch">
+          {/* Left Editorial Column */}
+          <div className="lg:col-span-5 flex flex-col justify-between border-l-2 border-primary pl-6 py-2">
+            <div>
+              <p className="font-mono-meta text-[11px] uppercase tracking-[0.16em] text-secondary mb-6 flex items-center gap-2">
+                <span className="inline-block w-2 h-2 bg-secondary" />
+                {SCHOOL_INFO.foundation}
+              </p>
+              <h1 className="font-serif-display text-5xl sm:text-6xl lg:text-[68px] leading-[1.02] tracking-[-0.025em] text-ink mb-6">
+                SDK Karya
+                <br />
+                Singaraja
+              </h1>
+              <p className="text-base text-ink-muted leading-relaxed mb-8 max-w-md">
+                Membina generasi murid yang unggul secara akademis, berintegritas moral, serta siap menghadapi tantangan masa depan melalui pendidikan berkarakter.
+              </p>
+            </div>
 
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 pt-20 pb-14 max-w-5xl mx-auto">
-          <p className="text-xs sm:text-sm uppercase tracking-[0.22em] text-[#fae695] font-medium mb-4">
-            {SCHOOL_INFO.foundation}
-          </p>
-          <h1 className="font-serif-display text-4xl sm:text-6xl lg:text-[72px] leading-[1.2] text-[#fafcff] tracking-tight mb-6">
-            SDK KARYA SINGARAJA
-          </h1>
-          <p className="font-serif-display text-base sm:text-lg text-[#fafcff]/90 max-w-3xl leading-relaxed mb-10">
-            Membina generasi murid yang unggul secara akademis, berintegritas moral, serta siap menghadapi tantangan masa depan melalui pendidikan berkarakter.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              to="/fasilitas-sekolah"
-              className="px-7 py-3.5 rounded-lg bg-[#facc15] text-[#000000] font-semibold text-sm hover:bg-[#eab308] transition-colors shadow-lg"
-            >
-              Fasilitas Sekolah
-            </Link>
-            <Link
-              to="/profil"
-              className="px-7 py-3.5 rounded-lg bg-[#e7e9ed] text-[#000000] font-semibold text-sm hover:bg-white transition-colors shadow-lg"
-            >
-              Profil Sekolah
-            </Link>
-            <Link
-              to="/masuk"
-              className="px-7 py-3.5 rounded-lg border border-[#facc15]/80 text-[#fafcff] font-semibold text-sm hover:bg-[#facc15] hover:text-[#0f172a] transition-colors"
-            >
-              Masuk Portal & LMS
-            </Link>
+            <div className="space-y-4">
+              <div className="flex flex-wrap gap-3">
+                <Link to="/ppdb" className="sdk-btn-primary">
+                  Daftar PPDB <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <Link to="/profil" className="sdk-btn-secondary">
+                  Profil Sekolah
+                </Link>
+              </div>
+              <div className="pt-4 border-t border-hairline flex items-center justify-between text-xs">
+                <span className="font-mono-meta uppercase tracking-[0.12em] text-ink-muted">
+                  Portal Digital Aktif
+                </span>
+                <Link
+                  to="/masuk"
+                  className="font-mono-meta uppercase tracking-[0.12em] font-semibold text-secondary hover:text-ink inline-flex items-center gap-1"
+                >
+                  Guru · Orang Tua · LMS <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
           </div>
-        </div>
 
-        {/* Iconic bottom marquee strip */}
-        <div className="relative z-10 bg-[#0f172a]/60 border-t border-white/15 py-3.5 overflow-hidden">
-          <div className="animate-sdk-marquee gap-12 text-xs sm:text-sm tracking-[0.2em] text-[#fafcff]/90 font-medium">
-            {marqueeItems.map((text, idx) => (
-              <span key={idx} className="whitespace-nowrap px-6">
-                {text}
-              </span>
-            ))}
+          {/* Right Architectural Framed Photograph + Marquee */}
+          <div className="lg:col-span-7 flex flex-col border border-hairline bg-surface-card p-2.5 relative">
+            {/* Subtle L-shaped architectural corner ticks */}
+            <span className="pointer-events-none absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-primary" />
+            <span className="pointer-events-none absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-primary" />
+            <span className="pointer-events-none absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-primary" />
+            <span className="pointer-events-none absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-primary" />
+
+            <div className="relative min-h-[320px] sm:min-h-[420px] flex-1 overflow-hidden bg-surface-muted group">
+              <img
+                src={SCHOOL_INFO.images.heroCourtyard}
+                alt="Upacara Bendera SDK Karya Singaraja"
+                className="absolute inset-0 w-full h-full object-cover grayscale-[18%] contrast-[1.04] group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-slow"
+              />
+              <div className="absolute bottom-4 left-4 bg-primary/90 text-on-primary px-3.5 py-2 font-mono-meta text-[10px] uppercase tracking-[0.14em]">
+                {SCHOOL_INFO.branding} · {SCHOOL_INFO.tagline}
+              </div>
+            </div>
+
+            <div className="h-11 border-t border-hairline mt-2.5 flex items-center overflow-hidden bg-surface">
+              <div className="animate-sdk-marquee gap-10 font-mono-meta text-[11px] uppercase tracking-[0.2em] text-ink">
+                {marqueeItems.map((text, idx) => (
+                  <span key={idx} className="whitespace-nowrap px-4">
+                    {text}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. CAPAIAN SEKOLAH (#e7e9ed) */}
-      <section className="bg-[#e7e9ed] py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-sm text-[#0f172a]/80 mb-2">Capaian Sekolah</p>
-          <h2 className="font-serif-display text-3xl sm:text-5xl text-[#0f172a] mb-14">
-            <span className="text-[#1e3a8a] font-bold">Capaian Utama</span> Sekolah
-          </h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {ACHIEVEMENTS.map((item) => (
-              <div
-                key={item.label}
-                className="bg-white/70 rounded-xl p-6 border border-[#0f172a]/5 shadow-xs"
-              >
-                <div className="font-serif-display text-3xl sm:text-4xl text-[#0f172a] mb-2">
-                  {item.value}
+      {/* 2. HAIRLINE-DIVIDED SWISS METRICS BAND */}
+      <section className="border-b border-hairline bg-surface-card">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-primary/15 border-x border-hairline">
+            {SWISS_STATS.map((item) => (
+              <div key={item.eyebrow} className="p-8 flex flex-col justify-between">
+                <div className="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-secondary mb-6">
+                  {item.eyebrow}
                 </div>
-                <div className="text-sm text-[#0f172a]/80">{item.label}</div>
+                <div>
+                  <div className="font-serif-display text-6xl lg:text-[68px] leading-none text-ink mb-3">
+                    {item.numeral}
+                  </div>
+                  <div className="text-sm text-ink-muted">{item.label}</div>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. SAMBUTAN KEPALA SEKOLAH (#fafcff) */}
-      <section className="bg-[#fafcff] py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-7">
-            <p className="font-serif-display text-sm text-[#0f172a]/80 mb-3">
-              Sambutan Kepala Sekolah
-            </p>
-            <h2 className="font-serif-display text-3xl sm:text-5xl leading-[1.2] text-[#0f172a] mb-8">
-              <span className="text-[#1e3a8a]">Pendidikan Berkarakter</span> dan Mandiri
-            </h2>
-
-            <div className="space-y-4 font-serif-display text-[15px] leading-[1.85] text-[#0f172a]/90">
-              {PRINCIPAL_GREETING.map((paragraph, i) => (
-                <p key={i}>{paragraph}</p>
-              ))}
+      {/* 3. MAGAZINE-FEATURE SAMBUTAN KEPALA SEKOLAH */}
+      <section className="border-b border-hairline bg-surface py-section px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 mb-12 border-b border-hairline">
+            <div>
+              <p className="sdk-eyebrow mb-2">01 / Sambutan Kepala Sekolah</p>
+              <h2 className="font-serif-display text-3xl sm:text-5xl text-ink leading-[1.12]">
+                Pendidikan Berkarakter <span className="italic text-secondary">dan Mandiri</span>
+              </h2>
             </div>
-
-            <div className="mt-8 pt-6 border-t border-[#0f172a]/10">
-              <p className="font-bold text-sm text-[#0f172a] tracking-wide">
-                {SCHOOL_INFO.principalName} <span className="mx-2 text-[#1e3a8a]">|</span>{' '}
-                {SCHOOL_INFO.principalTitle}
-              </p>
-            </div>
+            <Link
+              to="/profil"
+              className="font-mono-meta text-xs uppercase tracking-[0.12em] text-ink hover:text-secondary inline-flex items-center gap-1.5"
+            >
+              Selengkapnya di Profil <ArrowUpRight className="w-4 h-4" />
+            </Link>
           </div>
 
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative max-w-sm w-full">
-              <div className="absolute -inset-3 rounded-2xl bg-[#facc15]/25 -z-10 translate-x-2 translate-y-2" />
-              <img
-                src={SCHOOL_INFO.images.principalPortrait}
-                alt={SCHOOL_INFO.principalName}
-                className="w-full rounded-xl shadow-lg object-cover aspect-[4/5] border border-[#0f172a]/10"
-              />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-7 space-y-5 text-[15px] leading-[1.85] text-ink/85">
+              <p className="editorial-drop-cap">{PRINCIPAL_GREETING[0]}</p>
+              <p>{PRINCIPAL_GREETING[1]}</p>
+
+              <blockquote className="my-8 py-5 px-6 border-l-2 border-secondary bg-surface-card border-y border-r border-hairline">
+                <p className="font-serif-display text-xl sm:text-2xl text-ink italic leading-snug">
+                  “Teknologi adalah sarana, sementara karakter adalah fondasi dalam mempersiapkan generasi masa depan.”
+                </p>
+              </blockquote>
+
+              <p>{PRINCIPAL_GREETING[3]}</p>
+              <p>{PRINCIPAL_GREETING[4]}</p>
+
+              <div className="pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div className="font-serif-display text-lg font-bold text-ink">
+                    {SCHOOL_INFO.principalName}
+                  </div>
+                  <div className="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                    {SCHOOL_INFO.principalTitle}
+                  </div>
+                </div>
+                <span className="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-secondary">
+                  Singaraja, Bali
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="border border-hairline bg-surface-card p-3">
+                <img
+                  src={SCHOOL_INFO.images.principalPortrait}
+                  alt={SCHOOL_INFO.principalName}
+                  className="w-full object-cover aspect-[4/5]"
+                />
+                <div className="pt-3 flex items-center justify-between font-mono-meta text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+                  <span>Fig. 01 — Kepala Sekolah</span>
+                  <span>{SCHOOL_INFO.branding}</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. EKOSISTEM DIGITAL SDK TETRALOGI (NEW POWER-UP PORTALS SHOWCASE) */}
-      <section className="bg-[#0f172a] text-[#fafcff] py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+      {/* 4. OBSIDIAN DIGITAL CAMPUS LAUNCHPAD (ZERO GENERIC ICON-CIRCLE CARDS) */}
+      <section className="bg-primary text-on-primary py-section px-4 sm:px-6 lg:px-8 border-b border-hairline-dark">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-hairline-dark">
             <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-[#facc15] font-semibold mb-2">
-                Ekosistem Digital {SCHOOL_INFO.branding}
-              </p>
-              <h2 className="font-serif-display text-3xl sm:text-4xl text-white">
+              <p className="sdk-eyebrow-dark mb-3">02 / Ekosistem Digital {SCHOOL_INFO.branding}</p>
+              <h2 className="font-serif-display text-3xl sm:text-5xl text-white leading-[1.12]">
                 Portal Terpadu Guru, Orang Tua & LMS
               </h2>
             </div>
-            <Link
-              to="/masuk"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308] transition-colors self-start"
-            >
-              Masuk ke Portal Sekarang
-              <ArrowRight className="w-4 h-4" />
+            <Link to="/masuk" className="sdk-btn-accent self-start">
+              Buka Gerbang Portal <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="rounded-xl bg-white/5 border border-white/10 p-6 hover:border-[#facc15]/60 transition-colors">
-              <div className="w-11 h-11 rounded-lg bg-[#facc15]/15 text-[#facc15] flex items-center justify-center mb-4">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <h3 className="font-serif-display text-xl text-white mb-2">Portal Guru & Staf</h3>
-              <p className="text-sm text-white/75 leading-relaxed mb-4">
-                Kelola kelas, modul pembelajaran LMS, penilaian tugas, absensi harian, pengisian Rapor Kurikulum Merdeka & 4 Pilar Karakter, serta publikasi berita dan verifikasi PPDB.
-              </p>
+          <div className="divide-y divide-white/15">
+            {DIGITAL_PORTALS.map((portal) => (
               <Link
-                to="/masuk?role=teacher"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#facc15] hover:underline"
+                key={portal.index}
+                to={`/masuk?role=${portal.role}`}
+                className="group py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center hover:bg-white/[0.03] px-2 transition-colors duration-fast"
               >
-                Login Guru & Staf <ArrowRight className="w-4 h-4" />
+                <div className="lg:col-span-1 font-mono-meta text-sm text-accent-soft">
+                  {portal.index}
+                </div>
+                <div className="lg:col-span-4">
+                  <div className="font-mono-meta text-[10px] uppercase tracking-[0.14em] text-on-primary/55 mb-1 flex items-center gap-2">
+                    <span className="inline-block w-1.5 h-1.5 bg-accent" />
+                    {portal.tag}
+                  </div>
+                  <h3 className="font-serif-display text-2xl sm:text-3xl text-white group-hover:text-accent transition-colors duration-fast">
+                    {portal.title}
+                  </h3>
+                </div>
+                <p className="lg:col-span-5 text-sm text-on-primary/75 leading-relaxed">
+                  {portal.description}
+                </p>
+                <div className="lg:col-span-2 flex lg:justify-end">
+                  <span className="font-mono-meta text-xs uppercase tracking-[0.12em] text-accent inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-transform duration-fast">
+                    {portal.cta} <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                </div>
               </Link>
-            </div>
-
-            <div className="rounded-xl bg-white/5 border border-white/10 p-6 hover:border-[#facc15]/60 transition-colors">
-              <div className="w-11 h-11 rounded-lg bg-[#facc15]/15 text-[#facc15] flex items-center justify-center mb-4">
-                <Users className="w-6 h-6" />
-              </div>
-              <h3 className="font-serif-display text-xl text-white mb-2">Portal Orang Tua</h3>
-              <p className="text-sm text-white/75 leading-relaxed mb-4">
-                Pantau kehadiran anak secara langsung, progres modul belajar, nilai tugas, Rapor Perkembangan & Karakter siap cetak, serta komunikasi resmi bersama Wali Kelas.
-              </p>
-              <Link
-                to="/masuk?role=parent"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#facc15] hover:underline"
-              >
-                Login Orang Tua <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            <div className="rounded-xl bg-white/5 border border-white/10 p-6 hover:border-[#facc15]/60 transition-colors">
-              <div className="w-11 h-11 rounded-lg bg-[#facc15]/15 text-[#facc15] flex items-center justify-center mb-4">
-                <BookOpen className="w-6 h-6" />
-              </div>
-              <h3 className="font-serif-display text-xl text-white mb-2">
-                Learning Portal & LMS
-              </h3>
-              <p className="text-sm text-white/75 leading-relaxed mb-4">
-                Akses materi pelajaran interaktif, kuis evaluasi mandiri dengan skor otomatis, pengumpulan tugas daring, dan pemantauan rapor perkembangan belajar murid.
-              </p>
-              <Link
-                to="/masuk?role=student"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#facc15] hover:underline"
-              >
-                Masuk Ruang Belajar <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 5. DINAMIKA SEKOLAH — AGENDA KEGIATAN TERKINI (#fafcff) */}
-      <section className="bg-[#fafcff] py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+      {/* 5. BROADSHEET 2-COLUMN NEWS JOURNAL (LIVE D1) */}
+      <section className="bg-surface py-section px-4 sm:px-6 lg:px-8 border-b border-hairline">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 mb-10 border-b border-hairline">
             <div>
-              <p className="font-serif-display text-sm text-[#0f172a]/75 mb-2">Dinamika Sekolah</p>
-              <h2 className="font-serif-display text-3xl sm:text-5xl text-[#0f172a]">
-                Agenda Kegiatan <span className="text-[#1e3a8a]">Terkini</span>
+              <p className="sdk-eyebrow mb-2">03 / Dinamika Sekolah</p>
+              <h2 className="font-serif-display text-3xl sm:text-5xl text-ink">
+                Agenda & Liputan <span className="italic text-secondary">Terkini</span>
               </h2>
-              <p className="font-serif-display text-sm text-[#0f172a]/75 mt-3">
-                Dokumentasi kegiatan pembelajaran dan pengembangan bakat murid di lingkungan sekolah.
-              </p>
             </div>
             <Link
               to="/berita-kegiatan"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1e3a8a] hover:underline shrink-0"
+              className="font-mono-meta text-xs uppercase tracking-[0.12em] text-ink hover:text-secondary inline-flex items-center gap-1.5 shrink-0"
             >
-              Lihat Semua Berita <ArrowRight className="w-4 h-4" />
+              Arsip Berita Lengkap <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-primary/15 border border-hairline">
             {news.map((post) => (
               <Link
                 key={post.id}
                 to={`/berita-kegiatan?artikel=${encodeURIComponent(post.slug)}`}
-                className="group bg-white rounded-xl overflow-hidden border border-[#0f172a]/10 shadow-xs hover:shadow-md transition-all flex flex-col"
+                className="group bg-surface-card p-6 sm:p-8 flex flex-col justify-between hover:bg-surface transition-colors duration-fast"
               >
-                <div className="aspect-[4/3] overflow-hidden bg-[#e7e9ed]">
-                  <img
-                    src={post.imageUrl || SCHOOL_INFO.images.heroCourtyard}
-                    alt={post.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="p-5 flex-1 flex flex-col">
-                  <div className="flex items-center justify-between gap-2 text-xs text-[#1e3a8a] font-semibold mb-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#1e3a8a]/10">
-                      {post.category}
-                    </span>
-                    <span className="text-[#0f172a]/60 inline-flex items-center gap-1 font-normal">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {post.publishedAt}
+                <div>
+                  <div className="relative aspect-[16/10] overflow-hidden bg-surface-muted mb-6 border border-hairline">
+                    <img
+                      src={post.imageUrl || SCHOOL_INFO.images.heroCourtyard}
+                      alt={post.title}
+                      className="w-full h-full object-cover grayscale-[12%] group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-slow"
+                    />
+                    <span className="absolute top-3 right-3 w-9 h-9 bg-primary text-on-primary flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-fast">
+                      <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </div>
-                  <h3 className="font-serif-display text-base text-[#0f172a] group-hover:text-[#1e3a8a] leading-snug mb-2 line-clamp-2">
+
+                  <div className="pt-3 border-t border-hairline flex items-center justify-between font-mono-meta text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-3">
+                    <span className="text-secondary font-semibold">{post.category}</span>
+                    <span>{post.publishedAt}</span>
+                  </div>
+
+                  <h3 className="font-serif-display text-xl sm:text-2xl text-ink group-hover:text-secondary leading-snug mb-3 transition-colors duration-fast">
                     {post.title}
                   </h3>
-                  <p className="text-xs text-[#0f172a]/70 line-clamp-3 mt-auto">{post.excerpt}</p>
+                  <p className="text-sm text-ink-muted leading-relaxed line-clamp-2">
+                    {post.excerpt}
+                  </p>
+                </div>
+
+                <div className="pt-5 mt-5 border-t border-hairline font-mono-meta text-[11px] uppercase tracking-[0.12em] text-ink flex items-center justify-between">
+                  <span>{post.authorName}</span>
+                  <span className="inline-flex items-center gap-1 group-hover:text-secondary">
+                    Baca Artikel <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
                 </div>
               </Link>
             ))}
@@ -273,32 +326,32 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 6. PPDB CALLOUT BAND */}
-      <section className="bg-[#e7e9ed] py-16 px-4 sm:px-6 lg:px-8 border-t border-[#0f172a]/10">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1e3a8a] mb-2">
-              Penerimaan Peserta Didik Baru (PPDB / SPMB)
-            </p>
-            <h2 className="font-serif-display text-2xl sm:text-4xl text-[#0f172a]">
-              Bergabung Bersama Keluarga Besar SDK Karya Singaraja
-            </h2>
-          </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <Link
-              to="/ppdb"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308] transition-colors shadow-sm"
-            >
-              <ClipboardCheck className="w-4 h-4" />
-              Daftar PPDB Online
-            </Link>
-            <Link
-              to="/kontak"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#0f172a] text-white font-semibold text-sm hover:bg-[#1e293b] transition-colors"
-            >
-              <GraduationCap className="w-4 h-4" />
-              Hubungi Panitia
-            </Link>
+      {/* 6. CORNER-MARKED WARM STONE PPDB CALLOUT */}
+      <section className="bg-surface-muted py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto border border-hairline bg-surface-card p-8 sm:p-12 relative">
+          <span className="pointer-events-none absolute -top-px -left-px w-4 h-4 border-t-2 border-l-2 border-primary" />
+          <span className="pointer-events-none absolute -top-px -right-px w-4 h-4 border-t-2 border-r-2 border-primary" />
+          <span className="pointer-events-none absolute -bottom-px -left-px w-4 h-4 border-b-2 border-l-2 border-primary" />
+          <span className="pointer-events-none absolute -bottom-px -right-px w-4 h-4 border-b-2 border-r-2 border-primary" />
+
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="max-w-2xl">
+              <p className="sdk-eyebrow mb-2">04 / Penerimaan Murid Baru (SPMB / PPDB)</p>
+              <h2 className="font-serif-display text-3xl sm:text-4xl text-ink leading-tight mb-3">
+                Bergabung Bersama Keluarga Besar SDK Karya Singaraja
+              </h2>
+              <p className="text-sm text-ink-muted leading-relaxed">
+                Pendaftaran gelombang utama dibuka hingga 30 Juni. Proses pendaftaran online transparan dan terpantau langsung oleh Panitia SPMB.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link to="/ppdb" className="sdk-btn-accent">
+                Daftar PPDB Online <ArrowUpRight className="w-4 h-4" />
+              </Link>
+              <Link to="/kontak" className="sdk-btn-secondary">
+                Hubungi Panitia
+              </Link>
+            </div>
           </div>
         </div>
       </section>

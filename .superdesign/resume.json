@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "targets": {
+    "/": {
+      "targetKind": "existing-ui",
+      "projectId": "f4e696a4-279f-4864-8262-0151b2dc8655",
+      "baselineDraftId": "7e8bfa33-38a7-4327-ae8f-b5974619d5c4",
+      "activeDraftId": "7e8bfa33-38a7-4327-ae8f-b5974619d5c4",
+      "designSystemPath": ".superdesign/design-system.md",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "src/client/components/PublicLayout.tsx",
+        "src/client/pages/public/HomePage.tsx",
+        "src/client/data/schoolData.ts",
+        "src/client/index.css",
+        "tailwind.config.js"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "27161b413c143e9a137e96f7046fb95b0f358c859b204b8b0bc81b5b7d15af03",
+        "src/client/components/PublicLayout.tsx": "4c13471f5a5a40f4d7d713f96884df712ed7f66f81f8b716f1bd404365041e0e",
+        "src/client/pages/public/HomePage.tsx": "fcd13cee0da57b348c23aa17261ec8976ce5f839261b5bdbcc2fe060feeb0d2b",
+        "src/client/data/schoolData.ts": "9f95de50006428596197e8509aec18da3eba1406fe23a18e72c1cc3f21c8fe12",
+        "src/client/index.css": "5fb717274d8c6869c2c719930ae970430b8400fa9b41b7fa57818ac203cd3fb2",
+        "tailwind.config.js": "ffc8ae5a14273ad2f9b2a1f62d66da961640b857e2d850b06ef99c7665037f5d"
+      },
+      "drafts": {
+        "7e8bfa33-38a7-4327-ae8f-b5974619d5c4": {
+          "title": "Current Homepage (Baseline)",
+          "visualDirection": "existing-ui baseline reproduction",
+          "currentVersion": 1
+        },
+        "49afc31c-3285-4eaf-8493-0ca213c2dbd5": {
+          "title": "SDK Karya Singaraja - Architectural Heritage",
+          "visualDirection": "warm paper #F7F7F5, heritage forest #1A3C2B, gold #F4D35E, 1px hairline Bento, Space Grotesk + JetBrains Mono",
+          "parentDraftId": "7e8bfa33-38a7-4327-ae8f-b5974619d5c4",
+          "currentVersion": 1
+        },
+        "e94796c3-1c10-4f81-b61e-76d5a87a5538": {
+          "title": "SDK Karya Singaraja - Modern Swiss Editorial",
+          "visualDirection": "crisp white #FFFFFF, obsidian #0A0A0A, warm stone #F4F3EF, gold #EAB308 accent, editorial serif + Inter Swiss broadsheet",
+          "parentDraftId": "7e8bfa33-38a7-4327-ae8f-b5974619d5c4",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-12-06T12:44:52.688Z"
+    }
+  }
+}
