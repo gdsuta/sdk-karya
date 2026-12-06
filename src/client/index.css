@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-serif: 'Libre Caslon Text', Georgia, serif;
+    --font-sans: 'Karla', system-ui, -apple-system, sans-serif;
+    --font-accent: 'Nunito Sans', sans-serif;
+    --sdk-navy: #0f172a;
+    --sdk-royal: #1e3a8a;
+    --sdk-gold: #facc15;
+    --sdk-gold-soft: #fae695;
+    --sdk-light: #fafcff;
+    --sdk-muted: #e7e9ed;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--sdk-navy);
+    background-color: var(--sdk-light);
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: var(--font-serif);
+  }
+}
+
+@keyframes sdk-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-sdk-marquee {
+  display: flex;
+  width: max-content;
+  animation: sdk-marquee 26s linear infinite;
+}
+
+.animate-sdk-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .print-report-sheet {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    margin: 0 !important;
+    padding: 20px !important;
+  }
+}

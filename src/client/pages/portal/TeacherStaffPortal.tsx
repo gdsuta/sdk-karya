@@ -1,0 +1,1573 @@
+import React, { useEffect, useState } from 'react';
+import {
+  Award,
+  BookOpen,
+  CalendarCheck,
+  CheckCircle2,
+  ClipboardCheck,
+  FilePlus2,
+  LayoutDashboard,
+  Mail,
+  Newspaper,
+  Plus,
+  Save,
+  Send,
+  Trash2,
+  Users,
+} from 'lucide-react';
+import { PortalShell, type PortalTab } from '../../components/PortalShell';
+import { ProgressReportCard } from '../../components/ProgressReportCard';
+import { api } from '../../lib/api';
+import { useAuth } from '../../context/AuthContext';
+import type {
+  AcademicScoreItem,
+  CourseItem,
+  MessageItem,
+  NewsPostItem,
+  ProgressReportItem,
+} from '../../../shared/types';
+
+interface OverviewStats {
+  totalStudents: number;
+  totalCourses: number;
+  pendingSubmissions: number;
+  openInquiries: number;
+  pendingPpdb: number;
+  unreadMessages: number;
+}
+
+interface ClassRow {
+  id: string;
+  name: string;
+  gradeLevel: number;
+  academicYear: string;
+  homeroomTeacherName: string;
+}
+
+interface StudentRow {
+  id: string;
+  nis: string;
+  nisn: string;
+  fullName: string;
+  classId: string;
+  className: string;
+  gender: 'L' | 'P';
+  parentName: string;
+  parentUserId: string | null;
+}
+
+interface SubmissionRow {
+  id: string;
+  assignmentTitle: string;
+  assignmentType: string;
+  maxScore: number;
+  courseTitle: string;
+  courseCode: string;
+  studentName: string;
+  className: string;
+  answerText: string;
+  status: 'submitted' | 'graded' | 'revision';
+  score: number | null;
+  feedback: string;
+  submittedAt: string;
+}
+
+interface AttendanceEntry {
+  studentId: string;
+  nis: string;
+  studentName: string;
+  className: string;
+  status: 'hadir' | 'izin' | 'sakit' | 'alpa';
+  note: string;
+}
+
+interface InquiryRow {
+  id: string;
+  full_name: string;
+  email: string;
+  whatsapp: string;
+  message: string;
+  status: 'baru' | 'dibalas' | 'selesai';
+  created_at: string;
+}
+
+interface PpdbRow {
+  id: string;
+  student_name: string;
+  birth_date: string;
+  parent_name: string;
+  parent_whatsapp: string;
+  parent_email: string;
+  track: string;
+  previous_school: string;
+  address: string;
+  status: 'menunggu' | 'verifikasi' | 'diterima' | 'ditolak';
+  created_at: string;
+}
+
+export function TeacherStaffPortal() {
+  const { user } = useAuth();
+  const [activeTab, setActiveTab] = useState('dashboard');
+  const [stats, setStats] = useState<OverviewStats>({
+    totalStudents: 0,
+    totalCourses: 0,
+    pendingSubmissions: 0,
+    openInquiries: 0,
+    pendingPpdb: 0,
+    unreadMessages: 0,
+  });
+
+  const [classes, setClasses] = useState<ClassRow[]>([]);
+  const [students, setStudents] = useState<StudentRow[]>([]);
+  const [courses, setCourses] = useState<CourseItem[]>([]);
+  const [submissions, setSubmissions] = useState<SubmissionRow[]>([]);
+  const [reports, setReports] = useState<ProgressReportItem[]>([]);
+  const [messages, setMessages] = useState<MessageItem[]>([]);
+  const [newsPosts, setNewsPosts] = useState<NewsPostItem[]>([]);
+  const [inquiries, setInquiries] = useState<InquiryRow[]>([]);
+  const [ppdbApps, setPpdbApps] = useState<PpdbRow[]>([]);
+
+  const [toast, setToast] = useState('');
+  const showToast = (m: string) => {
+    setToast(m);
+    setTimeout(() => setToast(''), 3500);
+  };
+
+  // LMS authoring state
+  const [newCourse, setNewCourse] = useState({
+    code: '',
+    title: '',
+    description: '',
+    classId: 'kelas-5a',
+    category: 'Wajib',
+    coverColor: '#1e3a8a',
+  });
+  const [lessonForm, setLessonForm] = useState({
+    courseId: 'crs-mtk-5a',
+    title: '',
+    summary: '',
+    contentMarkdown: '',
+    durationMinutes: 25,
+    quizQuestion: '',
+    opt0: '',
+    opt1: '',
+    opt2: '',
+    correctIndex: 0,
+  });
+  const [assignmentForm, setAssignmentForm] = useState({
+    courseId: 'crs-mtk-5a',
+    title: '',
+    instructions: '',
+    dueDate: '2026-12-20',
+    assignmentType: 'Tugas',
+  });
+
+  // Grading draft map
+  const [gradeDrafts, setGradeDrafts] = useState<Record<string, { score: string; feedback: string }>>(
+    {}
+  );
+
+  // Attendance state
+  const [attDate, setAttDate] = useState(new Date().toISOString().slice(0, 10));
+  const [attClassId, setAttClassId] = useState('kelas-5a');
+  const [attRecords, setAttRecords] = useState<AttendanceEntry[]>([]);
+
+  // Report editor state
+  const [editingStudentId, setEditingStudentId] = useState('std-1');
+  const [reportDraft, setReportDraft] = useState<{
+    semester: string;
+    academicScores: AcademicScoreItem[];
+    characterDisiplin: number;
+    characterJujur: number;
+    characterTerampil: number;
+    characterMandiri: number;
+    characterNotes: string;
+    homeroomNotes: string;
+    extracurricularNotes: string;
+    attendanceHadir: number;
+    attendanceSakit: number;
+    attendanceIzin: number;
+    attendanceAlpa: number;
+    published: boolean;
+  }>({
+    semester: 'Semester Ganjil 2026/2027',
+    academicScores: [],
+    characterDisiplin: 90,
+    characterJujur: 90,
+    characterTerampil: 90,
+    characterMandiri: 90,
+    characterNotes: '',
+    homeroomNotes: '',
+    extracurricularNotes: '',
+    attendanceHadir: 85,
+    attendanceSakit: 1,
+    attendanceIzin: 1,
+    attendanceAlpa: 0,
+    published: true,
+  });
+  const [showReportPreview, setShowReportPreview] = useState(false);
+
+  // Message composer state
+  const [msgForm, setMsgForm] = useState({ studentId: 'std-1', subject: '', body: '' });
+
+  // CMS News state
+  const [newsForm, setNewsForm] = useState({
+    title: '',
+    category: 'Berita',
+    excerpt: '',
+    content: '',
+    imageUrl: '',
+  });
+
+  const loadAll = async () => {
+    const [ov, cl, crs, subs, rpts, msgs, nws, inq, ppdb] = await Promise.all([
+      api.get<{ stats: OverviewStats }>('/api/portal/overview'),
+      api.get<{ classes: ClassRow[]; students: StudentRow[] }>('/api/portal/classes'),
+      api.get<{ courses: CourseItem[] }>('/api/lms/courses'),
+      api.get<{ submissions: SubmissionRow[] }>('/api/lms/submissions'),
+      api.get<{ reports: ProgressReportItem[] }>('/api/portal/progress-reports'),
+      api.get<{ messages: MessageItem[] }>('/api/portal/messages'),
+      api.get<{ posts: NewsPostItem[] }>('/api/portal/cms/news'),
+      api.get<{ inquiries: InquiryRow[] }>('/api/portal/cms/inquiries'),
+      api.get<{ applications: PpdbRow[] }>('/api/portal/cms/ppdb'),
+    ]);
+    setStats(ov.stats);
+    setClasses(cl.classes);
+    setStudents(cl.students);
+    setCourses(crs.courses);
+    setSubmissions(subs.submissions);
+    setReports(rpts.reports);
+    setMessages(msgs.messages);
+    setNewsPosts(nws.posts);
+    setInquiries(inq.inquiries);
+    setPpdbApps(ppdb.applications);
+
+    const gMap: Record<string, { score: string; feedback: string }> = {};
+    for (const s of subs.submissions) {
+      gMap[s.id] = { score: s.score !== null ? String(s.score) : '90', feedback: s.feedback || '' };
+    }
+    setGradeDrafts(gMap);
+  };
+
+  const loadAttendance = async (dateVal: string, classVal: string) => {
+    const res = await api.get<{ records: AttendanceEntry[] }>(
+      `/api/portal/attendance?date=${encodeURIComponent(dateVal)}&classId=${encodeURIComponent(classVal)}`
+    );
+    setAttRecords(res.records);
+  };
+
+  useEffect(() => {
+    void loadAll();
+  }, []);
+
+  useEffect(() => {
+    void loadAttendance(attDate, attClassId);
+  }, [attDate, attClassId]);
+
+  useEffect(() => {
+    const existing = reports.find((r) => r.studentId === editingStudentId);
+    if (existing) {
+      setReportDraft({
+        semester: existing.semester,
+        academicScores: existing.academicScores,
+        characterDisiplin: existing.characterDisiplin,
+        characterJujur: existing.characterJujur,
+        characterTerampil: existing.characterTerampil,
+        characterMandiri: existing.characterMandiri,
+        characterNotes: existing.characterNotes,
+        homeroomNotes: existing.homeroomNotes,
+        extracurricularNotes: existing.extracurricularNotes,
+        attendanceHadir: existing.attendanceHadir,
+        attendanceSakit: existing.attendanceSakit,
+        attendanceIzin: existing.attendanceIzin,
+        attendanceAlpa: existing.attendanceAlpa,
+        published: existing.published,
+      });
+    } else {
+      setReportDraft({
+        semester: 'Semester Ganjil 2026/2027',
+        academicScores: [
+          {
+            courseId: 'crs-mtk-5a',
+            subject: 'Matematika',
+            score: 88,
+            predicate: 'A',
+            competencyNote: 'Menunjukkan pemahaman baik pada operasi bilangan dan pecahan.',
+          },
+          {
+            courseId: 'crs-inf-5a',
+            subject: 'Informatika & Literasi Digital',
+            score: 90,
+            predicate: 'A',
+            competencyNote: 'Aktif praktik di Lab Komputer dan bijak dalam etika digital.',
+          },
+        ],
+        characterDisiplin: 90,
+        characterJujur: 92,
+        characterTerampil: 89,
+        characterMandiri: 88,
+        characterNotes: 'Menunjukkan perkembangan positif pada keempat pilar karakter SDK Karya.',
+        homeroomNotes: 'Terus tingkatkan semangat belajar dan kolaborasi di kelas.',
+        extracurricularNotes: 'Aktif mengikuti kegiatan ekstrakurikuler pilihan.',
+        attendanceHadir: 85,
+        attendanceSakit: 1,
+        attendanceIzin: 0,
+        attendanceAlpa: 0,
+        published: true,
+      });
+    }
+  }, [editingStudentId, reports]);
+
+  const handleCreateCourse = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await api.post('/api/lms/courses', newCourse);
+    setNewCourse({
+      code: '',
+      title: '',
+      description: '',
+      classId: 'kelas-5a',
+      category: 'Wajib',
+      coverColor: '#1e3a8a',
+    });
+    showToast('Mata pelajaran LMS berhasil ditambahkan!');
+    await loadAll();
+  };
+
+  const handleCreateLesson = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const quiz = lessonForm.quizQuestion.trim()
+      ? [
+          {
+            id: `q-${Date.now()}`,
+            question: lessonForm.quizQuestion.trim(),
+            options: [lessonForm.opt0, lessonForm.opt1, lessonForm.opt2].filter(Boolean),
+            correctIndex: lessonForm.correctIndex,
+            explanation: 'Jawaban benar sesuai pembahasan pada materi modul ini.',
+          },
+        ]
+      : [];
+    await api.post(`/api/lms/courses/${lessonForm.courseId}/lessons`, {
+      title: lessonForm.title,
+      summary: lessonForm.summary,
+      contentMarkdown: lessonForm.contentMarkdown,
+      durationMinutes: lessonForm.durationMinutes,
+      quiz,
+    });
+    setLessonForm({
+      ...lessonForm,
+      title: '',
+      summary: '',
+      contentMarkdown: '',
+      quizQuestion: '',
+      opt0: '',
+      opt1: '',
+      opt2: '',
+    });
+    showToast('Modul materi belajar berhasil diterbitkan ke LMS!');
+    await loadAll();
+  };
+
+  const handleCreateAssignment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await api.post(`/api/lms/courses/${assignmentForm.courseId}/assignments`, assignmentForm);
+    setAssignmentForm({ ...assignmentForm, title: '', instructions: '' });
+    showToast('Tugas baru berhasil dibagikan ke murid!');
+    await loadAll();
+  };
+
+  const handleGradeSubmission = async (subId: string, status: 'graded' | 'revision' = 'graded') => {
+    const draft = gradeDrafts[subId];
+    if (!draft) return;
+    await api.put(`/api/lms/submissions/${subId}/grade`, {
+      score: Number(draft.score),
+      feedback: draft.feedback,
+      status,
+    });
+    showToast('Nilai tugas murid berhasil disimpan!');
+    await loadAll();
+  };
+
+  const handleSaveAttendance = async () => {
+    await api.post('/api/portal/attendance', {
+      date: attDate,
+      records: attRecords.map((r) => ({
+        studentId: r.studentId,
+        status: r.status,
+        note: r.note,
+      })),
+    });
+    showToast(`Absensi tanggal ${attDate} berhasil disimpan!`);
+    await loadAttendance(attDate, attClassId);
+  };
+
+  const handleSaveReport = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await api.put(`/api/portal/progress-reports/${editingStudentId}`, reportDraft);
+    showToast('Rapor Perkembangan berhasil disimpan & diperbarui untuk Orang Tua!');
+    await loadAll();
+  };
+
+  const handleSendParentMessage = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const targetStudent = students.find((s) => s.id === msgForm.studentId);
+    if (!targetStudent?.parentUserId) {
+      showToast('Murid ini belum memiliki akun Orang Tua terhubung.');
+      return;
+    }
+    await api.post('/api/portal/messages', {
+      studentId: targetStudent.id,
+      recipientUserId: targetStudent.parentUserId,
+      subject: msgForm.subject,
+      body: msgForm.body,
+    });
+    setMsgForm({ ...msgForm, subject: '', body: '' });
+    showToast(`Pesan terkirim ke ${targetStudent.parentName}!`);
+    await loadAll();
+  };
+
+  const handleCreateNews = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await api.post('/api/portal/cms/news', newsForm);
+    setNewsForm({ title: '', category: 'Berita', excerpt: '', content: '', imageUrl: '' });
+    showToast('Berita sekolah berhasil dipublikasikan ke website!');
+    await loadAll();
+  };
+
+  const handleDeleteNews = async (id: string) => {
+    await api.delete(`/api/portal/cms/news/${id}`);
+    showToast('Berita telah dihapus.');
+    await loadAll();
+  };
+
+  const tabs: PortalTab[] = [
+    { id: 'dashboard', label: 'Dashboard Sekolah', icon: <LayoutDashboard className="w-4 h-4" /> },
+    { id: 'lms', label: 'Kelola LMS & Materi', icon: <BookOpen className="w-4 h-4" /> },
+    {
+      id: 'grading',
+      label: 'Penilaian Tugas',
+      icon: <ClipboardCheck className="w-4 h-4" />,
+      badge: stats.pendingSubmissions,
+    },
+    { id: 'attendance', label: 'Absensi Harian', icon: <CalendarCheck className="w-4 h-4" /> },
+    { id: 'reports', label: 'Rapor Perkembangan', icon: <Award className="w-4 h-4" /> },
+    {
+      id: 'messages',
+      label: 'Pesan Orang Tua',
+      icon: <Mail className="w-4 h-4" />,
+      badge: stats.unreadMessages,
+    },
+    {
+      id: 'cms',
+      label: 'Berita, PPDB & Humas',
+      icon: <Newspaper className="w-4 h-4" />,
+      badge: stats.pendingPpdb + stats.openInquiries,
+    },
+  ];
+
+  const editingStudent = students.find((s) => s.id === editingStudentId);
+
+  return (
+    <PortalShell
+      portalTitle="Portal Guru & Staf"
+      portalSubtitle={`SDK Karya Singaraja · ${user?.fullName} (${user?.title})`}
+      tabs={tabs}
+      activeTab={activeTab}
+      onSelectTab={setActiveTab}
+    >
+      {toast && (
+        <div className="mb-5 px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-medium shadow-md flex items-center gap-2 no-print">
+          <CheckCircle2 className="w-4 h-4" />
+          {toast}
+        </div>
+      )}
+
+      {/* TAB 1: DASHBOARD */}
+      {activeTab === 'dashboard' && (
+        <div className="space-y-6">
+          <div className="rounded-2xl bg-[#0f172a] text-white p-6 sm:p-8">
+            <div className="text-xs uppercase tracking-[0.18em] text-[#facc15] font-semibold mb-1">
+              Manajemen Akademik & Layanan Sekolah
+            </div>
+            <h2 className="font-serif-display text-2xl sm:text-3xl mb-2">
+              Selamat Datang, {user?.fullName}
+            </h2>
+            <p className="text-sm text-white/75">
+              Pantau aktivitas belajar LMS, penilaian tugas, absensi harian, rapor Kurikulum Merdeka, serta layanan PPDB dan Humas dalam satu dasbor.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="bg-white rounded-xl border border-slate-200 p-5">
+              <div className="text-xs text-slate-500 mb-1">Murid Terdaftar (Demo Kelas 4–6)</div>
+              <div className="font-serif-display text-3xl font-bold text-[#0f172a]">
+                {stats.totalStudents}
+              </div>
+              <div className="text-xs text-slate-500 mt-1">{classes.length} Rombongan Belajar</div>
+            </div>
+            <div className="bg-white rounded-xl border border-slate-200 p-5">
+              <div className="text-xs text-slate-500 mb-1">Mata Pelajaran LMS Aktif</div>
+              <div className="font-serif-display text-3xl font-bold text-[#1e3a8a]">
+                {stats.totalCourses}
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveTab('lms')}
+                className="text-xs font-semibold text-[#1e3a8a] hover:underline mt-1"
+              >
+                Tambah Materi / Tugas →
+              </button>
+            </div>
+            <div className="bg-white rounded-xl border border-slate-200 p-5">
+              <div className="text-xs text-slate-500 mb-1">Tugas Menunggu Penilaian</div>
+              <div className="font-serif-display text-3xl font-bold text-amber-600">
+                {stats.pendingSubmissions}
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveTab('grading')}
+                className="text-xs font-semibold text-[#1e3a8a] hover:underline mt-1"
+              >
+                Buka Antrean Nilai →
+              </button>
+            </div>
+            <div className="bg-white rounded-xl border border-slate-200 p-5">
+              <div className="text-xs text-slate-500 mb-1">Pendaftar PPDB Perlu Verifikasi</div>
+              <div className="font-serif-display text-3xl font-bold text-emerald-700">
+                {stats.pendingPpdb}
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveTab('cms')}
+                className="text-xs font-semibold text-[#1e3a8a] hover:underline mt-1"
+              >
+                Tinjau PPDB →
+              </button>
+            </div>
+            <div className="bg-white rounded-xl border border-slate-200 p-5">
+              <div className="text-xs text-slate-500 mb-1">Pertanyaan Kontak Baru</div>
+              <div className="font-serif-display text-3xl font-bold text-[#0f172a]">
+                {stats.openInquiries}
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveTab('cms')}
+                className="text-xs font-semibold text-[#1e3a8a] hover:underline mt-1"
+              >
+                Kelola Humas →
+              </button>
+            </div>
+            <div className="bg-white rounded-xl border border-slate-200 p-5">
+              <div className="text-xs text-slate-500 mb-1">Pesan Orang Tua Belum Dibaca</div>
+              <div className="font-serif-display text-3xl font-bold text-[#1e3a8a]">
+                {stats.unreadMessages}
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveTab('messages')}
+                className="text-xs font-semibold text-[#1e3a8a] hover:underline mt-1"
+              >
+                Buka Pesan →
+              </button>
+            </div>
+          </div>
+
+          {/* Student Roster Overview */}
+          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div className="p-5 border-b border-slate-200 flex items-center justify-between">
+              <h3 className="font-serif-display text-lg text-[#0f172a] flex items-center gap-2">
+                <Users className="w-5 h-5 text-[#1e3a8a]" /> Daftar Murid & Orang Tua Terhubung
+              </h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm text-left">
+                <thead className="bg-slate-50 text-xs uppercase text-slate-600">
+                  <tr>
+                    <th className="px-5 py-3">NIS</th>
+                    <th className="px-5 py-3">Nama Murid</th>
+                    <th className="px-5 py-3">Kelas</th>
+                    <th className="px-5 py-3">Orang Tua / Wali</th>
+                    <th className="px-5 py-3 text-right">Aksi Cepat</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {students.map((st) => (
+                    <tr key={st.id} className="hover:bg-slate-50">
+                      <td className="px-5 py-3 font-mono text-xs">{st.nis}</td>
+                      <td className="px-5 py-3 font-semibold text-[#0f172a]">{st.fullName}</td>
+                      <td className="px-5 py-3">{st.className}</td>
+                      <td className="px-5 py-3 text-slate-600">{st.parentName}</td>
+                      <td className="px-5 py-3 text-right">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingStudentId(st.id);
+                            setActiveTab('reports');
+                          }}
+                          className="text-xs font-semibold text-[#1e3a8a] hover:underline"
+                        >
+                          Edit Rapor →
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2: LMS AUTHORING */}
+      {activeTab === 'lms' && (
+        <div className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {courses.map((c) => (
+              <div key={c.id} className="bg-white rounded-xl border border-slate-200 p-5">
+                <div className="flex items-center justify-between text-xs mb-2">
+                  <span
+                    className="px-2 py-0.5 rounded font-bold text-white"
+                    style={{ backgroundColor: c.coverColor }}
+                  >
+                    {c.code}
+                  </span>
+                  <span className="text-slate-500">{c.className}</span>
+                </div>
+                <h3 className="font-serif-display text-lg text-[#0f172a] mb-1">{c.title}</h3>
+                <p className="text-xs text-slate-600 mb-3 line-clamp-2">{c.description}</p>
+                <div className="text-xs font-semibold text-[#1e3a8a]">
+                  {c.lessonCount} Modul · {c.assignmentCount} Tugas
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Add Lesson + Optional Quiz */}
+            <form
+              onSubmit={handleCreateLesson}
+              className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4"
+            >
+              <h3 className="font-serif-display text-xl text-[#0f172a] flex items-center gap-2">
+                <FilePlus2 className="w-5 h-5 text-[#1e3a8a]" /> Tambah Modul Materi & Kuis LMS
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">
+                    Mata Pelajaran
+                  </label>
+                  <select
+                    value={lessonForm.courseId}
+                    onChange={(e) => setLessonForm({ ...lessonForm, courseId: e.target.value })}
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+                  >
+                    {courses.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.className} — {c.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">
+                    Durasi (Menit)
+                  </label>
+                  <input
+                    type="number"
+                    min={5}
+                    max={120}
+                    value={lessonForm.durationMinutes}
+                    onChange={(e) =>
+                      setLessonForm({ ...lessonForm, durationMinutes: Number(e.target.value) })
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  Judul Modul *
+                </label>
+                <input
+                  required
+                  type="text"
+                  value={lessonForm.title}
+                  onChange={(e) => setLessonForm({ ...lessonForm, title: e.target.value })}
+                  placeholder="Contoh: Mengenal Bilangan Desimal & Persen"
+                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  Isi Materi Pembelajaran *
+                </label>
+                <textarea
+                  required
+                  rows={4}
+                  value={lessonForm.contentMarkdown}
+                  onChange={(e) =>
+                    setLessonForm({ ...lessonForm, contentMarkdown: e.target.value })
+                  }
+                  placeholder="Tuliskan penjelasan materi, contoh soal, dan refleksi karakter..."
+                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div className="text-xs font-bold text-[#1e3a8a]">
+                  Kuis Evaluasi Mandiri (Opsional)
+                </div>
+                <input
+                  type="text"
+                  value={lessonForm.quizQuestion}
+                  onChange={(e) => setLessonForm({ ...lessonForm, quizQuestion: e.target.value })}
+                  placeholder="Pertanyaan kuis (kosongkan jika tanpa kuis)"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white"
+                />
+                <div className="grid grid-cols-3 gap-2">
+                  <input
+                    type="text"
+                    value={lessonForm.opt0}
+                    onChange={(e) => setLessonForm({ ...lessonForm, opt0: e.target.value })}
+                    placeholder="Pilihan A"
+                    className="px-2.5 py-1.5 rounded border border-slate-300 text-xs bg-white"
+                  />
+                  <input
+                    type="text"
+                    value={lessonForm.opt1}
+                    onChange={(e) => setLessonForm({ ...lessonForm, opt1: e.target.value })}
+                    placeholder="Pilihan B"
+                    className="px-2.5 py-1.5 rounded border border-slate-300 text-xs bg-white"
+                  />
+                  <input
+                    type="text"
+                    value={lessonForm.opt2}
+                    onChange={(e) => setLessonForm({ ...lessonForm, opt2: e.target.value })}
+                    placeholder="Pilihan C"
+                    className="px-2.5 py-1.5 rounded border border-slate-300 text-xs bg-white"
+                  />
+                </div>
+                <select
+                  value={lessonForm.correctIndex}
+                  onChange={(e) =>
+                    setLessonForm({ ...lessonForm, correctIndex: Number(e.target.value) })
+                  }
+                  className="px-2.5 py-1.5 rounded border border-slate-300 text-xs bg-white"
+                >
+                  <option value={0}>Jawaban Benar: Pilihan A</option>
+                  <option value={1}>Jawaban Benar: Pilihan B</option>
+                  <option value={2}>Jawaban Benar: Pilihan C</option>
+                </select>
+              </div>
+
+              <button
+                type="submit"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308]"
+              >
+                <Plus className="w-4 h-4" /> Terbitkan Modul ke LMS
+              </button>
+            </form>
+
+            {/* Right Column: Add Assignment & Create Course */}
+            <div className="space-y-6">
+              <form
+                onSubmit={handleCreateAssignment}
+                className="bg-white rounded-2xl border border-slate-200 p-6 space-y-3"
+              >
+                <h3 className="font-serif-display text-xl text-[#0f172a]">Buat Tugas / Proyek</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <select
+                    value={assignmentForm.courseId}
+                    onChange={(e) =>
+                      setAssignmentForm({ ...assignmentForm, courseId: e.target.value })
+                    }
+                    className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+                  >
+                    {courses.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.className} — {c.title}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    required
+                    type="date"
+                    value={assignmentForm.dueDate}
+                    onChange={(e) =>
+                      setAssignmentForm({ ...assignmentForm, dueDate: e.target.value })
+                    }
+                    className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                  />
+                </div>
+                <input
+                  required
+                  type="text"
+                  value={assignmentForm.title}
+                  onChange={(e) => setAssignmentForm({ ...assignmentForm, title: e.target.value })}
+                  placeholder="Judul tugas / proyek"
+                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+                <textarea
+                  required
+                  rows={2}
+                  value={assignmentForm.instructions}
+                  onChange={(e) =>
+                    setAssignmentForm({ ...assignmentForm, instructions: e.target.value })
+                  }
+                  placeholder="Instruksi pengerjaan tugas..."
+                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+                <button
+                  type="submit"
+                  className="px-5 py-2.5 rounded-xl bg-[#0f172a] text-[#facc15] font-semibold text-sm hover:bg-[#1e293b]"
+                >
+                  Bagikan Tugas
+                </button>
+              </form>
+
+              <form
+                onSubmit={handleCreateCourse}
+                className="bg-white rounded-2xl border border-slate-200 p-6 space-y-3"
+              >
+                <h3 className="font-serif-display text-xl text-[#0f172a]">
+                  Tambah Mata Pelajaran Baru
+                </h3>
+                <div className="grid grid-cols-2 gap-3">
+                  <input
+                    required
+                    type="text"
+                    value={newCourse.code}
+                    onChange={(e) => setNewCourse({ ...newCourse, code: e.target.value })}
+                    placeholder="Kode (cth: BALI-5A)"
+                    className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                  />
+                  <select
+                    value={newCourse.classId}
+                    onChange={(e) => setNewCourse({ ...newCourse, classId: e.target.value })}
+                    className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+                  >
+                    {classes.map((cl) => (
+                      <option key={cl.id} value={cl.id}>
+                        {cl.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <input
+                  required
+                  type="text"
+                  value={newCourse.title}
+                  onChange={(e) => setNewCourse({ ...newCourse, title: e.target.value })}
+                  placeholder="Nama Mata Pelajaran (cth: Bahasa & Budaya Bali)"
+                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+                <input
+                  type="text"
+                  value={newCourse.description}
+                  onChange={(e) => setNewCourse({ ...newCourse, description: e.target.value })}
+                  placeholder="Deskripsi singkat mata pelajaran"
+                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                />
+                <button
+                  type="submit"
+                  className="px-5 py-2.5 rounded-xl bg-[#1e3a8a] text-white font-semibold text-sm hover:bg-[#172e6d]"
+                >
+                  Buat Mata Pelajaran
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: GRADING QUEUE */}
+      {activeTab === 'grading' && (
+        <div className="space-y-4">
+          <h2 className="font-serif-display text-2xl text-[#0f172a]">
+            Antrean Penilaian Tugas Murid
+          </h2>
+          {submissions.map((sub) => {
+            const draft = gradeDrafts[sub.id] || { score: '90', feedback: '' };
+            return (
+              <div
+                key={sub.id}
+                className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <div className="text-xs font-semibold text-[#1e3a8a]">
+                      {sub.courseCode} · {sub.courseTitle} · {sub.className}
+                    </div>
+                    <h3 className="font-bold text-base text-[#0f172a]">
+                      {sub.studentName} — {sub.assignmentTitle}
+                    </h3>
+                    <div className="text-xs text-slate-500">Dikumpulkan: {sub.submittedAt}</div>
+                  </div>
+                  <span
+                    className={`px-3 py-1 rounded-full text-xs font-bold ${
+                      sub.status === 'graded'
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : sub.status === 'revision'
+                        ? 'bg-amber-100 text-amber-800'
+                        : 'bg-blue-100 text-blue-800'
+                    }`}
+                  >
+                    {sub.status === 'graded'
+                      ? `Dinilai (${sub.score})`
+                      : sub.status === 'revision'
+                      ? 'Perlu Revisi'
+                      : 'Menunggu Nilai'}
+                  </span>
+                </div>
+
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
+                  {sub.answerText}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-semibold text-slate-600 mb-1">
+                      Nilai (0-100)
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={100}
+                      value={draft.score}
+                      onChange={(e) =>
+                        setGradeDrafts((prev) => ({
+                          ...prev,
+                          [sub.id]: { ...draft, score: e.target.value },
+                        }))
+                      }
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold"
+                    />
+                  </div>
+                  <div className="sm:col-span-7">
+                    <label className="block text-xs font-semibold text-slate-600 mb-1">
+                      Catatan & Apresiasi Guru
+                    </label>
+                    <input
+                      type="text"
+                      value={draft.feedback}
+                      onChange={(e) =>
+                        setGradeDrafts((prev) => ({
+                          ...prev,
+                          [sub.id]: { ...draft, feedback: e.target.value },
+                        }))
+                      }
+                      placeholder="Berikan umpan balik positif..."
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                    />
+                  </div>
+                  <div className="sm:col-span-3 flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => void handleGradeSubmission(sub.id, 'graded')}
+                      className="flex-1 py-2 rounded-lg bg-[#facc15] text-[#0f172a] font-semibold text-xs hover:bg-[#eab308]"
+                    >
+                      Simpan Nilai
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleGradeSubmission(sub.id, 'revision')}
+                      className="px-3 py-2 rounded-lg border border-amber-300 text-amber-800 font-semibold text-xs hover:bg-amber-50"
+                    >
+                      Revisi
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* TAB 4: DAILY ATTENDANCE */}
+      {activeTab === 'attendance' && (
+        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <div className="p-6 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="font-serif-display text-2xl text-[#0f172a]">Absensi Harian Murid</h2>
+              <p className="text-xs text-slate-500">
+                Data kehadiran langsung tampil di Portal Orang Tua secara real-time.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <select
+                value={attClassId}
+                onChange={(e) => setAttClassId(e.target.value)}
+                className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+              >
+                {classes.map((cl) => (
+                  <option key={cl.id} value={cl.id}>
+                    {cl.name}
+                  </option>
+                ))}
+              </select>
+              <input
+                type="date"
+                value={attDate}
+                onChange={(e) => setAttDate(e.target.value)}
+                className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+              />
+              <button
+                type="button"
+                onClick={() => void handleSaveAttendance()}
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308]"
+              >
+                <Save className="w-4 h-4" /> Simpan Absensi
+              </button>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-slate-50 text-xs uppercase text-slate-600">
+                <tr>
+                  <th className="px-5 py-3">NIS</th>
+                  <th className="px-5 py-3">Nama Murid</th>
+                  <th className="px-5 py-3">Status Kehadiran</th>
+                  <th className="px-5 py-3">Catatan</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                {attRecords.map((rec, idx) => (
+                  <tr key={rec.studentId}>
+                    <td className="px-5 py-3 font-mono text-xs">{rec.nis}</td>
+                    <td className="px-5 py-3 font-semibold text-[#0f172a]">{rec.studentName}</td>
+                    <td className="px-5 py-3">
+                      <div className="flex flex-wrap gap-1.5">
+                        {(['hadir', 'izin', 'sakit', 'alpa'] as const).map((st) => (
+                          <button
+                            key={st}
+                            type="button"
+                            onClick={() =>
+                              setAttRecords((prev) =>
+                                prev.map((item, i) =>
+                                  i === idx ? { ...item, status: st } : item
+                                )
+                              )
+                            }
+                            className={`px-3 py-1 rounded-lg text-xs font-semibold uppercase border ${
+                              rec.status === st
+                                ? st === 'hadir'
+                                  ? 'bg-emerald-600 text-white border-emerald-600'
+                                  : st === 'sakit'
+                                  ? 'bg-amber-500 text-white border-amber-500'
+                                  : st === 'izin'
+                                  ? 'bg-blue-600 text-white border-blue-600'
+                                  : 'bg-red-600 text-white border-red-600'
+                                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                            }`}
+                          >
+                            {st}
+                          </button>
+                        ))}
+                      </div>
+                    </td>
+                    <td className="px-5 py-3">
+                      <input
+                        type="text"
+                        value={rec.note}
+                        onChange={(e) =>
+                          setAttRecords((prev) =>
+                            prev.map((item, i) =>
+                              i === idx ? { ...item, note: e.target.value } : item
+                            )
+                          )
+                        }
+                        placeholder="Catatan opsional..."
+                        className="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs"
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 5: PROGRESS REPORT EDITOR */}
+      {activeTab === 'reports' && (
+        <div className="space-y-6">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-wrap items-center justify-between gap-4 no-print">
+            <div>
+              <h2 className="font-serif-display text-2xl text-[#0f172a]">
+                Editor Rapor Perkembangan & Karakter
+              </h2>
+              <p className="text-xs text-slate-500">
+                Pilih murid untuk memperbarui nilai Kurikulum Merdeka dan 4 Pilar Karakter (Disiplin, Jujur, Terampil, Mandiri).
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <select
+                value={editingStudentId}
+                onChange={(e) => setEditingStudentId(e.target.value)}
+                className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm font-semibold bg-white"
+              >
+                {students.map((st) => (
+                  <option key={st.id} value={st.id}>
+                    {st.fullName} ({st.className})
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                onClick={() => setShowReportPreview((p) => !p)}
+                className="px-4 py-2 rounded-lg bg-[#0f172a] text-[#facc15] text-xs font-semibold"
+              >
+                {showReportPreview ? 'Kembali ke Form Editor' : 'Pratinjau Cetak Rapor'}
+              </button>
+            </div>
+          </div>
+
+          {showReportPreview && editingStudent ? (
+            <ProgressReportCard
+              report={{
+                id: 'preview',
+                studentId: editingStudent.id,
+                studentName: editingStudent.fullName,
+                nis: editingStudent.nis,
+                nisn: editingStudent.nisn,
+                className: editingStudent.className,
+                homeroomTeacherName: user?.fullName || 'Wali Kelas',
+                updatedAt: new Date().toISOString(),
+                ...reportDraft,
+              }}
+            />
+          ) : (
+            <form
+              onSubmit={handleSaveReport}
+              className="bg-white rounded-2xl border border-slate-200 p-6 space-y-6"
+            >
+              {/* Academic Scores rows */}
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="font-serif-display text-lg text-[#0f172a]">
+                    Nilai Mata Pelajaran & Capaian Kompetensi
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setReportDraft((prev) => ({
+                        ...prev,
+                        academicScores: [
+                          ...prev.academicScores,
+                          {
+                            courseId: `crs-${Date.now()}`,
+                            subject: 'Mata Pelajaran Baru',
+                            score: 88,
+                            predicate: 'A',
+                            competencyNote: 'Capaian kompetensi berkembang sangat baik.',
+                          },
+                        ],
+                      }))
+                    }
+                    className="text-xs font-semibold text-[#1e3a8a] hover:underline inline-flex items-center gap-1"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Tambah Mapel
+                  </button>
+                </div>
+
+                <div className="space-y-3">
+                  {reportDraft.academicScores.map((row, idx) => (
+                    <div
+                      key={idx}
+                      className="grid grid-cols-1 md:grid-cols-12 gap-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200"
+                    >
+                      <input
+                        type="text"
+                        value={row.subject}
+                        onChange={(e) =>
+                          setReportDraft((prev) => ({
+                            ...prev,
+                            academicScores: prev.academicScores.map((s, i) =>
+                              i === idx ? { ...s, subject: e.target.value } : s
+                            ),
+                          }))
+                        }
+                        className="md:col-span-3 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white font-semibold"
+                      />
+                      <input
+                        type="number"
+                        min={0}
+                        max={100}
+                        value={row.score}
+                        onChange={(e) => {
+                          const val = Number(e.target.value);
+                          const predicate: 'A' | 'B' | 'C' | 'D' =
+                            val >= 88 ? 'A' : val >= 78 ? 'B' : val >= 68 ? 'C' : 'D';
+                          setReportDraft((prev) => ({
+                            ...prev,
+                            academicScores: prev.academicScores.map((s, i) =>
+                              i === idx ? { ...s, score: val, predicate } : s
+                            ),
+                          }));
+                        }}
+                        className="md:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white font-bold text-center"
+                      />
+                      <input
+                        type="text"
+                        value={row.competencyNote}
+                        onChange={(e) =>
+                          setReportDraft((prev) => ({
+                            ...prev,
+                            academicScores: prev.academicScores.map((s, i) =>
+                              i === idx ? { ...s, competencyNote: e.target.value } : s
+                            ),
+                          }))
+                        }
+                        className="md:col-span-7 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 4 Character Pillars */}
+              <div>
+                <h3 className="font-serif-display text-lg text-[#0f172a] mb-3">
+                  Skor Empat Pilar Karakter (0–100)
+                </h3>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                  {[
+                    { key: 'characterDisiplin', label: 'Disiplin' },
+                    { key: 'characterJujur', label: 'Jujur' },
+                    { key: 'characterTerampil', label: 'Terampil' },
+                    { key: 'characterMandiri', label: 'Mandiri' },
+                  ].map((p) => (
+                    <div key={p.key} className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                      <label className="block text-xs font-bold text-[#0f172a] mb-1">
+                        {p.label}:{' '}
+                        <span className="text-[#1e3a8a]">
+                          {reportDraft[p.key as keyof typeof reportDraft] as number}
+                        </span>
+                      </label>
+                      <input
+                        type="range"
+                        min={60}
+                        max={100}
+                        value={reportDraft[p.key as keyof typeof reportDraft] as number}
+                        onChange={(e) =>
+                          setReportDraft((prev) => ({
+                            ...prev,
+                            [p.key]: Number(e.target.value),
+                          }))
+                        }
+                        className="w-full accent-[#1e3a8a]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Narrative Notes */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">
+                    Deskripsi Perkembangan Karakter
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={reportDraft.characterNotes}
+                    onChange={(e) =>
+                      setReportDraft({ ...reportDraft, characterNotes: e.target.value })
+                    }
+                    className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">
+                    Catatan & Motivasi Wali Kelas
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={reportDraft.homeroomNotes}
+                    onChange={(e) =>
+                      setReportDraft({ ...reportDraft, homeroomNotes: e.target.value })
+                    }
+                    className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-200">
+                <label className="inline-flex items-center gap-2 text-sm font-medium text-[#0f172a]">
+                  <input
+                    type="checkbox"
+                    checked={reportDraft.published}
+                    onChange={(e) =>
+                      setReportDraft({ ...reportDraft, published: e.target.checked })
+                    }
+                  />
+                  Terbitkan ke Portal Orang Tua & Murid
+                </label>
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308]"
+                >
+                  <Save className="w-4 h-4" /> Simpan Rapor Perkembangan
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
+      )}
+
+      {/* TAB 6: MESSAGES WITH PARENTS */}
+      {activeTab === 'messages' && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <form
+            onSubmit={handleSendParentMessage}
+            className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 space-y-3 self-start"
+          >
+            <h3 className="font-serif-display text-xl text-[#0f172a]">
+              Kirim Pemberitahuan ke Orang Tua
+            </h3>
+            <div>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">
+                Pilih Murid (Terhubung ke Orang Tua)
+              </label>
+              <select
+                value={msgForm.studentId}
+                onChange={(e) => setMsgForm({ ...msgForm, studentId: e.target.value })}
+                className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+              >
+                {students
+                  .filter((s) => s.parentUserId)
+                  .map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.fullName} ({s.className}) — {s.parentName}
+                    </option>
+                  ))}
+              </select>
+            </div>
+            <input
+              required
+              type="text"
+              value={msgForm.subject}
+              onChange={(e) => setMsgForm({ ...msgForm, subject: e.target.value })}
+              placeholder="Subjek pesan..."
+              className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+            />
+            <textarea
+              required
+              rows={4}
+              value={msgForm.body}
+              onChange={(e) => setMsgForm({ ...msgForm, body: e.target.value })}
+              placeholder="Tuliskan laporan atau apresiasi perkembangan anak..."
+              className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+            />
+            <button
+              type="submit"
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308]"
+            >
+              <Send className="w-4 h-4" /> Kirim Pesan ke Orang Tua
+            </button>
+          </form>
+
+          <div className="lg:col-span-7 space-y-3">
+            <h3 className="font-serif-display text-xl text-[#0f172a]">Kotak Pesan</h3>
+            {messages.map((m) => (
+              <div key={m.id} className="bg-white rounded-2xl border border-slate-200 p-5">
+                <div className="flex justify-between text-xs text-[#1e3a8a] font-semibold mb-1">
+                  <span>
+                    {m.senderName} → {m.recipientName} ({m.studentName})
+                  </span>
+                  <span className="text-slate-400 font-normal">{m.createdAt}</span>
+                </div>
+                <div className="font-bold text-sm text-[#0f172a] mb-1">{m.subject}</div>
+                <p className="text-sm text-slate-700">{m.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 7: CMS NEWS, PPDB & CONTACT INQUIRIES */}
+      {activeTab === 'cms' && (
+        <div className="space-y-8">
+          {/* News Publisher */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <form
+              onSubmit={handleCreateNews}
+              className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 space-y-3 self-start"
+            >
+              <h3 className="font-serif-display text-xl text-[#0f172a]">
+                Publikasikan Berita / Pengumuman
+              </h3>
+              <input
+                required
+                type="text"
+                value={newsForm.title}
+                onChange={(e) => setNewsForm({ ...newsForm, title: e.target.value })}
+                placeholder="Judul berita atau pengumuman..."
+                className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+              />
+              <select
+                value={newsForm.category}
+                onChange={(e) => setNewsForm({ ...newsForm, category: e.target.value })}
+                className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+              >
+                <option value="Berita">Berita</option>
+                <option value="Prestasi">Prestasi</option>
+                <option value="Kegiatan">Kegiatan</option>
+                <option value="Pengumuman">Pengumuman</option>
+              </select>
+              <input
+                type="text"
+                value={newsForm.excerpt}
+                onChange={(e) => setNewsForm({ ...newsForm, excerpt: e.target.value })}
+                placeholder="Ringkasan singkat (opsional)"
+                className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+              />
+              <textarea
+                required
+                rows={4}
+                value={newsForm.content}
+                onChange={(e) => setNewsForm({ ...newsForm, content: e.target.value })}
+                placeholder="Isi berita lengkap..."
+                className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+              />
+              <button
+                type="submit"
+                className="w-full py-2.5 rounded-xl bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308]"
+              >
+                Terbitkan ke Website Utama
+              </button>
+            </form>
+
+            <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6">
+              <h3 className="font-serif-display text-xl text-[#0f172a] mb-4">
+                Daftar Berita Aktif ({newsPosts.length})
+              </h3>
+              <div className="space-y-3">
+                {newsPosts.map((p) => (
+                  <div
+                    key={p.id}
+                    className="p-4 rounded-xl border border-slate-200 flex items-start justify-between gap-4"
+                  >
+                    <div>
+                      <div className="text-xs font-semibold text-[#1e3a8a]">
+                        {p.category} · {p.publishedAt}
+                      </div>
+                      <div className="font-bold text-sm text-[#0f172a]">{p.title}</div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void handleDeleteNews(p.id)}
+                      className="p-2 rounded-lg text-red-600 hover:bg-red-50 shrink-0"
+                      title="Hapus berita"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* PPDB Applications */}
+          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div className="p-5 border-b border-slate-200">
+              <h3 className="font-serif-display text-xl text-[#0f172a]">
+                Data Pendaftar PPDB Online ({ppdbApps.length})
+              </h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm text-left">
+                <thead className="bg-slate-50 text-xs uppercase text-slate-600">
+                  <tr>
+                    <th className="px-5 py-3">Calon Murid</th>
+                    <th className="px-5 py-3">Jalur & Asal TK</th>
+                    <th className="px-5 py-3">Orang Tua & WA</th>
+                    <th className="px-5 py-3">Status Verifikasi</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {ppdbApps.map((app) => (
+                    <tr key={app.id}>
+                      <td className="px-5 py-3">
+                        <div className="font-bold text-[#0f172a]">{app.student_name}</div>
+                        <div className="text-xs text-slate-500">Lahir: {app.birth_date}</div>
+                      </td>
+                      <td className="px-5 py-3">
+                        <div className="font-semibold text-[#1e3a8a]">{app.track}</div>
+                        <div className="text-xs text-slate-500">{app.previous_school || '-'}</div>
+                      </td>
+                      <td className="px-5 py-3">
+                        <div>{app.parent_name}</div>
+                        <div className="text-xs text-slate-500">{app.parent_whatsapp}</div>
+                      </td>
+                      <td className="px-5 py-3">
+                        <select
+                          value={app.status}
+                          onChange={async (e) => {
+                            await api.patch(`/api/portal/cms/ppdb/${app.id}`, {
+                              status: e.target.value,
+                            });
+                            showToast('Status PPDB diperbarui.');
+                            await loadAll();
+                          }}
+                          className="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white"
+                        >
+                          <option value="menunggu">Menunggu</option>
+                          <option value="verifikasi">Verifikasi</option>
+                          <option value="diterima">Diterima</option>
+                          <option value="ditolak">Ditolak</option>
+                        </select>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Contact Inquiries */}
+          <div className="bg-white rounded-2xl border border-slate-200 p-6">
+            <h3 className="font-serif-display text-xl text-[#0f172a] mb-4">
+              Pesan Formulir Kontak & Humas ({inquiries.length})
+            </h3>
+            <div className="space-y-3">
+              {inquiries.map((inq) => (
+                <div
+                  key={inq.id}
+                  className="p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                >
+                  <div>
+                    <div className="font-bold text-sm text-[#0f172a]">
+                      {inq.full_name}{' '}
+                      <span className="font-normal text-xs text-slate-500">
+                        · {inq.whatsapp} · {inq.email}
+                      </span>
+                    </div>
+                    <p className="text-sm text-slate-700 mt-1">{inq.message}</p>
+                  </div>
+                  <select
+                    value={inq.status}
+                    onChange={async (e) => {
+                      await api.patch(`/api/portal/cms/inquiries/${inq.id}`, {
+                        status: e.target.value,
+                      });
+                      showToast('Status layanan diperbarui.');
+                      await loadAll();
+                    }}
+                    className="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white shrink-0"
+                  >
+                    <option value="baru">Baru</option>
+                    <option value="dibalas">Dibalas</option>
+                    <option value="selesai">Selesai</option>
+                  </select>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </PortalShell>
+  );
+}
