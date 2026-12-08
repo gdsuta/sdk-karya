@@ -5,11 +5,25 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    @apply font-body-md bg-surface text-ink;
+    -webkit-text-size-adjust: 100%;
+    @apply font-body-md bg-surface text-ink overflow-x-hidden;
+  }
+
+  body {
+    @apply overflow-x-hidden;
   }
 
   h1, h2, h3, .font-serif-display {
     @apply font-h1;
+  }
+
+  /* Prevent iOS Safari viewport auto-zoom on form controls */
+  @media (max-width: 767px) {
+    input:not([type='checkbox']):not([type='radio']):not([type='range']),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
   }
 }
 

@@ -316,14 +316,14 @@ export function StudentLmsPortal() {
                       className="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-[#1e3a8a] hover:bg-slate-50 transition-all flex items-center justify-between gap-4"
                     >
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2 mb-1">
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
                           <span
-                            className="px-2 py-0.5 rounded text-[10px] font-bold text-white"
+                            className="px-2 py-0.5 rounded-sm text-[10px] font-mono-meta font-bold text-white shrink-0"
                             style={{ backgroundColor: c.coverColor }}
                           >
                             {c.code}
                           </span>
-                          <span className="text-sm font-bold text-[#0f172a] truncate">
+                          <span className="text-sm font-bold text-ink leading-snug">
                             {c.title}
                           </span>
                         </div>
@@ -377,7 +377,7 @@ export function StudentLmsPortal() {
                             setActiveTab('courses');
                             void openCourse(a.courseId, 'assignments');
                           }}
-                          className="px-3 py-1 rounded-lg bg-[#facc15] text-[#0f172a] text-xs font-semibold hover:bg-[#eab308]"
+                          className="min-h-[40px] px-4 py-2 rounded-sm bg-accent text-on-accent font-mono-meta text-xs uppercase font-semibold hover:bg-accent-hover"
                         >
                           Kerjakan
                         </button>
@@ -480,13 +480,13 @@ export function StudentLmsPortal() {
               </h2>
               <p className="text-xs text-white/80">Pengajar: {courseDetail.course.teacherName}</p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => setCourseSubTab('lessons')}
-                className={`px-4 py-2 rounded-lg text-xs font-semibold ${
+                className={`min-h-[40px] px-4 py-2 rounded-sm font-mono-meta text-xs uppercase font-semibold ${
                   courseSubTab === 'lessons'
-                    ? 'bg-[#facc15] text-[#0f172a]'
+                    ? 'bg-accent text-on-accent'
                     : 'bg-white/15 text-white hover:bg-white/25'
                 }`}
               >
@@ -495,9 +495,9 @@ export function StudentLmsPortal() {
               <button
                 type="button"
                 onClick={() => setCourseSubTab('assignments')}
-                className={`px-4 py-2 rounded-lg text-xs font-semibold ${
+                className={`min-h-[40px] px-4 py-2 rounded-sm font-mono-meta text-xs uppercase font-semibold ${
                   courseSubTab === 'assignments'
-                    ? 'bg-[#facc15] text-[#0f172a]'
+                    ? 'bg-accent text-on-accent'
                     : 'bg-white/15 text-white hover:bg-white/25'
                 }`}
               >

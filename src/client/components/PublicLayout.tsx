@@ -115,11 +115,11 @@ export function PublicLayout() {
             )}
           </nav>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile Menu Toggle (>= 44x44px touch target) */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden p-2 border border-hairline text-ink hover:bg-primary hover:text-on-primary transition-colors duration-fast"
+            className="lg:hidden w-11 h-11 flex items-center justify-center border border-hairline text-ink hover:bg-primary hover:text-on-primary transition-colors duration-fast shrink-0"
             aria-label="Toggle menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -200,7 +200,7 @@ export function PublicLayout() {
                     rel="noreferrer"
                     title={s.name}
                     aria-label={s.name}
-                    className="w-10 h-10 rounded-full border border-hairline-dark bg-white/5 flex items-center justify-center text-on-primary hover:bg-accent hover:text-on-accent hover:border-accent transition-colors duration-fast"
+                    className="w-11 h-11 rounded-full border border-hairline-dark bg-white/5 flex items-center justify-center text-on-primary hover:bg-accent hover:text-on-accent hover:border-accent transition-colors duration-fast"
                   >
                     {s.icon}
                   </a>
@@ -286,9 +286,11 @@ export function PublicLayout() {
             </div>
           </div>
 
-          <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-meta text-[11px] uppercase tracking-[0.12em]">
-            <p className="text-on-primary/65">© 2026 {SCHOOL_INFO.name} — {SCHOOL_INFO.foundation}</p>
-            <p className="text-accent-soft">{SCHOOL_INFO.motto}</p>
+          <div className="pt-6 pb-20 sm:pb-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-meta text-[11px] uppercase tracking-[0.12em]">
+            <p className="text-on-primary/65 text-center sm:text-left">
+              © 2026 {SCHOOL_INFO.name} — {SCHOOL_INFO.foundation}
+            </p>
+            <p className="text-accent-soft text-center sm:text-right">{SCHOOL_INFO.motto}</p>
           </div>
         </div>
       </footer>

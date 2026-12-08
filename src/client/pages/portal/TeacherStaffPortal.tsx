@@ -592,13 +592,42 @@ export function TeacherStaffPortal() {
           )}
 
           {/* Student Roster Overview */}
-          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-            <div className="p-5 border-b border-slate-200 flex items-center justify-between">
-              <h3 className="font-serif-display text-lg text-[#0f172a] flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#1e3a8a]" /> Daftar Murid & Orang Tua Terhubung
+          <div className="bg-surface-card border border-hairline overflow-hidden">
+            <div className="p-5 border-b border-hairline flex items-center justify-between">
+              <h3 className="font-serif-display text-lg text-ink flex items-center gap-2">
+                <Users className="w-5 h-5 text-secondary" /> Daftar Murid & Orang Tua Terhubung
               </h3>
             </div>
-            <div className="overflow-x-auto">
+
+            {/* Mobile Roster Cards */}
+            <div className="md:hidden divide-y divide-primary/15">
+              {students.map((st) => (
+                <div key={st.id} className="p-4 space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="font-semibold text-sm text-ink">{st.fullName}</div>
+                      <div className="font-mono-meta text-[11px] text-ink-muted">
+                        NIS {st.nis} · {st.className}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingStudentId(st.id);
+                        setActiveTab('reports');
+                      }}
+                      className="min-h-[40px] px-3 rounded-sm border border-hairline font-mono-meta text-[11px] uppercase font-semibold text-secondary hover:bg-primary hover:text-on-primary shrink-0"
+                    >
+                      Edit Rapor →
+                    </button>
+                  </div>
+                  <div className="text-xs text-ink-muted">Orang Tua: {st.parentName}</div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Roster Table */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-sm text-left">
                 <thead className="bg-slate-50 text-xs uppercase text-slate-600">
                   <tr>
@@ -1042,7 +1071,57 @@ export function TeacherStaffPortal() {
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Mobile Attendance Cards */}
+          <div className="md:hidden divide-y divide-primary/15">
+            {attRecords.map((rec, idx) => (
+              <div key={rec.studentId} className="p-4 space-y-3">
+                <div>
+                  <div className="font-semibold text-sm text-ink">{rec.studentName}</div>
+                  <div className="font-mono-meta text-[11px] text-ink-muted">NIS {rec.nis}</div>
+                </div>
+                <div className="grid grid-cols-4 gap-1.5">
+                  {(['hadir', 'izin', 'sakit', 'alpa'] as const).map((st) => (
+                    <button
+                      key={st}
+                      type="button"
+                      onClick={() =>
+                        setAttRecords((prev) =>
+                          prev.map((item, i) => (i === idx ? { ...item, status: st } : item))
+                        )
+                      }
+                      className={`min-h-[40px] rounded-sm font-mono-meta text-[11px] font-semibold uppercase border ${
+                        rec.status === st
+                          ? st === 'hadir'
+                            ? 'bg-emerald-600 text-white border-emerald-600'
+                            : st === 'sakit'
+                            ? 'bg-amber-500 text-white border-amber-500'
+                            : st === 'izin'
+                            ? 'bg-blue-600 text-white border-blue-600'
+                            : 'bg-red-600 text-white border-red-600'
+                          : 'bg-surface-card text-ink-muted border-hairline'
+                      }`}
+                    >
+                      {st}
+                    </button>
+                  ))}
+                </div>
+                <input
+                  type="text"
+                  value={rec.note}
+                  onChange={(e) =>
+                    setAttRecords((prev) =>
+                      prev.map((item, i) => (i === idx ? { ...item, note: e.target.value } : item))
+                    )
+                  }
+                  placeholder="Catatan kehadiran (opsional)..."
+                  className="w-full px-3 py-2 rounded-sm border border-hairline bg-surface text-base sm:text-xs"
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Attendance Table */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-50 text-xs uppercase text-slate-600">
                 <tr>
@@ -1229,8 +1308,8 @@ export function TeacherStaffPortal() {
                         }}
                         className="md:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white font-bold text-center"
                       />
-                      <input
-                        type="text"
+                      <textarea
+                        rows={2}
                         value={row.competencyNote}
                         onChange={(e) =>
                           setReportDraft((prev) => ({
@@ -1240,7 +1319,7 @@ export function TeacherStaffPortal() {
                             ),
                           }))
                         }
-                        className="md:col-span-7 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+                        className="md:col-span-7 px-3 py-2 rounded-sm border border-hairline text-base sm:text-sm bg-surface-card"
                       />
                     </div>
                   ))}
@@ -1491,13 +1570,50 @@ export function TeacherStaffPortal() {
           </div>
 
           {/* PPDB Applications */}
-          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-            <div className="p-5 border-b border-slate-200">
-              <h3 className="font-serif-display text-xl text-[#0f172a]">
+          <div className="bg-surface-card border border-hairline overflow-hidden">
+            <div className="p-5 border-b border-hairline">
+              <h3 className="font-serif-display text-xl text-ink">
                 Data Pendaftar PPDB Online ({ppdbApps.length})
               </h3>
             </div>
-            <div className="overflow-x-auto">
+
+            {/* Mobile PPDB Cards */}
+            <div className="md:hidden divide-y divide-primary/15">
+              {ppdbApps.map((app) => (
+                <div key={app.id} className="p-4 space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="font-semibold text-sm text-ink">{app.student_name}</div>
+                      <div className="text-xs text-ink-muted">
+                        Lahir: {app.birth_date} · Jalur {app.track}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-xs text-ink-muted">
+                    Orang Tua: <strong className="text-ink">{app.parent_name}</strong> ({app.parent_whatsapp})
+                  </div>
+                  <select
+                    value={app.status}
+                    onChange={async (e) => {
+                      await api.patch(`/api/portal/cms/ppdb/${app.id}`, {
+                        status: e.target.value,
+                      });
+                      showToast('Status PPDB diperbarui.');
+                      await loadAll();
+                    }}
+                    className="w-full px-3 py-2 rounded-sm border border-hairline text-base sm:text-xs font-semibold bg-surface"
+                  >
+                    <option value="menunggu">Menunggu</option>
+                    <option value="verifikasi">Verifikasi</option>
+                    <option value="diterima">Diterima</option>
+                    <option value="ditolak">Ditolak</option>
+                  </select>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop PPDB Table */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-sm text-left">
                 <thead className="bg-slate-50 text-xs uppercase text-slate-600">
                   <tr>

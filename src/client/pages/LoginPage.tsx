@@ -82,13 +82,13 @@ export function LoginPage() {
       : DEMO_ACCOUNTS.filter((acc) => acc.group === selectedTab);
 
   return (
-    <div className="min-h-screen bg-surface flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-surface flex flex-col justify-center py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl w-full mx-auto">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 font-mono-meta text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink mb-5 transition-colors duration-fast"
+          className="inline-flex items-center gap-2 min-h-[44px] font-mono-meta text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink mb-3 transition-colors duration-fast"
         >
-          <ArrowLeft className="w-3.5 h-3.5" /> Kembali ke Beranda SDK Karya Singaraja
+          <ArrowLeft className="w-4 h-4" /> Kembali ke Beranda
         </Link>
 
         <div className="grid grid-cols-1 md:grid-cols-12 border border-hairline bg-surface-card relative">
@@ -168,7 +168,7 @@ export function LoginPage() {
                   key={t.key}
                   type="button"
                   onClick={() => setSelectedTab(t.key as typeof selectedTab)}
-                  className={`px-3 py-1.5 rounded-sm font-mono-meta text-[11px] uppercase tracking-[0.1em] border transition-colors duration-fast ${
+                  className={`px-3.5 min-h-[40px] rounded-sm font-mono-meta text-[11px] uppercase tracking-[0.1em] border transition-colors duration-fast ${
                     selectedTab === t.key
                       ? 'bg-primary text-on-primary border-primary font-semibold'
                       : 'bg-surface border-hairline text-ink-muted hover:text-ink'
@@ -197,8 +197,8 @@ export function LoginPage() {
                     type="text"
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
-                    placeholder="Contoh: guru5a atau ortu.wijaya@gmail.com"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
+                    placeholder="Username atau email sekolah"
+                    className="w-full pl-10 pr-4 py-3 rounded-sm border border-hairline bg-surface text-base sm:text-sm focus:outline-none focus:border-primary"
                   />
                 </div>
               </div>
@@ -265,6 +265,6 @@ export function LoginPage() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

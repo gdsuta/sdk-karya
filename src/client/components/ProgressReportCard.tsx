@@ -61,9 +61,9 @@ export function ProgressReportCard({ report, showPrintButton = true }: ProgressR
           <button
             type="button"
             onClick={() => window.print()}
-            className="no-print sdk-btn-primary py-2.5 px-4 text-[11px] self-start"
+            className="no-print sdk-btn-primary min-h-[44px] py-2.5 px-4 text-[11px] self-start"
           >
-            <Printer className="w-3.5 h-3.5" />
+            <Printer className="w-4 h-4" />
             Cetak / Simpan PDF
           </button>
         )}
@@ -149,7 +149,37 @@ export function ProgressReportCard({ report, showPrintButton = true }: ProgressR
             A. Capaian Akademik (Kurikulum Merdeka)
           </h3>
         </div>
-        <div className="overflow-x-auto border border-hairline">
+
+        {/* Mobile Stacked Card View (Zero Horizontal Clipping) */}
+        <div className="md:hidden print:hidden divide-y divide-primary/15 border border-hairline">
+          {report.academicScores.map((item, idx) => (
+            <div key={idx} className="p-4 bg-surface space-y-2">
+              <div className="flex items-start justify-between gap-3">
+                <div className="font-semibold text-sm text-ink">{item.subject}</div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="font-mono-meta text-sm font-bold text-secondary">
+                    {item.score}
+                  </span>
+                  <span
+                    className={`inline-block px-2 py-0.5 font-mono-meta text-xs font-bold ${
+                      item.predicate === 'A'
+                        ? 'bg-success-soft text-success-ink'
+                        : item.predicate === 'B'
+                        ? 'bg-surface-muted text-ink'
+                        : 'bg-warning-soft text-warning-ink'
+                    }`}
+                  >
+                    {item.predicate}
+                  </span>
+                </div>
+              </div>
+              <p className="text-xs text-ink-muted leading-relaxed">{item.competencyNote}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop & Print Broadsheet Table */}
+        <div className="hidden md:block print:block overflow-x-auto border border-hairline">
           <table className="w-full text-sm text-left">
             <thead className="bg-primary text-on-primary font-mono-meta text-[11px] uppercase tracking-[0.12em]">
               <tr>

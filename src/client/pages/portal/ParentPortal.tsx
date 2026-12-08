@@ -146,12 +146,12 @@ export function ParentPortal() {
 
   const childSwitcher =
     children.length > 0 ? (
-      <div className="flex items-center gap-2">
+      <div className="hidden sm:flex items-center gap-2">
         <span className="text-xs text-slate-500 hidden md:inline">Pantau Anak:</span>
         <select
           value={selectedChildId}
           onChange={(e) => setSelectedChildId(e.target.value)}
-          className="px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-semibold text-[#0f172a] bg-white focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]"
+          className="px-3 py-1.5 rounded-sm border border-hairline text-xs sm:text-sm font-semibold text-ink bg-surface-card focus:outline-none focus:border-primary"
         >
           {children.map((ch) => (
             <option key={ch.id} value={ch.id}>
@@ -178,23 +178,23 @@ export function ParentPortal() {
         </div>
       )}
 
-      {/* Multi-Child Selector Pills */}
+      {/* Multi-Child Selector Pills (always accessible on mobile with >=44px touch height) */}
       {children.length > 1 && (
-        <div className="mb-6 flex flex-wrap gap-2 no-print">
+        <div className="mb-6 grid grid-cols-1 sm:flex sm:flex-wrap gap-2 no-print">
           {children.map((ch) => (
             <button
               key={ch.id}
               type="button"
               onClick={() => setSelectedChildId(ch.id)}
-              className={`px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all flex items-center gap-2 ${
+              className={`min-h-[44px] px-4 py-2.5 rounded-sm text-sm font-semibold border transition-colors duration-fast flex items-center gap-2 ${
                 ch.id === activeChild?.id
-                  ? 'bg-[#0f172a] text-[#facc15] border-[#0f172a] shadow-xs'
-                  : 'bg-white text-[#0f172a] border-slate-200 hover:border-[#1e3a8a]'
+                  ? 'bg-primary text-accent border-primary'
+                  : 'bg-surface-card text-ink border-hairline hover:border-primary'
               }`}
             >
-              <UserCheck className="w-4 h-4" />
-              {ch.fullName}
-              <span className="text-xs opacity-80">({ch.className})</span>
+              <UserCheck className="w-4 h-4 shrink-0" />
+              <span className="truncate">{ch.fullName}</span>
+              <span className="font-mono-meta text-[11px] opacity-80 shrink-0">({ch.className})</span>
             </button>
           ))}
         </div>
@@ -459,8 +459,8 @@ export function ParentPortal() {
                   type="text"
                   value={msgSubject}
                   onChange={(e) => setMsgSubject(e.target.value)}
-                  placeholder="Contoh: Pemberitahuan izin / konsultasi belajar"
-                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]"
+                  placeholder="Contoh: Izin / konsultasi belajar"
+                  className="w-full px-3.5 py-2.5 rounded-sm border border-hairline bg-surface text-base sm:text-sm focus:outline-none focus:border-primary"
                 />
               </div>
               <div>

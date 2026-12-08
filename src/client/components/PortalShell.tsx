@@ -64,9 +64,10 @@ export function PortalShell({
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
-            className="lg:hidden p-1.5 border border-hairline-dark hover:bg-white/10"
+            aria-label="Tutup menu"
+            className="lg:hidden w-11 h-11 flex items-center justify-center border border-hairline-dark hover:bg-white/10 shrink-0"
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5" />
           </button>
         </div>
 
@@ -99,7 +100,7 @@ export function PortalShell({
                   onSelectTab(tab.id);
                   setSidebarOpen(false);
                 }}
-                className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-sm text-xs font-medium transition-colors duration-fast ${
+                className={`w-full min-h-[44px] flex items-center justify-between gap-2 px-3 py-2.5 rounded-sm text-xs font-medium transition-colors duration-fast ${
                   active
                     ? 'bg-accent text-on-accent font-semibold'
                     : 'text-on-primary/80 hover:bg-white/10 hover:text-white'
@@ -128,17 +129,17 @@ export function PortalShell({
         <div className="p-3 border-t border-hairline-dark space-y-1">
           <Link
             to="/"
-            className="flex items-center gap-2.5 px-3 py-2.5 rounded-sm font-mono-meta text-[11px] uppercase tracking-[0.1em] text-on-primary/75 hover:bg-white/10 hover:text-white transition-colors"
+            className="min-h-[44px] flex items-center gap-2.5 px-3 py-2.5 rounded-sm font-mono-meta text-[11px] uppercase tracking-[0.1em] text-on-primary/75 hover:bg-white/10 hover:text-white transition-colors"
           >
-            <Globe className="w-3.5 h-3.5" />
+            <Globe className="w-4 h-4" />
             Website Sekolah
           </Link>
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-sm font-mono-meta text-[11px] uppercase tracking-[0.1em] text-red-300 hover:bg-red-500/15 transition-colors"
+            className="w-full min-h-[44px] flex items-center gap-2.5 px-3 py-2.5 rounded-sm font-mono-meta text-[11px] uppercase tracking-[0.1em] text-red-300 hover:bg-red-500/15 transition-colors"
           >
-            <LogOut className="w-3.5 h-3.5" />
+            <LogOut className="w-4 h-4" />
             Keluar Akun
           </button>
         </div>
@@ -158,9 +159,10 @@ export function PortalShell({
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 border border-hairline text-ink hover:bg-surface-muted"
+              aria-label="Buka menu navigasi"
+              className="lg:hidden w-11 h-11 flex items-center justify-center border border-hairline text-ink hover:bg-surface-muted shrink-0"
             >
-              <Menu className="w-4 h-4" />
+              <Menu className="w-5 h-5" />
             </button>
             <div className="min-w-0">
               <h1 className="font-serif-display text-lg sm:text-xl text-ink truncate">
@@ -174,7 +176,7 @@ export function PortalShell({
           {headerExtra && <div className="shrink-0">{headerExtra}</div>}
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">{children}</main>
+        <main className="flex-1 p-4 pb-20 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">{children}</main>
       </div>
 
       <ScrollToTopButton />
