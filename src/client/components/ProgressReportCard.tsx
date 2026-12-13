@@ -35,7 +35,7 @@ export function ProgressReportCard({ report, showPrintButton = true }: ProgressR
     { index: '01', name: 'Disiplin', score: report.characterDisiplin, color: 'bg-primary' },
     { index: '02', name: 'Jujur', score: report.characterJujur, color: 'bg-secondary' },
     { index: '03', name: 'Terampil', score: report.characterTerampil, color: 'bg-accent' },
-    { index: '04', name: 'Mandiri', score: report.characterMandiri, color: 'bg-primary' },
+    { index: '04', name: 'Mandiri', score: report.characterMandiri, color: 'bg-danger' },
   ];
 
   return (

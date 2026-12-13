@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ArrowUpRight, LayoutDashboard, LogIn, Menu, X } from 'lucide-react';
 import { SCHOOL_INFO } from '../data/schoolData';
 import { getPortalRouteByRole, useAuth } from '../context/AuthContext';
@@ -55,12 +55,29 @@ const NAV_ITEMS = [
 
 export function PublicLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { user } = useAuth();
+  const location = useLocation();
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-ink">
-      {/* Architectural Swiss Editorial Header */}
-      <header className="sticky top-0 z-50 bg-surface/95 backdrop-blur-xs border-b border-hairline no-print">
+      {/* Fixed Architectural Swiss Editorial Header (always pinned on desktop & mobile) */}
+      <header
+        className={`fixed top-0 inset-x-0 z-50 bg-surface/95 backdrop-blur-sm border-b border-hairline pt-[env(safe-area-inset-top)] transition-shadow duration-fast no-print ${
+          scrolled ? 'shadow-sm' : ''
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3.5 group shrink-0">
             <div className="w-10 h-10 bg-primary text-on-primary flex items-center justify-center font-serif-display font-bold text-base tracking-tight group-hover:bg-accent group-hover:text-on-accent transition-colors duration-fast">
@@ -128,7 +145,7 @@ export function PublicLayout() {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden bg-surface border-t border-hairline px-4 py-4 space-y-1">
+          <div className="lg:hidden bg-surface border-t border-hairline px-4 py-4 space-y-1 max-h-[calc(100dvh-5rem)] overflow-y-auto shadow-md">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
@@ -172,7 +189,15 @@ export function PublicLayout() {
         )}
       </header>
 
-      <main className="flex-1">
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/35 lg:hidden no-print"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <main className="flex-1 pt-[calc(5rem+env(safe-area-inset-top))] print:pt-0">
         <Outlet />
       </main>
 

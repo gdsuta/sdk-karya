@@ -25,7 +25,7 @@ function ProtectedRoute({
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#fafcff] text-sm text-slate-600">
+      <div className="min-h-screen flex items-center justify-center bg-surface-portal text-sm text-ink-muted">
         Memuat portal SDK Karya Singaraja...
       </div>
     );

@@ -180,7 +180,7 @@ export function LoginPage() {
             </div>
 
             {error && (
-              <div className="mb-5 p-3.5 border border-danger bg-red-50 text-sm text-danger">
+              <div className="mb-5 p-3.5 border border-danger bg-danger-soft text-sm text-danger-ink">
                 {error}
               </div>
             )}

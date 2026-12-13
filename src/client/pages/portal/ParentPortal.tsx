@@ -147,7 +147,7 @@ export function ParentPortal() {
   const childSwitcher =
     children.length > 0 ? (
       <div className="hidden sm:flex items-center gap-2">
-        <span className="text-xs text-slate-500 hidden md:inline">Pantau Anak:</span>
+        <span className="font-mono-meta text-[11px] uppercase tracking-[0.1em] text-ink-muted hidden md:inline">Pantau Anak:</span>
         <select
           value={selectedChildId}
           onChange={(e) => setSelectedChildId(e.target.value)}
@@ -172,7 +172,7 @@ export function ParentPortal() {
       headerExtra={childSwitcher}
     >
       {toast && (
-        <div className="mb-5 px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-medium shadow-md flex items-center gap-2 no-print">
+        <div className="mb-5 px-4 py-3 rounded-sm bg-success text-on-semantic text-sm font-medium border border-secondary flex items-center gap-2 no-print">
           <CheckCircle2 className="w-4 h-4" />
           {toast}
         </div>
@@ -272,8 +272,8 @@ export function ParentPortal() {
 
           {/* Extracurriculars & Quick LMS progress */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6">
-              <h3 className="font-serif-display text-lg text-[#0f172a] mb-4">
+            <div className="lg:col-span-7 bg-surface-card rounded-md border border-hairline p-6">
+              <h3 className="font-serif-display text-lg text-ink mb-4">
                 Progres Belajar per Mata Pelajaran
               </h3>
               <div className="space-y-4">
@@ -285,14 +285,14 @@ export function ParentPortal() {
                   return (
                     <div key={c.id}>
                       <div className="flex justify-between text-sm mb-1.5">
-                        <span className="font-semibold text-[#0f172a]">{c.title}</span>
-                        <span className="text-xs font-bold text-[#1e3a8a]">
+                        <span className="font-semibold text-ink">{c.title}</span>
+                        <span className="font-mono-meta text-xs font-bold text-secondary">
                           {c.completedLessons || 0}/{c.lessonCount} modul ({pct}%)
                         </span>
                       </div>
-                      <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div className="h-2 bg-primary/10 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-[#1e3a8a] rounded-full"
+                          className="h-full bg-secondary rounded-full transition-all duration-slow"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -302,10 +302,10 @@ export function ParentPortal() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6">
+            <div className="lg:col-span-5 bg-surface-card rounded-md border border-hairline p-6">
               <div className="flex items-center gap-2 mb-4">
-                <ShieldCheck className="w-5 h-5 text-[#1e3a8a]" />
-                <h3 className="font-serif-display text-lg text-[#0f172a]">
+                <ShieldCheck className="w-5 h-5 text-secondary" />
+                <h3 className="font-serif-display text-lg text-ink">
                   Ekstrakurikuler Diikuti
                 </h3>
               </div>
@@ -313,14 +313,14 @@ export function ParentPortal() {
                 {activeChild.extracurriculars.map((ek) => (
                   <span
                     key={ek}
-                    className="px-3 py-1.5 rounded-full bg-[#1e3a8a]/10 text-[#1e3a8a] text-xs font-semibold"
+                    className="px-3 py-1.5 rounded-sm bg-info-soft text-info-ink border border-primary/15 text-xs font-semibold"
                   >
                     {ek}
                   </span>
                 ))}
               </div>
               {reports[0] && (
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+                <div className="p-4 rounded-sm bg-warning-soft border-l-2 border-accent border-y border-r border-accent/25 text-xs text-warning-ink leading-relaxed">
                   <div className="font-bold mb-1">Catatan Wali Kelas Terbaru:</div>
                   {reports[0].homeroomNotes}
                 </div>
@@ -334,7 +334,7 @@ export function ParentPortal() {
       {activeTab === 'report' && (
         <div className="space-y-6">
           {reports.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            <div className="bg-surface-card rounded-md border border-hairline p-10 text-center text-sm text-ink-muted">
               Rapor perkembangan untuk anak ini belum diterbitkan.
             </div>
           ) : (
@@ -354,28 +354,28 @@ export function ParentPortal() {
             return (
               <div
                 key={c.id}
-                className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs"
+                className="bg-surface-card rounded-md border border-hairline overflow-hidden"
               >
                 <div className="p-4 text-white" style={{ backgroundColor: c.coverColor }}>
                   <div className="text-xs opacity-85 font-mono">{c.code}</div>
                   <h3 className="font-serif-display text-lg">{c.title}</h3>
                 </div>
                 <div className="p-5 space-y-3">
-                  <p className="text-xs text-slate-600">{c.description}</p>
-                  <div className="text-xs text-slate-500">Guru: {c.teacherName}</div>
+                  <p className="text-xs text-ink-muted">{c.description}</p>
+                  <div className="text-xs text-ink-muted">Guru: {c.teacherName}</div>
                   <div>
                     <div className="flex justify-between text-xs mb-1">
-                      <span>Modul Selesai</span>
-                      <span className="font-bold text-[#1e3a8a]">
+                      <span className="text-ink-muted">Modul Selesai</span>
+                      <span className="font-mono-meta font-bold text-secondary">
                         {c.completedLessons || 0}/{c.lessonCount} ({pct}%)
                       </span>
                     </div>
-                    <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
-                      <div className="h-full bg-[#1e3a8a]" style={{ width: `${pct}%` }} />
+                    <div className="h-2 bg-primary/10 rounded-full overflow-hidden">
+                      <div className="h-full bg-secondary transition-all duration-slow" style={{ width: `${pct}%` }} />
                     </div>
                   </div>
-                  <div className="text-xs text-slate-600 pt-1">
-                    Total Tugas Aktif: <strong>{c.assignmentCount}</strong>
+                  <div className="text-xs text-ink-muted pt-1">
+                    Total Tugas Aktif: <strong className="text-ink">{c.assignmentCount}</strong>
                   </div>
                 </div>
               </div>
@@ -386,51 +386,51 @@ export function ParentPortal() {
 
       {/* TAB 4: ATTENDANCE */}
       {activeTab === 'attendance' && (
-        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-          <div className="p-6 border-b border-slate-200">
-            <h3 className="font-serif-display text-xl text-[#0f172a]">
+        <div className="bg-surface-card rounded-md border border-hairline overflow-hidden">
+          <div className="p-6 border-b border-hairline">
+            <h3 className="font-serif-display text-xl text-ink">
               Riwayat Kehadiran — {activeChild?.fullName}
             </h3>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-ink-muted mt-1">
               Dicatat langsung oleh Wali Kelas dan Tata Usaha SDK Karya Singaraja.
             </p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="bg-slate-50 text-xs uppercase text-slate-600">
+              <thead className="bg-surface font-mono-meta text-[11px] uppercase tracking-[0.1em] text-ink-muted border-b border-hairline">
                 <tr>
                   <th className="px-6 py-3">Tanggal</th>
                   <th className="px-6 py-3">Status</th>
                   <th className="px-6 py-3">Catatan Guru</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-primary/15">
                 {attendance.length === 0 ? (
                   <tr>
-                    <td colSpan={3} className="px-6 py-8 text-center text-slate-500">
+                    <td colSpan={3} className="px-6 py-8 text-center text-ink-muted">
                       Belum ada catatan kehadiran.
                     </td>
                   </tr>
                 ) : (
                   attendance.map((rec, idx) => (
-                    <tr key={idx}>
-                      <td className="px-6 py-3.5 font-medium text-[#0f172a]">{rec.date}</td>
+                    <tr key={idx} className="hover:bg-surface/60">
+                      <td className="px-6 py-3.5 font-mono-meta text-xs font-semibold text-ink">{rec.date}</td>
                       <td className="px-6 py-3.5">
                         <span
-                          className={`px-2.5 py-1 rounded-full text-xs font-bold uppercase ${
+                          className={`px-2.5 py-1 rounded-sm font-mono-meta text-[11px] font-bold uppercase ${
                             rec.status === 'hadir'
-                              ? 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-success-soft text-success-ink'
                               : rec.status === 'sakit'
-                              ? 'bg-amber-100 text-amber-800'
+                              ? 'bg-warning-soft text-warning-ink'
                               : rec.status === 'izin'
-                              ? 'bg-blue-100 text-blue-800'
-                              : 'bg-red-100 text-red-800'
+                              ? 'bg-info-soft text-info-ink'
+                              : 'bg-danger-soft text-danger-ink'
                           }`}
                         >
                           {rec.status}
                         </span>
                       </td>
-                      <td className="px-6 py-3.5 text-slate-600">{rec.note || '-'}</td>
+                      <td className="px-6 py-3.5 text-ink-muted">{rec.note || '-'}</td>
                     </tr>
                   ))
                 )}
@@ -443,17 +443,17 @@ export function ParentPortal() {
       {/* TAB 5: MESSAGES */}
       {activeTab === 'messages' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 self-start">
-            <h3 className="font-serif-display text-lg text-[#0f172a] mb-1">
+          <div className="lg:col-span-5 bg-surface-card rounded-md border border-hairline p-6 self-start">
+            <h3 className="font-serif-display text-lg text-ink mb-1">
               Kirim Pesan ke Wali Kelas
             </h3>
-            <p className="text-xs text-slate-500 mb-4">
-              Penerima: <strong>{activeChild?.homeroomTeacherName}</strong> (Terkait:{' '}
+            <p className="text-xs text-ink-muted mb-4">
+              Penerima: <strong className="text-ink">{activeChild?.homeroomTeacherName}</strong> (Terkait:{' '}
               {activeChild?.fullName})
             </p>
             <form onSubmit={handleSendMessage} className="space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">Subjek</label>
+                <label className="block font-mono-meta text-[11px] uppercase tracking-[0.1em] text-ink-muted mb-1">Subjek</label>
                 <input
                   required
                   type="text"
@@ -464,20 +464,20 @@ export function ParentPortal() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">Isi Pesan</label>
+                <label className="block font-mono-meta text-[11px] uppercase tracking-[0.1em] text-ink-muted mb-1">Isi Pesan</label>
                 <textarea
                   required
                   rows={4}
                   value={msgBody}
                   onChange={(e) => setMsgBody(e.target.value)}
                   placeholder="Tuliskan pesan Anda untuk Wali Kelas..."
-                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]"
+                  className="w-full px-3.5 py-2.5 rounded-sm border border-hairline bg-surface text-base sm:text-sm focus:outline-none focus:border-primary"
                 />
               </div>
               <button
                 type="submit"
                 disabled={sendingMsg}
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308]"
+                className="w-full sdk-btn-accent min-h-[44px] py-2.5"
               >
                 <Send className="w-4 h-4" />
                 {sendingMsg ? 'Mengirim...' : 'Kirim Pesan Resmi'}
@@ -486,34 +486,34 @@ export function ParentPortal() {
           </div>
 
           <div className="lg:col-span-7 space-y-3">
-            <h3 className="font-serif-display text-lg text-[#0f172a]">Riwayat Percakapan</h3>
+            <h3 className="font-serif-display text-lg text-ink">Riwayat Percakapan</h3>
             {messages.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+              <div className="bg-surface-card rounded-md border border-hairline p-8 text-center text-sm text-ink-muted">
                 Belum ada pesan.
               </div>
             ) : (
               messages.map((m) => (
                 <div
                   key={m.id}
-                  className={`bg-white rounded-2xl border p-5 ${
+                  className={`bg-surface-card rounded-md border p-5 ${
                     !m.isRead && m.senderRole !== 'parent'
-                      ? 'border-[#1e3a8a] ring-1 ring-[#1e3a8a]/20'
-                      : 'border-slate-200'
+                      ? 'border-secondary border-l-4'
+                      : 'border-hairline'
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <div className="text-xs font-semibold text-[#1e3a8a]">
+                    <div className="font-mono-meta text-[11px] font-semibold text-secondary">
                       {m.senderName} → {m.recipientName} · Murid: {m.studentName}
                     </div>
-                    <div className="text-xs text-slate-400">{m.createdAt}</div>
+                    <div className="font-mono-meta text-[10px] text-ink-muted">{m.createdAt}</div>
                   </div>
-                  <h4 className="font-bold text-sm text-[#0f172a] mb-1.5">{m.subject}</h4>
-                  <p className="text-sm text-slate-700 leading-relaxed">{m.body}</p>
+                  <h4 className="font-bold text-sm text-ink mb-1.5">{m.subject}</h4>
+                  <p className="text-sm text-ink/85 leading-relaxed">{m.body}</p>
                   {!m.isRead && m.senderRole !== 'parent' && (
                     <button
                       type="button"
                       onClick={() => void handleMarkRead(m.id)}
-                      className="mt-3 text-xs font-semibold text-[#1e3a8a] hover:underline"
+                      className="mt-3 font-mono-meta text-[11px] uppercase tracking-[0.1em] font-semibold text-secondary hover:underline"
                     >
                       Tandai Sudah Dibaca
                     </button>

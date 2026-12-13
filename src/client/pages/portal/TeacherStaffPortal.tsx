@@ -141,7 +141,7 @@ export function TeacherStaffPortal() {
     description: '',
     classId: 'kelas-5a',
     category: 'Wajib',
-    coverColor: '#1e3a8a',
+    coverColor: '#183B6B',
   });
   const [lessonForm, setLessonForm] = useState({
     courseId: 'crs-mtk-5a',
@@ -332,7 +332,7 @@ export function TeacherStaffPortal() {
       description: '',
       classId: 'kelas-5a',
       category: 'Wajib',
-      coverColor: '#1e3a8a',
+      coverColor: '#183B6B',
     });
     showToast('Mata pelajaran LMS berhasil ditambahkan!');
     await loadAll();
@@ -480,7 +480,7 @@ export function TeacherStaffPortal() {
       onSelectTab={setActiveTab}
     >
       {toast && (
-        <div className="mb-5 px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-medium shadow-md flex items-center gap-2 no-print">
+        <div className="mb-5 px-4 py-3 rounded-sm bg-success text-on-semantic text-sm font-medium border border-secondary flex items-center gap-2 no-print">
           <CheckCircle2 className="w-4 h-4" />
           {toast}
         </div>
@@ -629,7 +629,7 @@ export function TeacherStaffPortal() {
             {/* Desktop Roster Table */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-sm text-left">
-                <thead className="bg-slate-50 text-xs uppercase text-slate-600">
+                <thead className="bg-surface font-mono-meta text-[11px] uppercase tracking-[0.1em] text-ink-muted border-b border-hairline">
                   <tr>
                     <th className="px-5 py-3">NIS</th>
                     <th className="px-5 py-3">Nama Murid</th>
@@ -638,13 +638,13 @@ export function TeacherStaffPortal() {
                     <th className="px-5 py-3 text-right">Aksi Cepat</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200">
+                <tbody className="divide-y divide-primary/15">
                   {students.map((st) => (
-                    <tr key={st.id} className="hover:bg-slate-50">
-                      <td className="px-5 py-3 font-mono text-xs">{st.nis}</td>
-                      <td className="px-5 py-3 font-semibold text-[#0f172a]">{st.fullName}</td>
-                      <td className="px-5 py-3">{st.className}</td>
-                      <td className="px-5 py-3 text-slate-600">{st.parentName}</td>
+                    <tr key={st.id} className="hover:bg-surface/60">
+                      <td className="px-5 py-3 font-mono-meta text-xs text-ink-muted">{st.nis}</td>
+                      <td className="px-5 py-3 font-semibold text-ink">{st.fullName}</td>
+                      <td className="px-5 py-3 text-ink">{st.className}</td>
+                      <td className="px-5 py-3 text-ink-muted">{st.parentName}</td>
                       <td className="px-5 py-3 text-right">
                         <button
                           type="button"
@@ -652,7 +652,7 @@ export function TeacherStaffPortal() {
                             setEditingStudentId(st.id);
                             setActiveTab('reports');
                           }}
-                          className="text-xs font-semibold text-[#1e3a8a] hover:underline"
+                          className="font-mono-meta text-[11px] uppercase tracking-[0.1em] font-semibold text-secondary hover:underline"
                         >
                           Edit Rapor →
                         </button>
@@ -671,19 +671,19 @@ export function TeacherStaffPortal() {
         <div className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {courses.map((c) => (
-              <div key={c.id} className="bg-white rounded-xl border border-slate-200 p-5">
+              <div key={c.id} className="bg-surface-card rounded-md border border-hairline p-5">
                 <div className="flex items-center justify-between text-xs mb-2">
                   <span
-                    className="px-2 py-0.5 rounded font-bold text-white"
+                    className="px-2 py-0.5 rounded-sm font-mono-meta font-bold text-white"
                     style={{ backgroundColor: c.coverColor }}
                   >
                     {c.code}
                   </span>
-                  <span className="text-slate-500">{c.className}</span>
+                  <span className="font-mono-meta text-[11px] text-ink-muted">{c.className}</span>
                 </div>
-                <h3 className="font-serif-display text-lg text-[#0f172a] mb-1">{c.title}</h3>
-                <p className="text-xs text-slate-600 mb-3 line-clamp-2">{c.description}</p>
-                <div className="text-xs font-semibold text-[#1e3a8a]">
+                <h3 className="font-serif-display text-lg text-ink mb-1">{c.title}</h3>
+                <p className="text-xs text-ink-muted mb-3 line-clamp-2">{c.description}</p>
+                <div className="font-mono-meta text-[11px] font-semibold text-secondary">
                   {c.lessonCount} Modul · {c.assignmentCount} Tugas
                 </div>
               </div>
@@ -694,20 +694,20 @@ export function TeacherStaffPortal() {
             {/* Add Lesson + Optional Quiz */}
             <form
               onSubmit={handleCreateLesson}
-              className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4"
+              className="bg-surface-card rounded-md border border-hairline p-6 space-y-4"
             >
-              <h3 className="font-serif-display text-xl text-[#0f172a] flex items-center gap-2">
-                <FilePlus2 className="w-5 h-5 text-[#1e3a8a]" /> Tambah Modul Materi & Kuis LMS
+              <h3 className="font-serif-display text-xl text-ink flex items-center gap-2">
+                <FilePlus2 className="w-5 h-5 text-secondary" /> Tambah Modul Materi & Kuis LMS
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  <label className="block font-mono-meta text-[11px] uppercase tracking-[0.1em] text-ink-muted mb-1">
                     Mata Pelajaran
                   </label>
                   <select
                     value={lessonForm.courseId}
                     onChange={(e) => setLessonForm({ ...lessonForm, courseId: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+                    className="w-full px-3 py-2 rounded-sm border border-hairline text-sm bg-surface focus:outline-none focus:border-primary"
                   >
                     {courses.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -717,7 +717,7 @@ export function TeacherStaffPortal() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  <label className="block font-mono-meta text-[11px] uppercase tracking-[0.1em] text-ink-muted mb-1">
                     Durasi (Menit)
                   </label>
                   <input
@@ -728,13 +728,13 @@ export function TeacherStaffPortal() {
                     onChange={(e) =>
                       setLessonForm({ ...lessonForm, durationMinutes: Number(e.target.value) })
                     }
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                    className="w-full px-3 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                <label className="block font-mono-meta text-[11px] uppercase tracking-[0.1em] text-ink-muted mb-1">
                   Judul Modul *
                 </label>
                 <input
@@ -743,12 +743,12 @@ export function TeacherStaffPortal() {
                   value={lessonForm.title}
                   onChange={(e) => setLessonForm({ ...lessonForm, title: e.target.value })}
                   placeholder="Contoh: Mengenal Bilangan Desimal & Persen"
-                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                  className="w-full px-3.5 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                <label className="block font-mono-meta text-[11px] uppercase tracking-[0.1em] text-ink-muted mb-1">
                   Isi Materi Pembelajaran *
                 </label>
                 <textarea
@@ -759,12 +759,12 @@ export function TeacherStaffPortal() {
                     setLessonForm({ ...lessonForm, contentMarkdown: e.target.value })
                   }
                   placeholder="Tuliskan penjelasan materi, contoh soal, dan refleksi karakter..."
-                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                  className="w-full px-3.5 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
                 />
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-                <div className="text-xs font-bold text-[#1e3a8a]">
+              <div className="p-4 rounded-sm bg-surface border border-hairline space-y-2.5">
+                <div className="font-mono-meta text-[11px] uppercase tracking-[0.1em] font-bold text-secondary">
                   Kuis Evaluasi Mandiri (Opsional)
                 </div>
                 <input
@@ -772,7 +772,7 @@ export function TeacherStaffPortal() {
                   value={lessonForm.quizQuestion}
                   onChange={(e) => setLessonForm({ ...lessonForm, quizQuestion: e.target.value })}
                   placeholder="Pertanyaan kuis (kosongkan jika tanpa kuis)"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white"
+                  className="w-full px-3 py-2 rounded-sm border border-hairline text-xs bg-surface-card focus:outline-none focus:border-primary"
                 />
                 <div className="grid grid-cols-3 gap-2">
                   <input
@@ -780,21 +780,21 @@ export function TeacherStaffPortal() {
                     value={lessonForm.opt0}
                     onChange={(e) => setLessonForm({ ...lessonForm, opt0: e.target.value })}
                     placeholder="Pilihan A"
-                    className="px-2.5 py-1.5 rounded border border-slate-300 text-xs bg-white"
+                    className="px-2.5 py-1.5 rounded-sm border border-hairline text-xs bg-surface-card focus:outline-none focus:border-primary"
                   />
                   <input
                     type="text"
                     value={lessonForm.opt1}
                     onChange={(e) => setLessonForm({ ...lessonForm, opt1: e.target.value })}
                     placeholder="Pilihan B"
-                    className="px-2.5 py-1.5 rounded border border-slate-300 text-xs bg-white"
+                    className="px-2.5 py-1.5 rounded-sm border border-hairline text-xs bg-surface-card focus:outline-none focus:border-primary"
                   />
                   <input
                     type="text"
                     value={lessonForm.opt2}
                     onChange={(e) => setLessonForm({ ...lessonForm, opt2: e.target.value })}
                     placeholder="Pilihan C"
-                    className="px-2.5 py-1.5 rounded border border-slate-300 text-xs bg-white"
+                    className="px-2.5 py-1.5 rounded-sm border border-hairline text-xs bg-surface-card focus:outline-none focus:border-primary"
                   />
                 </div>
                 <select
@@ -802,7 +802,7 @@ export function TeacherStaffPortal() {
                   onChange={(e) =>
                     setLessonForm({ ...lessonForm, correctIndex: Number(e.target.value) })
                   }
-                  className="px-2.5 py-1.5 rounded border border-slate-300 text-xs bg-white"
+                  className="px-2.5 py-1.5 rounded-sm border border-hairline text-xs bg-surface-card focus:outline-none focus:border-primary"
                 >
                   <option value={0}>Jawaban Benar: Pilihan A</option>
                   <option value={1}>Jawaban Benar: Pilihan B</option>
@@ -812,7 +812,7 @@ export function TeacherStaffPortal() {
 
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308]"
+                className="sdk-btn-accent min-h-[44px] py-2.5"
               >
                 <Plus className="w-4 h-4" /> Terbitkan Modul ke LMS
               </button>
@@ -822,16 +822,16 @@ export function TeacherStaffPortal() {
             <div className="space-y-6">
               <form
                 onSubmit={handleCreateAssignment}
-                className="bg-white rounded-2xl border border-slate-200 p-6 space-y-3"
+                className="bg-surface-card rounded-md border border-hairline p-6 space-y-3"
               >
-                <h3 className="font-serif-display text-xl text-[#0f172a]">Buat Tugas / Proyek</h3>
+                <h3 className="font-serif-display text-xl text-ink">Buat Tugas / Proyek</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <select
                     value={assignmentForm.courseId}
                     onChange={(e) =>
                       setAssignmentForm({ ...assignmentForm, courseId: e.target.value })
                     }
-                    className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+                    className="px-3 py-2 rounded-sm border border-hairline text-sm bg-surface focus:outline-none focus:border-primary"
                   >
                     {courses.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -846,7 +846,7 @@ export function TeacherStaffPortal() {
                     onChange={(e) =>
                       setAssignmentForm({ ...assignmentForm, dueDate: e.target.value })
                     }
-                    className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                    className="px-3 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
                   />
                 </div>
                 <input
@@ -855,7 +855,7 @@ export function TeacherStaffPortal() {
                   value={assignmentForm.title}
                   onChange={(e) => setAssignmentForm({ ...assignmentForm, title: e.target.value })}
                   placeholder="Judul tugas / proyek"
-                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                  className="w-full px-3.5 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
                 />
                 <textarea
                   required
@@ -865,11 +865,11 @@ export function TeacherStaffPortal() {
                     setAssignmentForm({ ...assignmentForm, instructions: e.target.value })
                   }
                   placeholder="Instruksi pengerjaan tugas..."
-                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                  className="w-full px-3.5 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
                 />
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-[#0f172a] text-[#facc15] font-semibold text-sm hover:bg-[#1e293b]"
+                  className="sdk-btn-primary min-h-[44px] py-2.5"
                 >
                   Bagikan Tugas
                 </button>
@@ -877,9 +877,9 @@ export function TeacherStaffPortal() {
 
               <form
                 onSubmit={handleCreateCourse}
-                className="bg-white rounded-2xl border border-slate-200 p-6 space-y-3"
+                className="bg-surface-card rounded-md border border-hairline p-6 space-y-3"
               >
-                <h3 className="font-serif-display text-xl text-[#0f172a]">
+                <h3 className="font-serif-display text-xl text-ink">
                   Tambah Mata Pelajaran Baru
                 </h3>
                 <div className="grid grid-cols-2 gap-3">
@@ -889,12 +889,12 @@ export function TeacherStaffPortal() {
                     value={newCourse.code}
                     onChange={(e) => setNewCourse({ ...newCourse, code: e.target.value })}
                     placeholder="Kode (cth: BALI-5A)"
-                    className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                    className="px-3 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
                   />
                   <select
                     value={newCourse.classId}
                     onChange={(e) => setNewCourse({ ...newCourse, classId: e.target.value })}
-                    className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+                    className="px-3 py-2 rounded-sm border border-hairline text-sm bg-surface focus:outline-none focus:border-primary"
                   >
                     {classes.map((cl) => (
                       <option key={cl.id} value={cl.id}>
@@ -909,18 +909,37 @@ export function TeacherStaffPortal() {
                   value={newCourse.title}
                   onChange={(e) => setNewCourse({ ...newCourse, title: e.target.value })}
                   placeholder="Nama Mata Pelajaran (cth: Bahasa & Budaya Bali)"
-                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                  className="w-full px-3.5 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
                 />
                 <input
                   type="text"
                   value={newCourse.description}
                   onChange={(e) => setNewCourse({ ...newCourse, description: e.target.value })}
                   placeholder="Deskripsi singkat mata pelajaran"
-                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                  className="w-full px-3.5 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
                 />
+                <div className="flex items-center gap-2 pt-1">
+                  <span className="font-mono-meta text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                    Warna Harmoni:
+                  </span>
+                  {['#0F213D', '#183B6B', '#15523D', '#7D5106', '#9E233F'].map((swatch) => (
+                    <button
+                      key={swatch}
+                      type="button"
+                      onClick={() => setNewCourse({ ...newCourse, coverColor: swatch })}
+                      aria-label={`Pilih warna ${swatch}`}
+                      className={`w-6 h-6 rounded-sm border-2 transition-transform ${
+                        newCourse.coverColor === swatch
+                          ? 'border-accent scale-110'
+                          : 'border-transparent opacity-80 hover:opacity-100'
+                      }`}
+                      style={{ backgroundColor: swatch }}
+                    />
+                  ))}
+                </div>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-[#1e3a8a] text-white font-semibold text-sm hover:bg-[#172e6d]"
+                  className="sdk-btn-academic min-h-[44px] py-2.5"
                 >
                   Buat Mata Pelajaran
                 </button>
@@ -933,7 +952,7 @@ export function TeacherStaffPortal() {
       {/* TAB 3: GRADING QUEUE */}
       {activeTab === 'grading' && (
         <div className="space-y-4">
-          <h2 className="font-serif-display text-2xl text-[#0f172a]">
+          <h2 className="font-serif-display text-2xl text-ink">
             Antrean Penilaian Tugas Murid
           </h2>
           {submissions.map((sub) => {
@@ -941,25 +960,25 @@ export function TeacherStaffPortal() {
             return (
               <div
                 key={sub.id}
-                className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4"
+                className="bg-surface-card rounded-md border border-hairline p-6 space-y-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <div className="text-xs font-semibold text-[#1e3a8a]">
+                    <div className="font-mono-meta text-[11px] font-semibold text-secondary">
                       {sub.courseCode} · {sub.courseTitle} · {sub.className}
                     </div>
-                    <h3 className="font-bold text-base text-[#0f172a]">
+                    <h3 className="font-bold text-base text-ink">
                       {sub.studentName} — {sub.assignmentTitle}
                     </h3>
-                    <div className="text-xs text-slate-500">Dikumpulkan: {sub.submittedAt}</div>
+                    <div className="text-xs text-ink-muted">Dikumpulkan: {sub.submittedAt}</div>
                   </div>
                   <span
-                    className={`px-3 py-1 rounded-full text-xs font-bold ${
+                    className={`px-3 py-1 rounded-sm font-mono-meta text-xs font-bold ${
                       sub.status === 'graded'
-                        ? 'bg-emerald-100 text-emerald-800'
+                        ? 'bg-success-soft text-success-ink'
                         : sub.status === 'revision'
-                        ? 'bg-amber-100 text-amber-800'
-                        : 'bg-blue-100 text-blue-800'
+                        ? 'bg-warning-soft text-warning-ink'
+                        : 'bg-info-soft text-info-ink'
                     }`}
                   >
                     {sub.status === 'graded'
@@ -970,13 +989,13 @@ export function TeacherStaffPortal() {
                   </span>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
+                <div className="p-4 rounded-sm bg-surface border border-hairline text-sm text-ink/85">
                   {sub.answerText}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">
+                    <label className="block font-mono-meta text-[11px] uppercase tracking-[0.1em] text-ink-muted mb-1">
                       Nilai (0-100)
                     </label>
                     <input
@@ -990,11 +1009,11 @@ export function TeacherStaffPortal() {
                           [sub.id]: { ...draft, score: e.target.value },
                         }))
                       }
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold"
+                      className="w-full px-3 py-2 rounded-sm border border-hairline bg-surface text-sm font-bold focus:outline-none focus:border-primary"
                     />
                   </div>
                   <div className="sm:col-span-7">
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">
+                    <label className="block font-mono-meta text-[11px] uppercase tracking-[0.1em] text-ink-muted mb-1">
                       Catatan & Apresiasi Guru
                     </label>
                     <input
@@ -1007,21 +1026,21 @@ export function TeacherStaffPortal() {
                         }))
                       }
                       placeholder="Berikan umpan balik positif..."
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                      className="w-full px-3 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
                     />
                   </div>
                   <div className="sm:col-span-3 flex gap-2">
                     <button
                       type="button"
                       onClick={() => void handleGradeSubmission(sub.id, 'graded')}
-                      className="flex-1 py-2 rounded-lg bg-[#facc15] text-[#0f172a] font-semibold text-xs hover:bg-[#eab308]"
+                      className="flex-1 min-h-[40px] py-2 rounded-sm bg-accent text-on-accent font-mono-meta uppercase text-xs font-semibold hover:bg-accent-hover transition-colors"
                     >
                       Simpan Nilai
                     </button>
                     <button
                       type="button"
                       onClick={() => void handleGradeSubmission(sub.id, 'revision')}
-                      className="px-3 py-2 rounded-lg border border-amber-300 text-amber-800 font-semibold text-xs hover:bg-amber-50"
+                      className="min-h-[40px] px-3 py-2 rounded-sm border border-accent/50 bg-warning-soft text-warning-ink font-mono-meta uppercase text-xs font-semibold hover:bg-accent/20 transition-colors"
                     >
                       Revisi
                     </button>
@@ -1035,11 +1054,11 @@ export function TeacherStaffPortal() {
 
       {/* TAB 4: DAILY ATTENDANCE */}
       {activeTab === 'attendance' && (
-        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-          <div className="p-6 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-surface-card rounded-md border border-hairline overflow-hidden">
+          <div className="p-6 border-b border-hairline flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="font-serif-display text-2xl text-[#0f172a]">Absensi Harian Murid</h2>
-              <p className="text-xs text-slate-500">
+              <h2 className="font-serif-display text-2xl text-ink">Absensi Harian Murid</h2>
+              <p className="text-xs text-ink-muted">
                 Data kehadiran langsung tampil di Portal Orang Tua secara real-time.
               </p>
             </div>
@@ -1047,7 +1066,7 @@ export function TeacherStaffPortal() {
               <select
                 value={attClassId}
                 onChange={(e) => setAttClassId(e.target.value)}
-                className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+                className="px-3 py-2 rounded-sm border border-hairline text-sm bg-surface focus:outline-none focus:border-primary"
               >
                 {classes.map((cl) => (
                   <option key={cl.id} value={cl.id}>
@@ -1059,12 +1078,12 @@ export function TeacherStaffPortal() {
                 type="date"
                 value={attDate}
                 onChange={(e) => setAttDate(e.target.value)}
-                className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                className="px-3 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
               />
               <button
                 type="button"
                 onClick={() => void handleSaveAttendance()}
-                className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308]"
+                className="sdk-btn-accent min-h-[42px] py-2 px-5"
               >
                 <Save className="w-4 h-4" /> Simpan Absensi
               </button>
@@ -1092,12 +1111,12 @@ export function TeacherStaffPortal() {
                       className={`min-h-[40px] rounded-sm font-mono-meta text-[11px] font-semibold uppercase border ${
                         rec.status === st
                           ? st === 'hadir'
-                            ? 'bg-emerald-600 text-white border-emerald-600'
+                            ? 'bg-success text-on-semantic border-success'
                             : st === 'sakit'
-                            ? 'bg-amber-500 text-white border-amber-500'
+                            ? 'bg-accent text-on-accent border-accent'
                             : st === 'izin'
-                            ? 'bg-blue-600 text-white border-blue-600'
-                            : 'bg-red-600 text-white border-red-600'
+                            ? 'bg-primary text-on-primary border-primary'
+                            : 'bg-danger text-on-semantic border-danger'
                           : 'bg-surface-card text-ink-muted border-hairline'
                       }`}
                     >
@@ -1123,7 +1142,7 @@ export function TeacherStaffPortal() {
           {/* Desktop Attendance Table */}
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="bg-slate-50 text-xs uppercase text-slate-600">
+              <thead className="bg-surface font-mono-meta text-[11px] uppercase tracking-[0.1em] text-ink-muted border-b border-hairline">
                 <tr>
                   <th className="px-5 py-3">NIS</th>
                   <th className="px-5 py-3">Nama Murid</th>
@@ -1131,11 +1150,11 @@ export function TeacherStaffPortal() {
                   <th className="px-5 py-3">Catatan</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-primary/15">
                 {attRecords.map((rec, idx) => (
-                  <tr key={rec.studentId}>
-                    <td className="px-5 py-3 font-mono text-xs">{rec.nis}</td>
-                    <td className="px-5 py-3 font-semibold text-[#0f172a]">{rec.studentName}</td>
+                  <tr key={rec.studentId} className="hover:bg-surface/60">
+                    <td className="px-5 py-3 font-mono-meta text-xs text-ink-muted">{rec.nis}</td>
+                    <td className="px-5 py-3 font-semibold text-ink">{rec.studentName}</td>
                     <td className="px-5 py-3">
                       <div className="flex flex-wrap gap-1.5">
                         {(['hadir', 'izin', 'sakit', 'alpa'] as const).map((st) => (
@@ -1149,16 +1168,16 @@ export function TeacherStaffPortal() {
                                 )
                               )
                             }
-                            className={`px-3 py-1 rounded-lg text-xs font-semibold uppercase border ${
+                            className={`px-3 py-1 rounded-sm font-mono-meta text-[11px] font-semibold uppercase border transition-colors ${
                               rec.status === st
                                 ? st === 'hadir'
-                                  ? 'bg-emerald-600 text-white border-emerald-600'
+                                  ? 'bg-success text-on-semantic border-success'
                                   : st === 'sakit'
-                                  ? 'bg-amber-500 text-white border-amber-500'
+                                  ? 'bg-accent text-on-accent border-accent'
                                   : st === 'izin'
-                                  ? 'bg-blue-600 text-white border-blue-600'
-                                  : 'bg-red-600 text-white border-red-600'
-                                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                                  ? 'bg-primary text-on-primary border-primary'
+                                  : 'bg-danger text-on-semantic border-danger'
+                                : 'bg-surface-card text-ink-muted border-hairline hover:bg-surface'
                             }`}
                           >
                             {st}
@@ -1178,7 +1197,7 @@ export function TeacherStaffPortal() {
                           )
                         }
                         placeholder="Catatan opsional..."
-                        className="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs"
+                        className="w-full px-3 py-1.5 rounded-sm border border-hairline bg-surface text-xs focus:outline-none focus:border-primary"
                       />
                     </td>
                   </tr>
@@ -1192,12 +1211,12 @@ export function TeacherStaffPortal() {
       {/* TAB 5: PROGRESS REPORT EDITOR */}
       {activeTab === 'reports' && (
         <div className="space-y-6">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-wrap items-center justify-between gap-4 no-print">
+          <div className="bg-surface-card rounded-md border border-hairline p-6 flex flex-wrap items-center justify-between gap-4 no-print">
             <div>
-              <h2 className="font-serif-display text-2xl text-[#0f172a]">
+              <h2 className="font-serif-display text-2xl text-ink">
                 Editor Rapor Perkembangan & Karakter
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-ink-muted">
                 Pilih murid untuk memperbarui nilai Kurikulum Merdeka dan 4 Pilar Karakter (Disiplin, Jujur, Terampil, Mandiri).
               </p>
             </div>
@@ -1205,7 +1224,7 @@ export function TeacherStaffPortal() {
               <select
                 value={editingStudentId}
                 onChange={(e) => setEditingStudentId(e.target.value)}
-                className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm font-semibold bg-white"
+                className="px-3.5 py-2 rounded-sm border border-hairline text-sm font-semibold bg-surface focus:outline-none focus:border-primary"
               >
                 {students.map((st) => (
                   <option key={st.id} value={st.id}>
@@ -1216,7 +1235,7 @@ export function TeacherStaffPortal() {
               <button
                 type="button"
                 onClick={() => setShowReportPreview((p) => !p)}
-                className="px-4 py-2 rounded-lg bg-[#0f172a] text-[#facc15] text-xs font-semibold"
+                className="sdk-btn-primary py-2 px-4 text-[11px]"
               >
                 {showReportPreview ? 'Kembali ke Form Editor' : 'Pratinjau Cetak Rapor'}
               </button>
@@ -1240,12 +1259,12 @@ export function TeacherStaffPortal() {
           ) : (
             <form
               onSubmit={handleSaveReport}
-              className="bg-white rounded-2xl border border-slate-200 p-6 space-y-6"
+              className="bg-surface-card rounded-md border border-hairline p-6 space-y-6"
             >
               {/* Academic Scores rows */}
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="font-serif-display text-lg text-[#0f172a]">
+                  <h3 className="font-serif-display text-lg text-ink">
                     Nilai Mata Pelajaran & Capaian Kompetensi
                   </h3>
                   <button
@@ -1265,7 +1284,7 @@ export function TeacherStaffPortal() {
                         ],
                       }))
                     }
-                    className="text-xs font-semibold text-[#1e3a8a] hover:underline inline-flex items-center gap-1"
+                    className="font-mono-meta text-[11px] uppercase tracking-[0.1em] font-semibold text-secondary hover:underline inline-flex items-center gap-1"
                   >
                     <Plus className="w-3.5 h-3.5" /> Tambah Mapel
                   </button>
@@ -1275,7 +1294,7 @@ export function TeacherStaffPortal() {
                   {reportDraft.academicScores.map((row, idx) => (
                     <div
                       key={idx}
-                      className="grid grid-cols-1 md:grid-cols-12 gap-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200"
+                      className="grid grid-cols-1 md:grid-cols-12 gap-2.5 p-3.5 rounded-sm bg-surface border border-hairline"
                     >
                       <input
                         type="text"
@@ -1288,7 +1307,7 @@ export function TeacherStaffPortal() {
                             ),
                           }))
                         }
-                        className="md:col-span-3 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white font-semibold"
+                        className="md:col-span-3 px-3 py-2 rounded-sm border border-hairline text-sm bg-surface-card font-semibold focus:outline-none focus:border-primary"
                       />
                       <input
                         type="number"
@@ -1306,7 +1325,7 @@ export function TeacherStaffPortal() {
                             ),
                           }));
                         }}
-                        className="md:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white font-bold text-center"
+                        className="md:col-span-2 px-3 py-2 rounded-sm border border-hairline text-sm bg-surface-card font-mono-meta font-bold text-center text-secondary focus:outline-none focus:border-primary"
                       />
                       <textarea
                         rows={2}
@@ -1319,7 +1338,7 @@ export function TeacherStaffPortal() {
                             ),
                           }))
                         }
-                        className="md:col-span-7 px-3 py-2 rounded-sm border border-hairline text-base sm:text-sm bg-surface-card"
+                        className="md:col-span-7 px-3 py-2 rounded-sm border border-hairline text-base sm:text-sm bg-surface-card focus:outline-none focus:border-primary"
                       />
                     </div>
                   ))}
@@ -1328,7 +1347,7 @@ export function TeacherStaffPortal() {
 
               {/* 4 Character Pillars */}
               <div>
-                <h3 className="font-serif-display text-lg text-[#0f172a] mb-3">
+                <h3 className="font-serif-display text-lg text-ink mb-3">
                   Skor Empat Pilar Karakter (0–100)
                 </h3>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1338,10 +1357,10 @@ export function TeacherStaffPortal() {
                     { key: 'characterTerampil', label: 'Terampil' },
                     { key: 'characterMandiri', label: 'Mandiri' },
                   ].map((p) => (
-                    <div key={p.key} className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                      <label className="block text-xs font-bold text-[#0f172a] mb-1">
+                    <div key={p.key} className="p-4 rounded-sm bg-surface border border-hairline">
+                      <label className="block font-mono-meta text-xs font-bold text-ink mb-1">
                         {p.label}:{' '}
-                        <span className="text-[#1e3a8a]">
+                        <span className="text-secondary">
                           {reportDraft[p.key as keyof typeof reportDraft] as number}
                         </span>
                       </label>
@@ -1356,7 +1375,7 @@ export function TeacherStaffPortal() {
                             [p.key]: Number(e.target.value),
                           }))
                         }
-                        className="w-full accent-[#1e3a8a]"
+                        className="w-full accent-secondary"
                       />
                     </div>
                   ))}
@@ -1366,7 +1385,7 @@ export function TeacherStaffPortal() {
               {/* Narrative Notes */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  <label className="block font-mono-meta text-[11px] uppercase tracking-[0.1em] text-ink-muted mb-1">
                     Deskripsi Perkembangan Karakter
                   </label>
                   <textarea
@@ -1375,11 +1394,11 @@ export function TeacherStaffPortal() {
                     onChange={(e) =>
                       setReportDraft({ ...reportDraft, characterNotes: e.target.value })
                     }
-                    className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                    className="w-full px-3.5 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  <label className="block font-mono-meta text-[11px] uppercase tracking-[0.1em] text-ink-muted mb-1">
                     Catatan & Motivasi Wali Kelas
                   </label>
                   <textarea
@@ -1388,13 +1407,13 @@ export function TeacherStaffPortal() {
                     onChange={(e) =>
                       setReportDraft({ ...reportDraft, homeroomNotes: e.target.value })
                     }
-                    className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                    className="w-full px-3.5 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
                   />
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-200">
-                <label className="inline-flex items-center gap-2 text-sm font-medium text-[#0f172a]">
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-hairline">
+                <label className="inline-flex items-center gap-2 text-sm font-medium text-ink">
                   <input
                     type="checkbox"
                     checked={reportDraft.published}
@@ -1406,7 +1425,7 @@ export function TeacherStaffPortal() {
                 </label>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308]"
+                  className="sdk-btn-accent min-h-[44px]"
                 >
                   <Save className="w-4 h-4" /> Simpan Rapor Perkembangan
                 </button>
@@ -1421,19 +1440,19 @@ export function TeacherStaffPortal() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <form
             onSubmit={handleSendParentMessage}
-            className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 space-y-3 self-start"
+            className="lg:col-span-5 bg-surface-card rounded-md border border-hairline p-6 space-y-3 self-start"
           >
-            <h3 className="font-serif-display text-xl text-[#0f172a]">
+            <h3 className="font-serif-display text-xl text-ink">
               Kirim Pemberitahuan ke Orang Tua
             </h3>
             <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">
+              <label className="block font-mono-meta text-[11px] uppercase tracking-[0.1em] text-ink-muted mb-1">
                 Pilih Murid (Terhubung ke Orang Tua)
               </label>
               <select
                 value={msgForm.studentId}
                 onChange={(e) => setMsgForm({ ...msgForm, studentId: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+                className="w-full px-3 py-2 rounded-sm border border-hairline text-sm bg-surface focus:outline-none focus:border-primary"
               >
                 {students
                   .filter((s) => s.parentUserId)
@@ -1450,7 +1469,7 @@ export function TeacherStaffPortal() {
               value={msgForm.subject}
               onChange={(e) => setMsgForm({ ...msgForm, subject: e.target.value })}
               placeholder="Subjek pesan..."
-              className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+              className="w-full px-3.5 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
             />
             <textarea
               required
@@ -1458,28 +1477,28 @@ export function TeacherStaffPortal() {
               value={msgForm.body}
               onChange={(e) => setMsgForm({ ...msgForm, body: e.target.value })}
               placeholder="Tuliskan laporan atau apresiasi perkembangan anak..."
-              className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+              className="w-full px-3.5 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
             />
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308]"
+              className="w-full sdk-btn-accent min-h-[44px] py-2.5"
             >
               <Send className="w-4 h-4" /> Kirim Pesan ke Orang Tua
             </button>
           </form>
 
           <div className="lg:col-span-7 space-y-3">
-            <h3 className="font-serif-display text-xl text-[#0f172a]">Kotak Pesan</h3>
+            <h3 className="font-serif-display text-xl text-ink">Kotak Pesan</h3>
             {messages.map((m) => (
-              <div key={m.id} className="bg-white rounded-2xl border border-slate-200 p-5">
-                <div className="flex justify-between text-xs text-[#1e3a8a] font-semibold mb-1">
+              <div key={m.id} className="bg-surface-card rounded-md border border-hairline p-5">
+                <div className="flex justify-between font-mono-meta text-[11px] text-secondary font-semibold mb-1">
                   <span>
                     {m.senderName} → {m.recipientName} ({m.studentName})
                   </span>
-                  <span className="text-slate-400 font-normal">{m.createdAt}</span>
+                  <span className="text-ink-muted font-normal">{m.createdAt}</span>
                 </div>
-                <div className="font-bold text-sm text-[#0f172a] mb-1">{m.subject}</div>
-                <p className="text-sm text-slate-700">{m.body}</p>
+                <div className="font-bold text-sm text-ink mb-1">{m.subject}</div>
+                <p className="text-sm text-ink/85">{m.body}</p>
               </div>
             ))}
           </div>
@@ -1493,9 +1512,9 @@ export function TeacherStaffPortal() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <form
               onSubmit={handleCreateNews}
-              className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 space-y-3 self-start"
+              className="lg:col-span-5 bg-surface-card rounded-md border border-hairline p-6 space-y-3 self-start"
             >
-              <h3 className="font-serif-display text-xl text-[#0f172a]">
+              <h3 className="font-serif-display text-xl text-ink">
                 Publikasikan Berita / Pengumuman
               </h3>
               <input
@@ -1504,12 +1523,12 @@ export function TeacherStaffPortal() {
                 value={newsForm.title}
                 onChange={(e) => setNewsForm({ ...newsForm, title: e.target.value })}
                 placeholder="Judul berita atau pengumuman..."
-                className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                className="w-full px-3.5 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
               />
               <select
                 value={newsForm.category}
                 onChange={(e) => setNewsForm({ ...newsForm, category: e.target.value })}
-                className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+                className="w-full px-3.5 py-2 rounded-sm border border-hairline text-sm bg-surface focus:outline-none focus:border-primary"
               >
                 <option value="Berita">Berita</option>
                 <option value="Prestasi">Prestasi</option>
@@ -1521,7 +1540,7 @@ export function TeacherStaffPortal() {
                 value={newsForm.excerpt}
                 onChange={(e) => setNewsForm({ ...newsForm, excerpt: e.target.value })}
                 placeholder="Ringkasan singkat (opsional)"
-                className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                className="w-full px-3.5 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
               />
               <textarea
                 required
@@ -1529,36 +1548,36 @@ export function TeacherStaffPortal() {
                 value={newsForm.content}
                 onChange={(e) => setNewsForm({ ...newsForm, content: e.target.value })}
                 placeholder="Isi berita lengkap..."
-                className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+                className="w-full px-3.5 py-2 rounded-sm border border-hairline bg-surface text-sm focus:outline-none focus:border-primary"
               />
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308]"
+                className="w-full sdk-btn-accent min-h-[44px] py-2.5"
               >
                 Terbitkan ke Website Utama
               </button>
             </form>
 
-            <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6">
-              <h3 className="font-serif-display text-xl text-[#0f172a] mb-4">
+            <div className="lg:col-span-7 bg-surface-card rounded-md border border-hairline p-6">
+              <h3 className="font-serif-display text-xl text-ink mb-4">
                 Daftar Berita Aktif ({newsPosts.length})
               </h3>
               <div className="space-y-3">
                 {newsPosts.map((p) => (
                   <div
                     key={p.id}
-                    className="p-4 rounded-xl border border-slate-200 flex items-start justify-between gap-4"
+                    className="p-4 rounded-sm border border-hairline bg-surface flex items-start justify-between gap-4"
                   >
                     <div>
-                      <div className="text-xs font-semibold text-[#1e3a8a]">
+                      <div className="font-mono-meta text-[11px] font-semibold text-secondary">
                         {p.category} · {p.publishedAt}
                       </div>
-                      <div className="font-bold text-sm text-[#0f172a]">{p.title}</div>
+                      <div className="font-bold text-sm text-ink">{p.title}</div>
                     </div>
                     <button
                       type="button"
                       onClick={() => void handleDeleteNews(p.id)}
-                      className="p-2 rounded-lg text-red-600 hover:bg-red-50 shrink-0"
+                      className="p-2 rounded-sm text-danger hover:bg-danger-soft shrink-0 transition-colors"
                       title="Hapus berita"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -1615,7 +1634,7 @@ export function TeacherStaffPortal() {
             {/* Desktop PPDB Table */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-sm text-left">
-                <thead className="bg-slate-50 text-xs uppercase text-slate-600">
+                <thead className="bg-surface font-mono-meta text-[11px] uppercase tracking-[0.1em] text-ink-muted border-b border-hairline">
                   <tr>
                     <th className="px-5 py-3">Calon Murid</th>
                     <th className="px-5 py-3">Jalur & Asal TK</th>
@@ -1623,20 +1642,20 @@ export function TeacherStaffPortal() {
                     <th className="px-5 py-3">Status Verifikasi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200">
+                <tbody className="divide-y divide-primary/15">
                   {ppdbApps.map((app) => (
-                    <tr key={app.id}>
+                    <tr key={app.id} className="hover:bg-surface/60">
                       <td className="px-5 py-3">
-                        <div className="font-bold text-[#0f172a]">{app.student_name}</div>
-                        <div className="text-xs text-slate-500">Lahir: {app.birth_date}</div>
+                        <div className="font-bold text-ink">{app.student_name}</div>
+                        <div className="text-xs text-ink-muted">Lahir: {app.birth_date}</div>
                       </td>
                       <td className="px-5 py-3">
-                        <div className="font-semibold text-[#1e3a8a]">{app.track}</div>
-                        <div className="text-xs text-slate-500">{app.previous_school || '-'}</div>
+                        <div className="font-mono-meta text-xs font-semibold text-secondary">{app.track}</div>
+                        <div className="text-xs text-ink-muted">{app.previous_school || '-'}</div>
                       </td>
                       <td className="px-5 py-3">
-                        <div>{app.parent_name}</div>
-                        <div className="text-xs text-slate-500">{app.parent_whatsapp}</div>
+                        <div className="text-ink">{app.parent_name}</div>
+                        <div className="text-xs text-ink-muted">{app.parent_whatsapp}</div>
                       </td>
                       <td className="px-5 py-3">
                         <select
@@ -1648,7 +1667,7 @@ export function TeacherStaffPortal() {
                             showToast('Status PPDB diperbarui.');
                             await loadAll();
                           }}
-                          className="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white"
+                          className="px-3 py-1.5 rounded-sm border border-hairline text-xs font-semibold bg-surface focus:outline-none focus:border-primary"
                         >
                           <option value="menunggu">Menunggu</option>
                           <option value="verifikasi">Verifikasi</option>
@@ -1664,24 +1683,24 @@ export function TeacherStaffPortal() {
           </div>
 
           {/* Contact Inquiries */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6">
-            <h3 className="font-serif-display text-xl text-[#0f172a] mb-4">
+          <div className="bg-surface-card rounded-md border border-hairline p-6">
+            <h3 className="font-serif-display text-xl text-ink mb-4">
               Pesan Formulir Kontak & Humas ({inquiries.length})
             </h3>
             <div className="space-y-3">
               {inquiries.map((inq) => (
                 <div
                   key={inq.id}
-                  className="p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="p-4 rounded-sm border border-hairline bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div>
-                    <div className="font-bold text-sm text-[#0f172a]">
+                    <div className="font-bold text-sm text-ink">
                       {inq.full_name}{' '}
-                      <span className="font-normal text-xs text-slate-500">
+                      <span className="font-normal text-xs text-ink-muted">
                         · {inq.whatsapp} · {inq.email}
                       </span>
                     </div>
-                    <p className="text-sm text-slate-700 mt-1">{inq.message}</p>
+                    <p className="text-sm text-ink/85 mt-1">{inq.message}</p>
                   </div>
                   <select
                     value={inq.status}
@@ -1692,7 +1711,7 @@ export function TeacherStaffPortal() {
                       showToast('Status layanan diperbarui.');
                       await loadAll();
                     }}
-                    className="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white shrink-0"
+                    className="px-3 py-1.5 rounded-sm border border-hairline text-xs font-semibold bg-surface-card shrink-0 focus:outline-none focus:border-primary"
                   >
                     <option value="baru">Baru</option>
                     <option value="dibalas">Dibalas</option>

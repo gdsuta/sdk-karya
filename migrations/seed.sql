@@ -34,13 +34,13 @@ INSERT OR IGNORE INTO parent_students (parent_user_id, student_id, relationship)
 
 -- 5. COURSES (LMS MATA PELAJARAN)
 INSERT OR IGNORE INTO courses (id, code, title, description, class_id, teacher_id, category, cover_color) VALUES
-('crs-mtk-5a', 'MTK-5A', 'Matematika Kreatif Kelas 5', 'Penguasaan operasi pecahan, bangun ruang, dan pemecahan masalah kontekstual berbasis Kurikulum Merdeka.', 'kelas-5a', 'usr-teacher-1', 'Wajib', '#1e3a8a'),
-('crs-inf-5a', 'TIK-5A', 'Informatika & Literasi Digital', 'Program unggulan SDK TETRALOGI: pengenalan algoritma, pemrograman blok visual, keamanan berinternet, dan etika digital.', 'kelas-5a', 'usr-teacher-1', 'Teknologi', '#0f172a'),
-('crs-ipas-5a', 'IPAS-5A', 'Ilmu Pengetahuan Alam & Sosial (IPAS)', 'Eksplorasi ekosistem, cahaya dan bunyi, serta harmoni sosial budaya Bali dan Nusantara.', 'kelas-5a', 'usr-teacher-1', 'Wajib', '#1d4ed8'),
-('crs-pak-5a', 'PAK-5A', 'Pendidikan Agama Katolik & Karakter', 'Pembentukan iman dan empat pilar karakter SDK Karya Singaraja: Disiplin, Jujur, Terampil, dan Mandiri.', 'kelas-5a', 'usr-admin-1', 'Karakter', '#7c2d12'),
-('crs-bind-5a', 'IND-5A', 'Bahasa Indonesia & Literasi', 'Membaca kritis, menulis cerita kreatif, dan keterampilan berbicara di depan umum.', 'kelas-5a', 'usr-teacher-1', 'Wajib', '#0f766e'),
-('crs-mtk-4a', 'MTK-4A', 'Matematika Dasar Kelas 4', 'Bilangan cacah besar, pengukuran luas & volume, serta pola gambar dan bilangan.', 'kelas-4a', 'usr-teacher-1', 'Wajib', '#1e3a8a'),
-('crs-inf-4a', 'TIK-4A', 'Komputer Kreatif & Etika Digital', 'Dasar mengetik 10 jari, membuat presentasi kreatif, dan pengenalan logika komputasional di Lab Komputer.', 'kelas-4a', 'usr-teacher-1', 'Teknologi', '#0f172a');
+('crs-mtk-5a', 'MTK-5A', 'Matematika Kreatif Kelas 5', 'Penguasaan operasi pecahan, bangun ruang, dan pemecahan masalah kontekstual berbasis Kurikulum Merdeka.', 'kelas-5a', 'usr-teacher-1', 'Wajib', '#183B6B'),
+('crs-inf-5a', 'TIK-5A', 'Informatika & Literasi Digital', 'Program unggulan SDK TETRALOGI: pengenalan algoritma, pemrograman blok visual, keamanan berinternet, dan etika digital.', 'kelas-5a', 'usr-teacher-1', 'Teknologi', '#0F213D'),
+('crs-ipas-5a', 'IPAS-5A', 'Ilmu Pengetahuan Alam & Sosial (IPAS)', 'Eksplorasi ekosistem, cahaya dan bunyi, serta harmoni sosial budaya Bali dan Nusantara.', 'kelas-5a', 'usr-teacher-1', 'Wajib', '#15523D'),
+('crs-pak-5a', 'PAK-5A', 'Pendidikan Agama Katolik & Karakter', 'Pembentukan iman dan empat pilar karakter SDK Karya Singaraja: Disiplin, Jujur, Terampil, dan Mandiri.', 'kelas-5a', 'usr-admin-1', 'Karakter', '#9E233F'),
+('crs-bind-5a', 'IND-5A', 'Bahasa Indonesia & Literasi', 'Membaca kritis, menulis cerita kreatif, dan keterampilan berbicara di depan umum.', 'kelas-5a', 'usr-teacher-1', 'Wajib', '#7D5106'),
+('crs-mtk-4a', 'MTK-4A', 'Matematika Dasar Kelas 4', 'Bilangan cacah besar, pengukuran luas & volume, serta pola gambar dan bilangan.', 'kelas-4a', 'usr-teacher-1', 'Wajib', '#183B6B'),
+('crs-inf-4a', 'TIK-4A', 'Komputer Kreatif & Etika Digital', 'Dasar mengetik 10 jari, membuat presentasi kreatif, dan pengenalan logika komputasional di Lab Komputer.', 'kelas-4a', 'usr-teacher-1', 'Teknologi', '#0F213D');
 
 -- 6. LESSONS WITH INTERACTIVE QUIZZES
 INSERT OR IGNORE INTO lessons (id, course_id, module_order, title, summary, content_markdown, duration_minutes, video_url, quiz_json) VALUES

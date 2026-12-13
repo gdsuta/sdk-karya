@@ -211,7 +211,7 @@ export function StudentLmsPortal() {
       }}
     >
       {toast && (
-        <div className="mb-5 px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-medium shadow-md flex items-center gap-2 no-print">
+        <div className="mb-5 px-4 py-3 rounded-sm bg-success text-on-semantic text-sm font-medium border border-secondary flex items-center gap-2 no-print">
           <CheckCircle2 className="w-4 h-4" />
           {toast}
         </div>
@@ -219,11 +219,11 @@ export function StudentLmsPortal() {
 
       {loading && !overview ? (
         <div className="space-y-4">
-          <div className="h-32 rounded-2xl bg-slate-200 animate-pulse" />
+          <div className="h-32 rounded-md bg-surface-muted animate-pulse" />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="h-44 rounded-2xl bg-slate-200 animate-pulse" />
-            <div className="h-44 rounded-2xl bg-slate-200 animate-pulse" />
-            <div className="h-44 rounded-2xl bg-slate-200 animate-pulse" />
+            <div className="h-44 rounded-md bg-surface-muted animate-pulse" />
+            <div className="h-44 rounded-md bg-surface-muted animate-pulse" />
+            <div className="h-44 rounded-md bg-surface-muted animate-pulse" />
           </div>
         </div>
       ) : null}
@@ -261,13 +261,13 @@ export function StudentLmsPortal() {
             </div>
           </div>
 
-          {/* Character Pillars + Stats */}
+          {/* Character Pillars + Stats (4 Tetradic Wheel Spokes) */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-primary/15 border border-hairline">
             {[
-              { idx: '01', label: 'Disiplin', val: overview.metrics.character.disiplin },
-              { idx: '02', label: 'Jujur', val: overview.metrics.character.jujur },
-              { idx: '03', label: 'Terampil', val: overview.metrics.character.terampil },
-              { idx: '04', label: 'Mandiri', val: overview.metrics.character.mandiri },
+              { idx: '01', label: 'Disiplin', val: overview.metrics.character.disiplin, bar: 'bg-primary' },
+              { idx: '02', label: 'Jujur', val: overview.metrics.character.jujur, bar: 'bg-secondary' },
+              { idx: '03', label: 'Terampil', val: overview.metrics.character.terampil, bar: 'bg-accent' },
+              { idx: '04', label: 'Mandiri', val: overview.metrics.character.mandiri, bar: 'bg-danger' },
             ].map((p) => (
               <div key={p.label} className="bg-surface-card p-5">
                 <div className="font-mono-meta text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-1">
@@ -280,7 +280,7 @@ export function StudentLmsPortal() {
                   <span className="font-mono-meta text-base font-bold text-secondary">{p.val}</span>
                 </div>
                 <div className="mt-2.5 h-1.5 bg-primary/10 overflow-hidden">
-                  <div className="h-full bg-secondary transition-all duration-slow" style={{ width: `${p.val}%` }} />
+                  <div className={`h-full ${p.bar} transition-all duration-slow`} style={{ width: `${p.val}%` }} />
                 </div>
               </div>
             ))}
@@ -288,13 +288,13 @@ export function StudentLmsPortal() {
 
           {/* Courses Quick Grid & Upcoming Assignments */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6">
+            <div className="lg:col-span-7 bg-surface-card rounded-md border border-hairline p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-serif-display text-lg text-[#0f172a]">Mata Pelajaran Aktif</h3>
+                <h3 className="font-serif-display text-lg text-ink">Mata Pelajaran Aktif</h3>
                 <button
                   type="button"
                   onClick={() => setActiveTab('courses')}
-                  className="text-xs font-semibold text-[#1e3a8a] hover:underline"
+                  className="font-mono-meta text-[11px] uppercase tracking-[0.1em] font-semibold text-secondary hover:underline"
                 >
                   Lihat Semua →
                 </button>
@@ -313,7 +313,7 @@ export function StudentLmsPortal() {
                         setActiveTab('courses');
                         void openCourse(c.id);
                       }}
-                      className="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-[#1e3a8a] hover:bg-slate-50 transition-all flex items-center justify-between gap-4"
+                      className="w-full text-left p-4 rounded-sm border border-hairline bg-surface-card hover:border-primary hover:bg-surface transition-all flex items-center justify-between gap-4"
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -327,14 +327,14 @@ export function StudentLmsPortal() {
                             {c.title}
                           </span>
                         </div>
-                        <div className="text-xs text-slate-500">
+                        <div className="text-xs text-ink-muted">
                           {c.teacherName} · {c.completedLessons || 0}/{c.lessonCount} modul ·{' '}
                           {c.assignmentCount} tugas
                         </div>
                       </div>
                       <div className="text-right shrink-0">
-                        <div className="text-sm font-bold text-[#1e3a8a]">{pct}%</div>
-                        <div className="text-[11px] text-slate-500">Buka →</div>
+                        <div className="font-mono-meta text-sm font-bold text-secondary">{pct}%</div>
+                        <div className="font-mono-meta text-[10px] uppercase text-ink-muted">Buka →</div>
                       </div>
                     </button>
                   );
@@ -342,32 +342,32 @@ export function StudentLmsPortal() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6">
-              <h3 className="font-serif-display text-lg text-[#0f172a] mb-4">
+            <div className="lg:col-span-5 bg-surface-card rounded-md border border-hairline p-6">
+              <h3 className="font-serif-display text-lg text-ink mb-4">
                 Daftar Tugas & Proyek
               </h3>
               <div className="space-y-3">
                 {overview.assignments.map((a) => (
                   <div
                     key={a.id}
-                    className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-3"
+                    className="p-4 rounded-sm bg-surface border border-hairline flex items-start justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <div className="text-xs font-semibold text-[#1e3a8a] mb-0.5">
+                      <div className="font-mono-meta text-[11px] font-semibold text-secondary mb-0.5">
                         {a.courseTitle}
                       </div>
-                      <div className="text-sm font-bold text-[#0f172a] mb-1">{a.title}</div>
-                      <div className="text-xs text-slate-500 inline-flex items-center gap-1">
+                      <div className="text-sm font-bold text-ink mb-1">{a.title}</div>
+                      <div className="text-xs text-ink-muted inline-flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5" /> Tenggat: {a.dueDate}
                       </div>
                     </div>
                     <div className="shrink-0 text-right">
                       {a.submissionStatus === 'graded' ? (
-                        <span className="inline-block px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                        <span className="inline-block px-2.5 py-1 rounded-sm bg-success-soft text-success-ink font-mono-meta text-xs font-bold">
                           Nilai {a.score}
                         </span>
                       ) : a.submissionStatus === 'submitted' ? (
-                        <span className="inline-block px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-semibold">
+                        <span className="inline-block px-2.5 py-1 rounded-sm bg-info-soft text-info-ink font-mono-meta text-xs font-semibold">
                           Dikumpulkan
                         </span>
                       ) : (
@@ -394,10 +394,10 @@ export function StudentLmsPortal() {
       {/* TAB 2: COURSES & INTERACTIVE LMS ROOM */}
       {activeTab === 'courses' && !selectedCourseId && (
         <div>
-          <h2 className="font-serif-display text-2xl text-[#0f172a] mb-2">
+          <h2 className="font-serif-display text-2xl text-ink mb-2">
             Katalog Mata Pelajaran & Modul Belajar
           </h2>
-          <p className="text-sm text-slate-600 mb-6">
+          <p className="text-sm text-ink-muted mb-6">
             Pilih mata pelajaran untuk membaca materi, mengerjakan kuis evaluasi otomatis, dan mengumpulkan tugas.
           </p>
 
@@ -410,30 +410,30 @@ export function StudentLmsPortal() {
               return (
                 <div
                   key={c.id}
-                  className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col"
+                  className="bg-surface-card rounded-md overflow-hidden border border-hairline hover:border-primary transition-colors flex flex-col"
                 >
                   <div className="p-5 text-white" style={{ backgroundColor: c.coverColor }}>
                     <div className="flex items-center justify-between text-xs opacity-90 mb-2">
                       <span className="font-mono font-bold">{c.code}</span>
-                      <span className="px-2 py-0.5 rounded-full bg-white/20">{c.category}</span>
+                      <span className="px-2 py-0.5 rounded-sm bg-white/20">{c.category}</span>
                     </div>
                     <h3 className="font-serif-display text-xl leading-snug">{c.title}</h3>
                   </div>
                   <div className="p-5 flex-1 flex flex-col">
-                    <p className="text-xs text-slate-600 leading-relaxed mb-4 flex-1">
+                    <p className="text-xs text-ink-muted leading-relaxed mb-4 flex-1">
                       {c.description}
                     </p>
-                    <div className="text-xs text-slate-500 mb-3">Pengajar: {c.teacherName}</div>
+                    <div className="text-xs text-ink-muted mb-3">Pengajar: {c.teacherName}</div>
                     <div className="mb-4">
                       <div className="flex justify-between text-xs mb-1">
-                        <span className="text-slate-600">
+                        <span className="text-ink-muted">
                           {c.completedLessons || 0}/{c.lessonCount} Modul Selesai
                         </span>
-                        <span className="font-bold text-[#1e3a8a]">{pct}%</span>
+                        <span className="font-mono-meta font-bold text-secondary">{pct}%</span>
                       </div>
-                      <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div className="h-2 bg-primary/10 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-[#1e3a8a] rounded-full"
+                          className="h-full bg-secondary rounded-full transition-all duration-slow"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -441,7 +441,7 @@ export function StudentLmsPortal() {
                     <button
                       type="button"
                       onClick={() => void openCourse(c.id)}
-                      className="w-full py-2.5 rounded-xl bg-[#0f172a] text-[#facc15] font-semibold text-sm hover:bg-[#1e293b] transition-colors inline-flex items-center justify-center gap-2"
+                      className="w-full sdk-btn-primary py-2.5"
                     >
                       <PlayCircle className="w-4 h-4" /> Masuk Kelas
                     </button>
@@ -462,17 +462,17 @@ export function StudentLmsPortal() {
               setSelectedCourseId(null);
               setCourseDetail(null);
             }}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#1e3a8a] hover:underline"
+            className="inline-flex items-center gap-2 font-mono-meta text-xs uppercase tracking-[0.1em] font-semibold text-secondary hover:underline"
           >
             <ArrowLeft className="w-4 h-4" /> Kembali ke Daftar Mata Pelajaran
           </button>
 
           <div
-            className="rounded-2xl p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            className="rounded-md p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-hairline-dark"
             style={{ backgroundColor: courseDetail.course.coverColor }}
           >
             <div>
-              <div className="text-xs uppercase tracking-widest opacity-85 mb-1">
+              <div className="font-mono-meta text-xs uppercase tracking-widest opacity-85 mb-1">
                 {courseDetail.course.code} · {courseDetail.course.className}
               </div>
               <h2 className="font-serif-display text-2xl sm:text-3xl mb-1">
@@ -521,18 +521,18 @@ export function StudentLmsPortal() {
                         setQuizAnswers({});
                         setQuizFeedback(null);
                       }}
-                      className={`w-full text-left p-4 rounded-xl border transition-all ${
+                      className={`w-full text-left p-4 rounded-sm border transition-all ${
                         isActive
-                          ? 'bg-[#0f172a] text-white border-[#0f172a]'
-                          : 'bg-white border-slate-200 hover:border-[#1e3a8a]'
+                          ? 'bg-primary text-on-primary border-primary'
+                          : 'bg-surface-card border-hairline hover:border-primary'
                       }`}
                     >
-                      <div className="flex items-center justify-between text-xs mb-1">
-                        <span className={isActive ? 'text-[#facc15] font-semibold' : 'text-slate-500'}>
+                      <div className="flex items-center justify-between font-mono-meta text-[11px] mb-1">
+                        <span className={isActive ? 'text-accent-soft font-semibold' : 'text-ink-muted'}>
                           Modul {l.moduleOrder} · {l.durationMinutes} mnt
                         </span>
                         {l.progressStatus === 'completed' && (
-                          <span className="inline-flex items-center gap-1 text-emerald-500 font-bold">
+                          <span className={`inline-flex items-center gap-1 font-bold ${isActive ? 'text-accent-soft' : 'text-success'}`}>
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             {l.quizScore !== null ? `${l.quizScore}` : 'Selesai'}
                           </span>
@@ -545,26 +545,26 @@ export function StudentLmsPortal() {
               </div>
 
               {/* Active Lesson Content + Quiz */}
-              <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+              <div className="lg:col-span-8 bg-surface-card rounded-md border border-hairline p-6 sm:p-8">
                 {activeLesson ? (
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-hairline mb-6">
                       <div>
-                        <div className="text-xs font-semibold text-[#1e3a8a] mb-1">
+                        <div className="font-mono-meta text-[11px] uppercase tracking-[0.1em] font-semibold text-secondary mb-1">
                           Modul {activeLesson.moduleOrder} · Estimasi {activeLesson.durationMinutes} menit
                         </div>
-                        <h3 className="font-serif-display text-2xl text-[#0f172a]">
+                        <h3 className="font-serif-display text-2xl text-ink">
                           {activeLesson.title}
                         </h3>
                       </div>
                       {activeLesson.progressStatus === 'completed' && (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-success-soft text-success-ink font-mono-meta text-xs font-bold">
                           <CheckCircle2 className="w-4 h-4" /> Selesai Dipelajari
                         </span>
                       )}
                     </div>
 
-                    <div className="space-y-3 text-slate-700 leading-relaxed mb-8">
+                    <div className="space-y-3 text-ink/85 leading-relaxed mb-8">
                       {activeLesson.contentMarkdown.split('\n').map((rawLine, idx) => {
                         const line = rawLine.trim();
                         if (!line) return <div key={idx} className="h-1" />;
@@ -572,7 +572,7 @@ export function StudentLmsPortal() {
                           text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g).map((part, pIdx) => {
                             if (part.startsWith('**') && part.endsWith('**')) {
                               return (
-                                <strong key={pIdx} className="font-semibold text-[#0f172a]">
+                                <strong key={pIdx} className="font-semibold text-ink">
                                   {part.slice(2, -2)}
                                 </strong>
                               );
@@ -584,7 +584,7 @@ export function StudentLmsPortal() {
                               return (
                                 <code
                                   key={pIdx}
-                                  className="px-1.5 py-0.5 rounded bg-slate-100 text-[#1e3a8a] text-xs font-mono"
+                                  className="px-1.5 py-0.5 rounded-sm bg-info-soft text-info-ink text-xs font-mono"
                                 >
                                   {part.slice(1, -1)}
                                 </code>
@@ -597,7 +597,7 @@ export function StudentLmsPortal() {
                           return (
                             <h4
                               key={idx}
-                              className="font-serif-display text-lg text-[#1e3a8a] pt-2"
+                              className="font-serif-display text-lg text-secondary pt-2"
                             >
                               {renderInline(line.slice(4))}
                             </h4>
@@ -606,7 +606,7 @@ export function StudentLmsPortal() {
                         if (line.startsWith('- ')) {
                           return (
                             <div key={idx} className="flex items-start gap-2.5 text-sm pl-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#1e3a8a] mt-2 shrink-0" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-secondary mt-2 shrink-0" />
                               <span>{renderInline(line.slice(2))}</span>
                             </div>
                           );
@@ -615,7 +615,7 @@ export function StudentLmsPortal() {
                           const dotIdx = line.indexOf('.');
                           return (
                             <div key={idx} className="flex items-start gap-2.5 text-sm pl-2">
-                              <span className="font-bold text-[#1e3a8a] shrink-0">
+                              <span className="font-mono-meta font-bold text-secondary shrink-0">
                                 {line.slice(0, dotIdx + 1)}
                               </span>
                               <span>{renderInline(line.slice(dotIdx + 2))}</span>
@@ -632,13 +632,13 @@ export function StudentLmsPortal() {
 
                     {/* Interactive Quiz Section */}
                     {activeLesson.quiz.length > 0 ? (
-                      <div className="rounded-2xl bg-[#fafcff] border border-[#1e3a8a]/20 p-6">
+                      <div className="rounded-md bg-surface border border-hairline p-6">
                         <div className="flex items-center justify-between mb-4">
-                          <h4 className="font-serif-display text-lg text-[#0f172a]">
+                          <h4 className="font-serif-display text-lg text-ink">
                             Kuis Evaluasi Mandiri
                           </h4>
                           {activeLesson.quizScore !== null && (
-                            <span className="px-3 py-1 rounded-full bg-[#1e3a8a] text-white text-xs font-bold">
+                            <span className="px-3 py-1 rounded-sm bg-secondary text-on-secondary font-mono-meta text-xs font-bold">
                               Skor Terakhir: {activeLesson.quizScore}/100
                             </span>
                           )}
@@ -648,8 +648,8 @@ export function StudentLmsPortal() {
                           {activeLesson.quiz.map((q, qIdx) => {
                             const result = quizFeedback?.results.find((r) => r.questionId === q.id);
                             return (
-                              <div key={q.id} className="bg-white rounded-xl p-4 border border-slate-200">
-                                <p className="text-sm font-bold text-[#0f172a] mb-3">
+                              <div key={q.id} className="bg-surface-card rounded-sm p-4 border border-hairline">
+                                <p className="text-sm font-bold text-ink mb-3">
                                   {qIdx + 1}. {q.question}
                                 </p>
                                 <div className="space-y-2">
@@ -658,10 +658,10 @@ export function StudentLmsPortal() {
                                     return (
                                       <label
                                         key={optIdx}
-                                        className={`flex items-center gap-3 p-2.5 rounded-lg border cursor-pointer text-sm transition-colors ${
+                                        className={`flex items-center gap-3 p-2.5 rounded-sm border cursor-pointer text-sm transition-colors ${
                                           picked
-                                            ? 'border-[#1e3a8a] bg-[#1e3a8a]/5 font-semibold'
-                                            : 'border-slate-200 hover:bg-slate-50'
+                                            ? 'border-primary bg-info-soft text-info-ink font-semibold'
+                                            : 'border-hairline hover:bg-surface'
                                         }`}
                                       >
                                         <input
@@ -679,10 +679,10 @@ export function StudentLmsPortal() {
                                 </div>
                                 {result && (
                                   <div
-                                    className={`mt-3 p-2.5 rounded-lg text-xs ${
+                                    className={`mt-3 p-2.5 rounded-sm text-xs border ${
                                       result.correct
-                                        ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                                        : 'bg-amber-50 text-amber-900 border border-amber-200'
+                                        ? 'bg-success-soft text-success-ink border-secondary/30'
+                                        : 'bg-warning-soft text-warning-ink border-accent/40'
                                     }`}
                                   >
                                     <strong>{result.correct ? 'Benar!' : 'Perlu dicek lagi:'}</strong>{' '}
@@ -698,7 +698,7 @@ export function StudentLmsPortal() {
                           type="button"
                           disabled={savingProgress}
                           onClick={() => void handleCompleteLesson(true)}
-                          className="mt-5 px-6 py-3 rounded-xl bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308] disabled:opacity-60"
+                          className="mt-5 sdk-btn-accent min-h-[44px] disabled:opacity-60"
                         >
                           {savingProgress ? 'Menilai Kuis...' : 'Kirim Jawaban Kuis & Selesaikan Modul'}
                         </button>
@@ -708,14 +708,14 @@ export function StudentLmsPortal() {
                         type="button"
                         disabled={savingProgress}
                         onClick={() => void handleCompleteLesson(false)}
-                        className="px-6 py-3 rounded-xl bg-[#0f172a] text-[#facc15] font-semibold text-sm hover:bg-[#1e293b]"
+                        className="sdk-btn-primary min-h-[44px]"
                       >
                         Tandai Modul Selesai
                       </button>
                     )}
                   </div>
                 ) : (
-                  <p className="text-sm text-slate-500">Belum ada materi pada mata pelajaran ini.</p>
+                  <p className="text-sm text-ink-muted">Belum ada materi pada mata pelajaran ini.</p>
                 )}
               </div>
             </div>
@@ -723,31 +723,31 @@ export function StudentLmsPortal() {
             /* Assignments List & Submission Forms */
             <div className="space-y-4">
               {courseDetail.assignments.length === 0 ? (
-                <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+                <div className="bg-surface-card rounded-md border border-hairline p-8 text-center text-sm text-ink-muted">
                   Belum ada tugas pada mata pelajaran ini.
                 </div>
               ) : (
                 courseDetail.assignments.map((a) => (
                   <div
                     key={a.id}
-                    className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4"
+                    className="bg-surface-card rounded-md border border-hairline p-6 space-y-4"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#1e3a8a]/10 text-[#1e3a8a] text-xs font-semibold mb-1.5">
+                        <span className="inline-block px-2.5 py-0.5 rounded-sm bg-info-soft text-info-ink font-mono-meta text-[11px] font-semibold mb-1.5">
                           {a.assignmentType} · Maks {a.maxScore}
                         </span>
-                        <h3 className="font-serif-display text-xl text-[#0f172a]">{a.title}</h3>
-                        <p className="text-xs text-slate-500 mt-1">Tenggat: {a.dueDate}</p>
+                        <h3 className="font-serif-display text-xl text-ink">{a.title}</h3>
+                        <p className="text-xs text-ink-muted mt-1">Tenggat: {a.dueDate}</p>
                       </div>
                       {a.submission && (
                         <span
-                          className={`px-3 py-1 rounded-full text-xs font-bold ${
+                          className={`px-3 py-1 rounded-sm font-mono-meta text-xs font-bold ${
                             a.submission.status === 'graded'
-                              ? 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-success-soft text-success-ink'
                               : a.submission.status === 'revision'
-                              ? 'bg-amber-100 text-amber-800'
-                              : 'bg-blue-100 text-blue-800'
+                              ? 'bg-warning-soft text-warning-ink'
+                              : 'bg-info-soft text-info-ink'
                           }`}
                         >
                           {a.submission.status === 'graded'
@@ -759,13 +759,13 @@ export function StudentLmsPortal() {
                       )}
                     </div>
 
-                    <p className="text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <p className="text-sm text-ink/85 bg-surface p-4 rounded-sm border border-hairline">
                       {a.instructions}
                     </p>
 
                     {a.submission?.feedback && (
-                      <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900">
-                        <div className="font-bold text-xs uppercase tracking-wide mb-1 flex items-center gap-1.5">
+                      <div className="p-4 rounded-sm bg-success-soft border-l-2 border-secondary border-y border-r border-secondary/25 text-sm text-success-ink">
+                        <div className="font-mono-meta font-bold text-[11px] uppercase tracking-wide mb-1 flex items-center gap-1.5">
                           <FileCheck2 className="w-4 h-4" /> Umpan Balik Guru:
                         </div>
                         {a.submission.feedback}
@@ -773,7 +773,7 @@ export function StudentLmsPortal() {
                     )}
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                      <label className="block font-mono-meta text-[11px] font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
                         Jawaban Tugas Anda
                       </label>
                       <textarea
@@ -783,13 +783,13 @@ export function StudentLmsPortal() {
                           setAnswerDrafts((prev) => ({ ...prev, [a.id]: e.target.value }))
                         }
                         placeholder="Tuliskan jawaban atau laporan pekerjaanmu di sini..."
-                        className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]"
+                        className="w-full px-4 py-3 rounded-sm border border-hairline bg-surface text-base sm:text-sm focus:outline-none focus:border-primary"
                       />
                       <button
                         type="button"
                         disabled={submittingAsgId === a.id}
                         onClick={() => void handleSubmitAssignment(a.id)}
-                        className="mt-3 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#facc15] text-[#0f172a] font-semibold text-sm hover:bg-[#eab308] disabled:opacity-60"
+                        className="mt-3 sdk-btn-accent min-h-[44px] py-2.5 disabled:opacity-60"
                       >
                         <Send className="w-4 h-4" />
                         {submittingAsgId === a.id
@@ -811,9 +811,9 @@ export function StudentLmsPortal() {
       {activeTab === 'report' && (
         <div className="space-y-6">
           {reports.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center">
-              <ClipboardList className="w-10 h-10 text-slate-400 mx-auto mb-3" />
-              <p className="text-sm text-slate-600">
+            <div className="bg-surface-card rounded-md border border-hairline p-10 text-center">
+              <ClipboardList className="w-10 h-10 text-ink-muted/60 mx-auto mb-3" />
+              <p className="text-sm text-ink-muted">
                 Rapor Perkembangan belum diterbitkan oleh Wali Kelas.
               </p>
             </div>

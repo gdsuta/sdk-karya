@@ -370,7 +370,7 @@ lmsRoutes.post('/courses', async (c) => {
       body.classId.trim(),
       user.id,
       body.category?.trim() || 'Wajib',
-      body.coverColor?.trim() || '#1e3a8a'
+      body.coverColor?.trim() || '#183B6B'
     )
     .run();
 

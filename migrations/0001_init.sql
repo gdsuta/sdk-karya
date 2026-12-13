@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS courses (
   class_id TEXT NOT NULL REFERENCES classes(id) ON DELETE CASCADE,
   teacher_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   category TEXT NOT NULL DEFAULT 'Wajib',
-  cover_color TEXT NOT NULL DEFAULT '#1e3a8a',
+  cover_color TEXT NOT NULL DEFAULT '#183B6B',
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 

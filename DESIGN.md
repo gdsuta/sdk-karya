@@ -14,36 +14,48 @@ Rooted in **SDK TETRALOGI** — *"Terdepan dalam Karakter, Termapan dalam Teknol
 
 ## Colors
 
-High-contrast editorial neutrals paired with heritage Balinese forest green and restrained Tetralogi gold. Every component foreground/background pair is verified **WCAG AA+ (≥ 4.5:1)**.
+Built on a **Tetradic (Double-Complementary Rectangle) Color Wheel Harmony** derived from the 360° HTML Color Codes wheel (`htmlcolorcodes.com/color-wheel/`), honoring **SDK TETRALOGI** (*Disiplin · Jujur · Terampil · Mandiri*) while following a disciplined **60-30-10 UI/UX balance**. Every foreground/background pair is verified **WCAG AA+ (≥ 5.9:1, mostly AAA ≥ 7:1)**.
 
-- **Primary (`#0A0A0A`):** Obsidian Ink — core typography, sharp primary buttons, digital campus launchpad, portal sidebar, and architectural footer.
-- **Secondary (`#1A3C2B`):** Heritage Forest — academic emphasis, active indicators, progress gauges, and institutional accents.
-- **Accent (`#EAB308` / soft `#F4D35E` / hover `#CA8A04`):** Tetralogi Gold — focused interactive accents, always paired with Obsidian Ink (`#0A0A0A`) text on light/gold surfaces or used as highlight ink on Obsidian (`#0A0A0A`) surfaces.
-- **Surfaces (`#F7F7F5`, `#FFFFFF`, `#EFECE6`, `#F3F3F0`):** Warm Paper foundation, Pure White editorial cards & printable reports, Warm Stone callout bands, and Alabaster Slate portal canvas.
-- **Semantic Status (`#1A3C2B`, `#ECFDF5`, `#065F46`, `#FFFBEB`, `#92400E`, `#B91C1C`):** Crisp, accessible status indicators for attendance, quiz evaluations, and admissions verification.
+- **Wheel Axis 1 — Academic Sapphire Navy (`217°`, Dominant Cool Anchor):**
+  - `primary` (`#0F213D`) & `primary-hover` (`#193561`): Midnight Navy for editorial dark bands, portal sidebar, primary buttons, and architectural footer.
+  - `ink` (`#0E1A2B`) & `ink-muted` (`#4A5A70`): Harmonized navy-slate typography tones replacing harsh pure black.
+  - `surface-portal` (`#F2F5FA`), `info-soft` (`#EBF2FA`), `info-ink` (`#183B6B`): Calm sapphire-tinted portal workspace and informational badges.
+- **Wheel Axis 2 — Tetralogi Gold (`40°`, Direct 180° Complement of `217°`):**
+  - `accent` (`#E09F1F`), `accent-hover` (`#EEB949`), `accent-soft` (`#F5CB6C`): Prestige warm gold for focused CTAs, active sidebar tabs, and dark-section highlights, always paired with `on-accent` (`#0E1A2B`).
+  - `surface` (`#F8F6F1`) & `surface-muted` (`#EFEBE0`): Ultra-light warm alabaster paper and sandstone tints harmonized with the gold axis for low-fatigue reading.
+  - `warning-soft` (`#FDF5E2`) & `warning-ink` (`#7D5106`): Ochre tint/shade pair for pending tasks and warnings.
+- **Wheel Axis 3 — Heritage Balinese Forest (`159°`, Analogous -60° Partner to Navy):**
+  - `secondary` (`#15523D`), `success` (`#126B4B`), `success-soft` (`#E8F5EF`), `success-ink` (`#0E4633`): Academic eyebrows, italic serif highlights, progress bars, and verified/completed states.
+- **Wheel Axis 4 — Heritage Garnet (`346°`, Direct 180° Complement of `159°`):**
+  - `danger` (`#9E233F`), `danger-soft` (`#FCEEF1`), `danger-ink` (`#7B1830`): Restrained crimson-garnet reserved for critical alerts, destructive actions, and character/subject accents.
 
 ```yaml
 colors:
-  primary: "#0A0A0A"
-  on-primary: "#F7F7F5"
-  secondary: "#1A3C2B"
+  primary: "#0F213D"
+  primary-hover: "#193561"
+  on-primary: "#F7F6F2"
+  secondary: "#15523D"
   on-secondary: "#FFFFFF"
-  accent: "#EAB308"
-  accent-hover: "#F4D35E"
-  on-accent: "#0A0A0A"
-  accent-soft: "#F4D35E"
-  surface: "#F7F7F5"
+  accent: "#E09F1F"
+  accent-hover: "#EEB949"
+  on-accent: "#0E1A2B"
+  accent-soft: "#F5CB6C"
+  surface: "#F8F6F1"
   surface-card: "#FFFFFF"
-  surface-muted: "#EFECE6"
-  surface-portal: "#F3F3F0"
-  ink: "#0A0A0A"
-  ink-muted: "#525252"
-  success: "#047857"
-  success-soft: "#ECFDF5"
-  success-ink: "#065F46"
-  warning-soft: "#FFFBEB"
-  warning-ink: "#92400E"
-  danger: "#B91C1C"
+  surface-muted: "#EFEBE0"
+  surface-portal: "#F2F5FA"
+  ink: "#0E1A2B"
+  ink-muted: "#4A5A70"
+  success: "#126B4B"
+  success-soft: "#E8F5EF"
+  success-ink: "#0E4633"
+  warning-soft: "#FDF5E2"
+  warning-ink: "#7D5106"
+  info-soft: "#EBF2FA"
+  info-ink: "#183B6B"
+  danger: "#9E233F"
+  danger-soft: "#FCEEF1"
+  danger-ink: "#7B1830"
   on-semantic: "#FFFFFF"
 ```
 
@@ -109,9 +121,9 @@ typography:
 
 ## Layout
 
-Full-width sections divided by explicit `1px` horizontal hairlines (`rgba(10, 10, 10, 0.14)` on light surfaces; `rgba(255, 255, 255, 0.14)` on obsidian), constrained inside a centered `1280px` (`max-w-7xl`) architectural grid. Bento blocks are separated by crisp 1px borders instead of floating shadow gaps.
+Full-width sections divided by explicit `1px` horizontal hairlines (`rgba(15, 33, 61, 0.14)` on light surfaces; `rgba(247, 246, 242, 0.16)` on midnight navy), constrained inside a centered `1280px` (`max-w-7xl`) architectural grid. Bento blocks are separated by crisp 1px borders instead of floating shadow gaps.
 
-Authenticated portals use a persistent `272px` Obsidian sidebar on desktop (`lg:`) with a crisp `64px` white top bar and `surface-portal` (`#F3F3F0`) canvas.
+Authenticated portals use a persistent `272px` Midnight Navy sidebar on desktop (`lg:`) with a crisp `64px` white top bar and `surface-portal` (`#F2F5FA`) canvas.
 
 ```yaml
 spacing:
@@ -127,11 +139,11 @@ spacing:
 
 ## Elevation & Depth
 
-Flat, architectural 2D discipline — depth comes from **1px hairline borders**, **L-shaped corner crosshairs**, and **high-contrast Obsidian vs. Warm Paper tonal shifts** rather than drop shadows:
+Flat, architectural 2D discipline — depth comes from **1px hairline borders**, **L-shaped corner crosshairs**, and **high-contrast Midnight Navy vs. Warm Alabaster Paper tonal shifts** rather than drop shadows:
 
-- **Level 0 (Canvas):** Warm Paper (`#F7F7F5`) on public pages; Alabaster Slate (`#F3F3F0`) in portals.
-- **Level 1 (Framed Panels):** Pure White (`#FFFFFF`) bounded by `1px solid rgba(10, 10, 10, 0.14)` with zero drop shadow.
-- **Level 2 (Editorial Contrast):** Full-bleed Obsidian (`#0A0A0A`) sections for the Digital Campus Launchpad and Footer.
+- **Level 0 (Canvas):** Warm Alabaster Paper (`#F8F6F1`) on public pages; Sapphire Paper (`#F2F5FA`) in portals.
+- **Level 1 (Framed Panels):** Pure White (`#FFFFFF`) bounded by `1px solid rgba(15, 33, 61, 0.14)` with zero drop shadow.
+- **Level 2 (Editorial Contrast):** Full-bleed Academic Midnight Navy (`#0F213D`) sections for the Digital Campus Launchpad and Footer.
 - **Print Surface:** `@media print` strips `.no-print` chrome so `ProgressReportCard` prints as an official clean broadsheet document.
 
 ## Shapes
@@ -252,6 +264,12 @@ components:
     typography: "{typography.body-sm}"
     width: "{spacing.sidebar}"
     padding: "{spacing.md}"
+  sidebar-item-hover:
+    backgroundColor: "{colors.primary-hover}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.sm}"
   sidebar-item-active:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.on-accent}"
@@ -282,6 +300,18 @@ components:
     typography: "{typography.label-eyebrow}"
     rounded: "{rounded.sm}"
     padding: "{spacing.xs}"
+  badge-info:
+    backgroundColor: "{colors.info-soft}"
+    textColor: "{colors.info-ink}"
+    typography: "{typography.label-eyebrow}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.xs}"
+  badge-danger:
+    backgroundColor: "{colors.danger-soft}"
+    textColor: "{colors.danger-ink}"
+    typography: "{typography.label-eyebrow}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.xs}"
   button-danger:
     backgroundColor: "{colors.danger}"
     textColor: "{colors.on-semantic}"
@@ -296,9 +326,10 @@ components:
 - **Do** use 1px hairlines (`border-hairline` / `border-hairline-dark`) and generous negative space to organize layouts instead of heavy drop shadows.
 - **Do** pair `Libre Caslon Text` display headlines with `Inter` body prose and `JetBrains Mono` uppercase metadata/indices.
 - **Do** run `npm.cmd run design:lint` and `npm.cmd run design:sync` after any token edits in `DESIGN.md`.
-- **Do** keep high-contrast WCAG AA+ pairings (`#0A0A0A` on `#F7F7F5`/`#EAB308`, `#F7F7F5` on `#0A0A0A`).
+- **Do** keep high-contrast WCAG AA+ pairings (`#0E1A2B` on `#F8F6F1`/`#E09F1F`, `#F7F6F2` on `#0F213D`) and use semantic Tailwind tokens across both public pages and portals.
 
 ### Don't
 - **Don't** use generic AI-slop patterns: neon gradients, floating decorative blobs, identical rounded-2xl icon-circle cards, or fake glassmorphism.
-- **Don't** place white text on Tetralogi Gold (`#EAB308`) — always pair gold with Obsidian Ink (`#0A0A0A`).
+- **Don't** place white text on Tetralogi Gold (`#E09F1F`) — always pair gold with Deep Navy Ink (`#0E1A2B`).
+- **Don't** hardcode raw Tailwind palette classes (`slate-*`, `blue-*`, `#0f172a`, `#1e3a8a`) in portal views — always use the synced Tetradic color wheel tokens.
 - **Don't** flash uninitialized `0` KPI numbers on portal dashboards while initial API requests load.

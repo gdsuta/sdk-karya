@@ -43,7 +43,7 @@ export function PortalShell({
     <div className="min-h-screen bg-surface-portal text-ink flex">
       {/* Obsidian Architectural Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-sidebar bg-primary text-on-primary border-r border-hairline-dark flex flex-col transition-transform duration-base lg:static lg:translate-x-0 no-print ${
+        className={`fixed inset-y-0 left-0 z-40 w-sidebar bg-primary text-on-primary border-r border-hairline-dark flex flex-col transition-transform duration-base lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:translate-x-0 no-print ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -103,7 +103,7 @@ export function PortalShell({
                 className={`w-full min-h-[44px] flex items-center justify-between gap-2 px-3 py-2.5 rounded-sm text-xs font-medium transition-colors duration-fast ${
                   active
                     ? 'bg-accent text-on-accent font-semibold'
-                    : 'text-on-primary/80 hover:bg-white/10 hover:text-white'
+                    : 'text-on-primary/80 hover:bg-primary-hover hover:text-white'
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
@@ -129,7 +129,7 @@ export function PortalShell({
         <div className="p-3 border-t border-hairline-dark space-y-1">
           <Link
             to="/"
-            className="min-h-[44px] flex items-center gap-2.5 px-3 py-2.5 rounded-sm font-mono-meta text-[11px] uppercase tracking-[0.1em] text-on-primary/75 hover:bg-white/10 hover:text-white transition-colors"
+            className="min-h-[44px] flex items-center gap-2.5 px-3 py-2.5 rounded-sm font-mono-meta text-[11px] uppercase tracking-[0.1em] text-on-primary/75 hover:bg-primary-hover hover:text-white transition-colors"
           >
             <Globe className="w-4 h-4" />
             Website Sekolah
@@ -137,7 +137,7 @@ export function PortalShell({
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full min-h-[44px] flex items-center gap-2.5 px-3 py-2.5 rounded-sm font-mono-meta text-[11px] uppercase tracking-[0.1em] text-red-300 hover:bg-red-500/15 transition-colors"
+            className="w-full min-h-[44px] flex items-center gap-2.5 px-3 py-2.5 rounded-sm font-mono-meta text-[11px] uppercase tracking-[0.1em] text-danger-soft hover:bg-danger/30 transition-colors"
           >
             <LogOut className="w-4 h-4" />
             Keluar Akun
@@ -153,27 +153,29 @@ export function PortalShell({
       )}
 
       {/* Main Content Workspace */}
-      <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 bg-surface-card border-b border-hairline px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 no-print">
-          <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => setSidebarOpen(true)}
-              aria-label="Buka menu navigasi"
-              className="lg:hidden w-11 h-11 flex items-center justify-center border border-hairline text-ink hover:bg-surface-muted shrink-0"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-            <div className="min-w-0">
-              <h1 className="font-serif-display text-lg sm:text-xl text-ink truncate">
-                {portalTitle}
-              </h1>
-              <p className="font-mono-meta text-[10px] uppercase tracking-[0.12em] text-ink-muted hidden sm:block truncate">
-                {portalSubtitle}
-              </p>
+      <div className="flex-1 flex flex-col min-w-0 pt-[calc(4rem+env(safe-area-inset-top))] print:pt-0">
+        <header className="fixed top-0 inset-x-0 lg:left-sidebar z-20 bg-surface-card/95 backdrop-blur-sm border-b border-hairline pt-[env(safe-area-inset-top)] no-print">
+          <div className="px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <button
+                type="button"
+                onClick={() => setSidebarOpen(true)}
+                aria-label="Buka menu navigasi"
+                className="lg:hidden w-11 h-11 flex items-center justify-center border border-hairline text-ink hover:bg-surface-muted shrink-0"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+              <div className="min-w-0">
+                <h1 className="font-serif-display text-lg sm:text-xl text-ink truncate">
+                  {portalTitle}
+                </h1>
+                <p className="font-mono-meta text-[10px] uppercase tracking-[0.12em] text-ink-muted hidden sm:block truncate">
+                  {portalSubtitle}
+                </p>
+              </div>
             </div>
+            {headerExtra && <div className="shrink-0">{headerExtra}</div>}
           </div>
-          {headerExtra && <div className="shrink-0">{headerExtra}</div>}
         </header>
 
         <main className="flex-1 p-4 pb-20 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">{children}</main>

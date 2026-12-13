@@ -113,13 +113,13 @@ export function KontakPage() {
 
           <div className="lg:col-span-7 border border-hairline-dark p-6 sm:p-8">
             {successMsg && (
-              <div className="mb-6 p-4 border border-emerald-400/50 bg-emerald-500/10 text-emerald-200 text-sm flex items-start gap-2.5">
+              <div className="mb-6 p-4 border border-secondary bg-secondary/40 text-success-soft text-sm flex items-start gap-2.5">
                 <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
                 <span>{successMsg}</span>
               </div>
             )}
             {error && (
-              <div className="mb-6 p-4 border border-red-400/50 bg-red-500/10 text-red-200 text-sm">
+              <div className="mb-6 p-4 border border-danger bg-danger/30 text-danger-soft text-sm">
                 {error}
               </div>
             )}

@@ -5,12 +5,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
-    @apply font-body-md bg-surface text-ink overflow-x-hidden;
+    overflow-x: clip;
+    @apply font-body-md bg-surface text-ink;
   }
 
   body {
-    @apply overflow-x-hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, .font-serif-display {
@@ -29,11 +31,11 @@
 
 @layer components {
   .border-hairline {
-    border-color: rgba(10, 10, 10, 0.14);
+    border-color: rgba(15, 33, 61, 0.14);
   }
 
   .border-hairline-dark {
-    border-color: rgba(247, 247, 245, 0.16);
+    border-color: rgba(247, 246, 242, 0.16);
   }
 
   .font-mono-meta {
@@ -76,7 +78,7 @@
     padding-right: 0.65rem;
     padding-top: 0.25rem;
     font-weight: 700;
-    color: #0A0A0A;
+    color: #0F213D;
   }
 }
 
@@ -105,11 +107,11 @@
   }
   body {
     background: #ffffff !important;
-    color: #0a0a0a !important;
+    color: #0E1A2B !important;
   }
   .print-report-sheet {
     box-shadow: none !important;
-    border: 1px solid #0a0a0a !important;
+    border: 1px solid #0F213D !important;
     margin: 0 !important;
     padding: 20px !important;
   }

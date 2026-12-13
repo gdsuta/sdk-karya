@@ -157,7 +157,7 @@ export function PpdbPage() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               {error && (
-                <div className="p-3.5 border border-danger bg-red-50 text-sm text-danger">
+                <div className="p-3.5 border border-danger bg-danger-soft text-sm text-danger-ink">
                   {error}
                 </div>
               )}
